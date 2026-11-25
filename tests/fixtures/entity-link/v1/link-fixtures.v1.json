@@ -1,0 +1,2371 @@
+{
+  "admission" : [
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Hel lenke utstedt av eiernøkkelen, vist av nøkkelen den gjelder.",
+      "expect" : "admitted",
+      "id" : "admission.whole-link",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "HcF94rYafauTA/1NWDkBzkw1TPLtY26kf3pO8XRCmZVNXpIsjuuQRfKs/YPS49S700rxREqxti1llCLCX3+HAg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "chat.read",
+            "chat.write"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "o+v1B0ACG6DBI/QM3IfXhhnyvLx0n0AMUDVQ/+NLNfY=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000002",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "K/Q0m2lWDSOVYl6B/GGwOn7OOC+m1dPR0/6bj6OXHBjY0XrZQrDeOUIarGajJW1IL94RxC+u/yMo2xB3eqBmDQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Avgrenset lenke: gir ikke nøkkelen plass som entiteten.",
+      "expect" : "link_credential_not_whole",
+      "id" : "admission.scoped-link",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "+5vttXPf3QNknY06qeY0mW6R/V+v1gSlZt4K0qBDbofcsYfNV2uNBb9AVTP3RyB0SzlLG2nlzp3F7yMJgHxQAQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "chat.read",
+                "chat.write"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "o+v1B0ACG6DBI/QM3IfXhhnyvLx0n0AMUDVQ/+NLNfY=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000002",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "K/Q0m2lWDSOVYl6B/GGwOn7OOC+m1dPR0/6bj6OXHBjY0XrZQrDeOUIarGajJW1IL94RxC+u/yMo2xB3eqBmDQ==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "/BqPrYDlEHIiyNEsn3X6Hrcl4CpH+x4eVl7vbfj/6h4=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-10-27T11:59:59Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000003",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "iiz2B9dQGrVWX3Xe1TjMFuN1iDPgyFroD6Vxh/+tWNVE6b/FtPH1U4rqY9fMx6w8OkvPimrJYPJIHiVsuMpxAg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Beviset gikk ut ett sekund før verten ser på det.",
+      "expect" : "link_credential_expired",
+      "id" : "admission.expired",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "pWPAFNZkkXrnpja5cIzWcEfh6XdYDOtbGogkEgdWjd2LZraUd6KZdfs5r7ed1qEUyaOXulyUPraXTTzuoy5fCw==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "/BqPrYDlEHIiyNEsn3X6Hrcl4CpH+x4eVl7vbfj/6h4=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-10-27T11:59:59Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000003",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "iiz2B9dQGrVWX3Xe1TjMFuN1iDPgyFroD6Vxh/+tWNVE6b/FtPH1U4rqY9fMx6w8OkvPimrJYPJIHiVsuMpxAg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "Thnf3R/laiAjC1fS1bcCAwSNGDLYUFseM7xunwAwZp4=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000004",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktaNUM5tEc584vUMGQoKytW5ZDkSy9zctu9UajL33AQNV",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "59Yw+Yv89vZgvdJEtwmSrTkX7qaUM+LuRdggMT9mTktMWM9JVQ+ATkCjfnA8dlzjMa+r44GlBRhgi9Ivh8GxBw==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-0000000BAD00"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Utstedt og signert av en nøkkel som ikke er entiteten.",
+      "expect" : "link_credential_issuer_is_not_the_entity",
+      "id" : "admission.foreign-issuer",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "mallory",
+        "publicKey" : "0dXzEDrAuTUuZBOH5cdej0MPEzv1pK0A8nB47Y5YwqI=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-0000000BAD00"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "gmYIIcdPu+43y2S3brquaq4EVl9xD9a3f+SU10MqtnX6gE5XX8yXIfmRvQae4x/7jozCNQg+iv3OZ30uoAbIDg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "Thnf3R/laiAjC1fS1bcCAwSNGDLYUFseM7xunwAwZp4=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000004",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktaNUM5tEc584vUMGQoKytW5ZDkSy9zctu9UajL33AQNV",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "59Yw+Yv89vZgvdJEtwmSrTkX7qaUM+LuRdggMT9mTktMWM9JVQ+ATkCjfnA8dlzjMa+r44GlBRhgi9Ivh8GxBw==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-0000000BAD00"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Bobs bevis vist av en annen nøkkel, i eget navn.",
+      "expect" : "link_presentation_holder_mismatch",
+      "id" : "admission.another-key",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MktaNUM5tEc584vUMGQoKytW5ZDkSy9zctu9UajL33AQNV",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "mallory",
+          "publicKey" : "0dXzEDrAuTUuZBOH5cdej0MPEzv1pK0A8nB47Y5YwqI=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-0000000BAD00"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-0000000BAD00/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "yhshGMiIvGtZp+2x1ChWdnrCv3/Ixc6O7ZgPxTZfpdqCLHUGXwHJiiGcK9+xOccjpamwc5wcRv1HdFVLt9cIBg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-0000000BAD00"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Kopi av beviset og nøkkelbeskrivelsen, signert uten Bobs privatnøkkel.",
+      "expect" : "link_presentation_invalid",
+      "id" : "admission.copied-without-key",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "CfY/2HqjS+gj2AaF88ri7hdBKe8QkKgGbn5qUjcn+1S6wRxZiQsQrkNvajY3vGR4xsCVqY2Jiwv53462WoKOCQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Riktig signert svar på en annen utfordring enn vertens.",
+      "expect" : "link_presentation_invalid",
+      "id" : "admission.another-challenge",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Op8AgeY5ZV4bcrzW3IzES9osSNadLpyUR+NVSgdEHIY=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "bDkg2jpmJXfp1lpPFyhd9Qb6lPltevLsrucxLQYcrI3stm2x+4meb4WNi3HSlu0SixzpsV4CaEtyrul/DyZQCQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "scaffold"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "AU3PZsZaPBwvF+dBiE7estMl8/o43X/lyJifUMKqhK8=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000005",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "MSJrmC2Hqbm/z+jtdzZCdV1eGnv6QdCpdv3FPqyGyzHN45EATqdNtvHS5PnhARJPPY0AzmW+2jiIm3+Vjsw4Dw==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Lenken gjelder et annet identitetsdomene enn cellens.",
+      "expect" : "link_credential_domain_not_approved",
+      "id" : "admission.domain-not-approved",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "GyC3ztaR4+CLy+L29iYrIHIpsiNgeUzJL6Cbo5f3tkWG7nfoRSdLYKKLZZ1XC8TbD/eS7VzPsJQN5w9V2P65AQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "scaffold"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "AU3PZsZaPBwvF+dBiE7estMl8/o43X/lyJifUMKqhK8=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000005",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "MSJrmC2Hqbm/z+jtdzZCdV1eGnv6QdCpdv3FPqyGyzHN45EATqdNtvHS5PnhARJPPY0AzmW+2jiIm3+Vjsw4Dw==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "6Rd+4o/EXTAeqPIt6wKJzfzDmdCMlbdGIqxhPV2iIng=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2027-10-27T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000006",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "DcXXjEgFNilVFBDCGKL/EdqmIsygc3cGkZx1qzWilYrySl1kImOKrZYpGTYa6k2HEcgV4z0WGGVEKKImIMCoDg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Utløpstiden er skrevet om etter at entiteten signerte.",
+      "expect" : "link_credential_signature_invalid",
+      "id" : "admission.tampered-credential",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "ToQuIW44qH1+jwL1M5OR6BHXV38BTn/xdlPukppsTclhWOivHqZ0ApfPXJVSuQ99YFfbBmW8CDlKZGZgwI+wCg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "6Rd+4o/EXTAeqPIt6wKJzfzDmdCMlbdGIqxhPV2iIng=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2027-10-27T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000006",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "DcXXjEgFNilVFBDCGKL/EdqmIsygc3cGkZx1qzWilYrySl1kImOKrZYpGTYa6k2HEcgV4z0WGGVEKKImIMCoDg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : false,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Verten krever passkey-bekreftelse; beviset har ingen.",
+      "expect" : "link_credential_fresh_auth_missing",
+      "id" : "admission.fresh-passkey-missing",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "HcF94rYafauTA/1NWDkBzkw1TPLtY26kf3pO8XRCmZVNXpIsjuuQRfKs/YPS49S700rxREqxti1llCLCX3+HAg==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "2j0tUhVOyQ2uQ6/uhsHZh7ChBb20n5PZPHCiVtriK7o=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "npxvm18aCNSzO6hYvwRcSP3H4d9swYgLSqk9LsgpKL06EwrvS6Z3nYeXLloRs+qTZcAMlWx5zOTi1TxdaOeGCg==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : true,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "freshAuthEvidence" : {
+            "challenge" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+            "credentialID" : "+RUFeosbFdfxeBh1U3DT2g==",
+            "method" : "webauthn",
+            "performedAt" : "2026-10-27T11:59:25Z"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "gv7JF6XOSmACd2Q82usjPELMUY29BiaasLkVNkIMYD1aH7oe7qW+A18L7JHl83H6Awx9GG484CVvcB9zhReMCQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Passkey-bekreftelse over forespørselens hash, og vertens egen sjekk godtar den.",
+      "expect" : "admitted",
+      "id" : "admission.fresh-passkey",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "Tkuo385GXcVB9ZW7mYqXBvfFSUdXc1Dho0YZks7gRt8LI3uLcGwqnZ7Z6mkTSM2sweNCK1Lp+j+evwzocIP5CA==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "freshAuthEvidence" : {
+                "challenge" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+                "credentialID" : "+RUFeosbFdfxeBh1U3DT2g==",
+                "method" : "webauthn",
+                "performedAt" : "2026-10-27T11:59:25Z"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "gv7JF6XOSmACd2Q82usjPELMUY29BiaasLkVNkIMYD1aH7oe7qW+A18L7JHl83H6Awx9GG484CVvcB9zhReMCQ==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : true,
+      "verifierAccepts" : true
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "freshAuthEvidence" : {
+            "challenge" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+            "credentialID" : "+RUFeosbFdfxeBh1U3DT2g==",
+            "method" : "webauthn",
+            "performedAt" : "2026-10-27T11:59:25Z"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "gv7JF6XOSmACd2Q82usjPELMUY29BiaasLkVNkIMYD1aH7oe7qW+A18L7JHl83H6Awx9GG484CVvcB9zhReMCQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Samme bevis, men vertens egen sjekk godtar ikke bekreftelsen.",
+      "expect" : "link_credential_fresh_auth_invalid",
+      "id" : "admission.fresh-passkey-verifier-says-no",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "Tkuo385GXcVB9ZW7mYqXBvfFSUdXc1Dho0YZks7gRt8LI3uLcGwqnZ7Z6mkTSM2sweNCK1Lp+j+evwzocIP5CA==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "freshAuthEvidence" : {
+                "challenge" : "SJG+tMAgDqg+BEiEZJ9OEuDvIk5OZcTu7Yb/R8goFXY=",
+                "credentialID" : "+RUFeosbFdfxeBh1U3DT2g==",
+                "method" : "webauthn",
+                "performedAt" : "2026-10-27T11:59:25Z"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "gv7JF6XOSmACd2Q82usjPELMUY29BiaasLkVNkIMYD1aH7oe7qW+A18L7JHl83H6Awx9GG484CVvcB9zhReMCQ==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : true,
+      "verifierAccepts" : false
+    },
+    {
+      "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+      "credential" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "credentialSubject" : {
+          "approvedDomains" : [
+            "private"
+          ],
+          "approvedIdentityContexts" : [
+            "default"
+          ],
+          "approvedScopes" : [
+            "same_entity"
+          ],
+          "assuranceLevel" : "high",
+          "assuranceSource" : "fresh_auth_and_possession",
+          "enrollmentRequestHash" : "MGbh31kg4lWkUkbzrluYtvhPY8/KskZ2uoT1wUgikrY=",
+          "entityBinding" : {
+            "audience" : "staging.haven.digipomps.org",
+            "entityAnchorReference" : "cell:///EntityAnchor",
+            "mode" : "localEntityAnchor"
+          },
+          "freshAuthEvidence" : {
+            "challenge" : "rdef/GoEo/MNBKfpRXC6OfHnchjAoSCcKmd5+4ju3SM=",
+            "credentialID" : "+RUFeosbFdfxeBh1U3DT2g==",
+            "method" : "webauthn",
+            "performedAt" : "2026-10-27T11:59:25Z"
+          },
+          "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+          "linkType" : "same_entity",
+          "linkedIdentity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "validUntil" : "2026-11-26T12:00:00Z"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000008",
+        "issuanceDate" : "2026-10-27T11:59:30Z",
+        "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "proof" : {
+          "created" : "2026-10-27T11:59:30Z",
+          "proofPurpose" : "assertionMethod",
+          "signatureData" : "GrEOsi3EXfwLbLq97mGNENC/SyTrSOsIgY+fW880d7vBjw+sZRP2H0QNJBhtRnKoxuy4iWm8fLd9/Z9wKF01DQ==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkCredential"
+        ]
+      },
+      "description" : "Bekreftelsen er gitt over noe annet enn denne lenkeforespørselen.",
+      "expect" : "link_credential_fresh_auth_invalid",
+      "id" : "admission.fresh-passkey-other-request",
+      "issuer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "owner" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      "presentation" : {
+        "@context" : [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://www.w3.org/2018/credentials/examples/v1"
+        ],
+        "challenge" : "Bdh9lGrKFqxfUTm/qiXQoqqDcs52p79HDMHUoGPg7ug=",
+        "domain" : "next-host.example",
+        "holder" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+        "holderBinding" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "bob",
+          "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/9E5E0000-0000-4000-8000-000000000001",
+        "proof" : {
+          "created" : "2026-10-27T11:59:40Z",
+          "proofPurpose" : "authentication",
+          "signatureData" : "fTRnUtUH+/Plo3QPDvR7oB8ubMEai6z0bO3fyL+C+FdKNTPKEVx2MUQ/bhXhSWrr6D3K0NEyWorLoUTO8kSLAw==",
+          "type" : "Ed25519Signature2020",
+          "verificationMethod" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+        },
+        "type" : [
+          "VerifiableCredential",
+          "SameEntityIdentityLinkPresentation"
+        ],
+        "verifiableCredential" : [
+          {
+            "@context" : [
+              "https://www.w3.org/2018/credentials/v1",
+              "https://www.w3.org/2018/credentials/examples/v1"
+            ],
+            "credentialSubject" : {
+              "approvedDomains" : [
+                "private"
+              ],
+              "approvedIdentityContexts" : [
+                "default"
+              ],
+              "approvedScopes" : [
+                "same_entity"
+              ],
+              "assuranceLevel" : "high",
+              "assuranceSource" : "fresh_auth_and_possession",
+              "enrollmentRequestHash" : "MGbh31kg4lWkUkbzrluYtvhPY8/KskZ2uoT1wUgikrY=",
+              "entityBinding" : {
+                "audience" : "staging.haven.digipomps.org",
+                "entityAnchorReference" : "cell:///EntityAnchor",
+                "mode" : "localEntityAnchor"
+              },
+              "freshAuthEvidence" : {
+                "challenge" : "rdef/GoEo/MNBKfpRXC6OfHnchjAoSCcKmd5+4ju3SM=",
+                "credentialID" : "+RUFeosbFdfxeBh1U3DT2g==",
+                "method" : "webauthn",
+                "performedAt" : "2026-10-27T11:59:25Z"
+              },
+              "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+              "linkType" : "same_entity",
+              "linkedIdentity" : {
+                "algorithm" : "EdDSA",
+                "curveType" : "Curve25519",
+                "displayName" : "bob",
+                "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+                "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+              },
+              "validUntil" : "2026-11-26T12:00:00Z"
+            },
+            "id" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000008",
+            "issuanceDate" : "2026-10-27T11:59:30Z",
+            "issuer" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+            "proof" : {
+              "created" : "2026-10-27T11:59:30Z",
+              "proofPurpose" : "assertionMethod",
+              "signatureData" : "GrEOsi3EXfwLbLq97mGNENC/SyTrSOsIgY+fW880d7vBjw+sZRP2H0QNJBhtRnKoxuy4iWm8fLd9/Z9wKF01DQ==",
+              "type" : "Ed25519Signature2020",
+              "verificationMethod" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+            },
+            "type" : [
+              "VerifiableCredential",
+              "SameEntityIdentityLinkCredential"
+            ]
+          }
+        ]
+      },
+      "requireFreshAuthEvidence" : true,
+      "verifierAccepts" : true
+    }
+  ],
+  "identityDomain" : "private",
+  "presentationDomain" : "next-host.example",
+  "status" : [
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Fem minutter gammel liste som nevner beviset.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:55:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "kJlR1m65LBXuuCeWlhU2RoyZwqsdO6NUlgySMp3QMLQa50akBIzDwrt4wtsr5j5AK77sX/m2nfaLNAZhrmwqCA==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "on_fresh_list",
+      "id" : "status.on-fresh-list",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Listen er nøyaktig ti minutter gammel.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:55:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "kJlR1m65LBXuuCeWlhU2RoyZwqsdO6NUlgySMp3QMLQa50akBIzDwrt4wtsr5j5AK77sX/m2nfaLNAZhrmwqCA==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "on_fresh_list",
+      "id" : "status.ten-minutes-to-the-second",
+      "now" : "2026-10-27T12:05:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Ett sekund over ti minutter.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:55:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "kJlR1m65LBXuuCeWlhU2RoyZwqsdO6NUlgySMp3QMLQa50akBIzDwrt4wtsr5j5AK77sX/m2nfaLNAZhrmwqCA==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "link_status_list_too_old",
+      "id" : "status.too-old",
+      "now" : "2026-10-27T12:05:01Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Fersk liste uten beviset: lenken er trukket, eller ankeret har aldri sett den.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:59:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "X2o7ZRVQbl93betkOOogO2Gs6Fhv3aS31fcLRtfgnZ6sEDi2oBRUMP5kiyAdRxq70AGuzBZIgc7PlomBehWqDg==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "not_on_list",
+      "id" : "status.not-on-list",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Datert to minutter foran vertens klokke.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T12:02:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "7q1VjPjP8/XCHNLtZlH95nWNsuCD72ePTYw7Kv2ZpViEYus4krk1sSUzpIfAlxIutJ8oT5mrn9wSPs2lobMFDA==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "link_status_list_from_the_future",
+      "id" : "status.from-the-future",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Listen er signert av en annen nøkkel enn den eieren pekte ut.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:59:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "9y1mXyEB0SigfPspJmF8r772SsbU8hqJCRrWWd/rnlCKuHImh9l3JYIEeUWDH3FIvHXmyw6la76g/M5A5XYFDA==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "link_status_list_not_signed_by_authority",
+      "id" : "status.signed-by-another-key",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "En lenket nøkkel peker ut seg selv som den som går god for lenkene.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "bob",
+            "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9rn29xn8zk76AzttP99BY1OCnnmfoSpXM2VfGa+5AW3X+rClGkff6XAVtF6J3J+XC/DG0cTOwd9fcRUqmM+Dw==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-000000000B0B",
+          "issuedAt" : "2026-10-27T11:59:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "lb6mO4bf5UlX0OHLOs9C7g6pRup6wZpnJwnkO6xBm5UNwsPqDdr2B2+/Q/H+Y0W9xzUp0oNVwzTjj9A2jT8vBg==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "link_status_authority_not_designated_by_owner",
+      "id" : "status.linked-key-names-itself",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "En annen entitets liste levert som denne entitetens.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-0000000BAD00",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "ApzTVuFXEJoRSVFOsrh6u85O+KH0X6WHQQKLohE5HdpATdxtZq/8ZUntQWb8K+kn1dpL24FK4eQB5oXoYftPBA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:59:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-0000000BAD00",
+          "purpose" : "link_status_list",
+          "signature" : "bG+bl8yaxztPwOUn8V6IsTfMHflTBzRQWPS4nn4HJQy3adaR9mIhzr9uCm/jM4FpEWN+ez8Qzps5bb+m0Y8aCg==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "link_status_wrong_entity",
+      "id" : "status.another-entity",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    },
+    {
+      "credentialID" : "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+      "description" : "Beviset er skrevet inn i listen etter signering.",
+      "envelope" : {
+        "designation" : {
+          "authority" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "status-authority",
+            "publicKey" : "wGVJj/tlNpl+qpt9rC+s2bmsj+xYdfKQ7l7IjlNX1UM=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-0000005A7A05"
+          },
+          "designatedAt" : "2026-10-01T08:00:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "designate_link_status_authority",
+          "signature" : "r9SZSN0e/bbv69KEqwR/L5gje2xjLRyaVdrORjR3mRqXMTusrI4eRjHR1ANr2gxoqzThuMrPsZCmisotys91BA==",
+          "version" : 1
+        },
+        "list" : {
+          "authorityUUID" : "6F1C2B0A-0000-4000-8000-0000005A7A05",
+          "issuedAt" : "2026-10-27T11:59:00Z",
+          "ownerUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+          "purpose" : "link_status_list",
+          "signature" : "X2o7ZRVQbl93betkOOogO2Gs6Fhv3aS31fcLRtfgnZ6sEDi2oBRUMP5kiyAdRxq70AGuzBZIgc7PlomBehWqDg==",
+          "validCredentialIDs" : [
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000001",
+            "cell:///identity/6F1C2B0A-0000-4000-8000-000000000B0B/claims/C1A10000-0000-4000-8000-000000000007"
+          ],
+          "version" : 1
+        }
+      },
+      "expect" : "link_status_list_not_signed_by_authority",
+      "id" : "status.tampered-list",
+      "now" : "2026-10-27T12:00:00Z",
+      "ownerKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    }
+  ],
+  "verifyAt" : "2026-10-27T12:00:00Z",
+  "version" : 1
+}
