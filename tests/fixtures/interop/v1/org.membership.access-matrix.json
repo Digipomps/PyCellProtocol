@@ -1,0 +1,96 @@
+{
+  "schema": "haven.interop.org-membership-access-matrix.v1",
+  "description": "Does a membership credential from a group open a cell whose Agreement condition asks for membership (requirement «member»: credentialSubject.role == member) or for eID membership (requirement «national-id»: credentialSubject.admittedVia == national-id:NO, which only a membership credential carries)? Every implementation runs each scenario through its own condition path (Swift: ProvedClaimCondition + TrustedIssuerCell) and must reach `decision`, with `reason` among the TrustedIssuer reasons. Swift issues fresh credentials at run time; Python and Go use org.membership.moderator / org.membership.national-id / org.membership.tampered with org.status.* and move the clock instead. PDD_medlemsbevis-gruppe_2026-11-24, test.access.matrix.",
+  "contextId": "informasjonssystemer.member",
+  "maximumMirrorAgeSeconds": 600,
+  "scenarios": [
+    {
+      "id": "moderator-member",
+      "description": "Godtatt av moderator; vilkåret ber om medlemskap.",
+      "admittedVia": "moderator",
+      "tamper": false,
+      "issuerTrusted": true,
+      "status": "fresh",
+      "requirement": "member",
+      "decision": "met",
+      "reason": "revocation_status_valid"
+    },
+    {
+      "id": "eid-member",
+      "description": "Godtatt med eID; vilkåret ber om medlemskap.",
+      "admittedVia": "national-id:NO",
+      "tamper": false,
+      "issuerTrusted": true,
+      "status": "fresh",
+      "requirement": "member",
+      "decision": "met",
+      "reason": "revocation_status_valid"
+    },
+    {
+      "id": "moderator-where-eid-required",
+      "description": "Godtatt av moderator; vilkåret ber om eID-medlemskap.",
+      "admittedVia": "moderator",
+      "tamper": false,
+      "issuerTrusted": true,
+      "status": "fresh",
+      "requirement": "national-id",
+      "decision": "unresolved",
+      "reason": "claim_predicate_not_met"
+    },
+    {
+      "id": "eid-where-eid-required",
+      "description": "Godtatt med eID; vilkåret ber om eID-medlemskap.",
+      "admittedVia": "national-id:NO",
+      "tamper": false,
+      "issuerTrusted": true,
+      "status": "fresh",
+      "requirement": "national-id",
+      "decision": "met",
+      "reason": "revocation_status_valid"
+    },
+    {
+      "id": "revoked",
+      "description": "Moderator har trukket medlemskapet tilbake.",
+      "admittedVia": "national-id:NO",
+      "tamper": false,
+      "issuerTrusted": true,
+      "status": "revoked",
+      "requirement": "member",
+      "decision": "unresolved",
+      "reason": "revocation_check_failed"
+    },
+    {
+      "id": "tampered",
+      "description": "admittedVia er endret fra moderator til national-id:NO etter signering.",
+      "admittedVia": "moderator",
+      "tamper": true,
+      "issuerTrusted": true,
+      "status": "fresh",
+      "requirement": "national-id",
+      "decision": "unresolved",
+      "reason": "vc_signature_invalid"
+    },
+    {
+      "id": "issuer-not-trusted",
+      "description": "Noden har ikke registrert gruppa som utsteder.",
+      "admittedVia": "national-id:NO",
+      "tamper": false,
+      "issuerTrusted": false,
+      "status": "fresh",
+      "requirement": "member",
+      "decision": "unresolved",
+      "reason": "issuer_not_registered_or_inactive"
+    },
+    {
+      "id": "status-unknown",
+      "description": "Speilet av statuslisten er eldre enn 600 sekunder. Ukjent stenger.",
+      "admittedVia": "national-id:NO",
+      "tamper": false,
+      "issuerTrusted": true,
+      "status": "stale",
+      "requirement": "member",
+      "decision": "unresolved",
+      "reason": "revocation_status_unknown"
+    }
+  ]
+}

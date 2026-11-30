@@ -51,7 +51,7 @@ def _policy(case: dict) -> org.GovernancePolicy:
 
 
 def test_org_cases_present():
-    assert len(CASES) == 23
+    assert len(CASES) == 30
     assert {case["type"] for case in CASES.values()} == set(TYPES)
 
 
@@ -329,3 +329,127 @@ def test_access_matrix_matches_shared_table(scenario):
         registry=registry, now=now)
     assert ("met" if result.decision == "trusted" else "unresolved") == scenario["decision"], result.reasons
     assert scenario["reason"] in result.reasons
+
+
+# ---------------------------------------------------------------------------
+# Membership (PDD_medlemsbevis-gruppe_2026-11-24): moderator, admittedVia,
+# the national-ID pseudonym and the shared access table (Python column)
+# ---------------------------------------------------------------------------
+
+CAROL = PARTY["carol"]
+
+
+def test_membership_policy_and_credentials_build_like_swift():
+    custodian_sign, _ = v.ed25519_signer(SEEDS["custodian"])
+    moderated = org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]],
+                                       agreement=org.ROLES_ONE_GOVERNANCE_ALL,
+                                       valid_from="2026-10-01T00:00:00Z", moderators=[CAROL])
+    assert moderated.to_json_bytes() == _b(CASES["org.policy.moderated"]["encodedBase64"])
+    assert moderated.policy_hash() == _b(CASES["org.policy.moderated"]["related"]["policyHashBase64"])
+
+    for case_id, via, serial in (("org.membership.moderator", org.ADMITTED_BY_MODERATOR, "0101"),
+                                 ("org.membership.national-id", org.ADMITTED_BY_NATIONAL_ID_NO, "0102")):
+        credential = org.unsigned_role_credential(
+            organization_anchor_id=ANCHOR, credential_type="InteropGruppeRoleCredential",
+            custodian=PARTY["custodian"], subject=PARTY["bob"], role=org.MEMBER_ROLE, cohort=None,
+            valid_until="2027-06-30", policy_hash=moderated.policy_hash(),
+            issued_at=il.parse_iso8601("2026-10-27T11:59:45Z").timestamp(),
+            claim_uuid=f"0201E000-0000-4000-8000-00000000{serial}", admitted_via=via)
+        credential.proof.signature_data = custodian_sign(credential.unsigned_bytes())
+        assert credential.to_json_bytes() == _b(CASES[case_id]["encodedBase64"]), case_id
+        assert org.role_summary(credential, "Interop-gruppa (test)") == CASES[case_id]["related"]["summary"]
+        assert org.role_payload_hash(credential) == _b(CASES[case_id]["related"]["payloadHashBase64"])
+        assert "pseudonym" not in json.dumps(credential.credential_subject)
+
+
+def test_policy_without_moderators_is_unchanged():
+    plain = _policy_for(["alice"])
+    assert [rule.rule_id for rule in plain.rules] == [org.ROLES_RULE_ID, org.GOVERNANCE_RULE_ID]
+    assert plain.to_json_bytes() == _b(CASES["org.policy.v1"]["encodedBase64"])
+
+
+def test_admitted_via_only_on_membership():
+    common = dict(organization_anchor_id=ANCHOR, credential_type="X", custodian=PARTY["custodian"],
+                  subject=PARTY["bob"], cohort=None, valid_until="2027-06-30", policy_hash=b"\0" * 32,
+                  issued_at=0.0, claim_uuid="c")
+    with pytest.raises(org.OrganizationFailure):
+        org.unsigned_role_credential(role="researcher", admitted_via=org.ADMITTED_BY_MODERATOR, **common)
+    with pytest.raises(org.OrganizationFailure):
+        org.unsigned_role_credential(role=org.MEMBER_ROLE, **common)
+    with pytest.raises(org.OrganizationFailure):
+        org.unsigned_role_credential(role=org.MEMBER_ROLE, admitted_via="national-id:SE", **common)
+
+
+def test_moderator_admits_members_but_gives_no_other_role():
+    policy = _decode(CASES["org.policy.moderated"])
+    assert org.bundle_verdict(policy, _decode(CASES["org.bundle.membership-admit.moderator"]), NOW) == "met:medlemskap:0"
+    assert org.bundle_verdict(policy, _decode(CASES["org.bundle.role-issue.moderator"]), NOW) == \
+        CASES["org.bundle.role-issue.moderator"]["expect"]["verdict"]
+    # The owner may still admit by the roles quorum (clause 1).
+    owner_admit = _bundle(_proposal(policy, action=org.MEMBERSHIP_ADMIT, label="owner-admit"), ["alice"])
+    assert org.bundle_verdict(policy, owner_admit, NOW) == "met:medlemskap:1"
+
+
+def test_owner_who_is_moderator_is_one_member_with_both_roles():
+    policy = org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]], agreement=org.ROLES_ONE_GOVERNANCE_ALL,
+                                    valid_from="2026-10-01T00:00:00Z", moderators=[PARTY["alice"]])
+    assert [member.roles for member in policy.members] == [[org.OWNER, org.MODERATOR]]
+    with pytest.raises(org.OrganizationFailure):
+        org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]], agreement=org.ROLES_ONE_GOVERNANCE_ALL,
+                               valid_from="2026-10-01T00:00:00Z", moderators=[CAROL, CAROL])
+
+
+MEMBERSHIP_MATRIX = json.loads((FIXTURES / "org.membership.access-matrix.json").read_text(encoding="utf-8"))
+REQUIREMENTS = {
+    "member": (org.FIELD_ROLE, org.MEMBER_ROLE),
+    "national-id": (org.FIELD_ADMITTED_VIA, org.ADMITTED_BY_NATIONAL_ID_NO),
+}
+
+
+@pytest.mark.parametrize("scenario", MEMBERSHIP_MATRIX["scenarios"], ids=lambda s: s["id"])
+def test_membership_access_matrix_matches_shared_table(scenario):
+    if scenario["tamper"]:
+        case_id = "org.membership.tampered"
+    elif scenario["admittedVia"] == org.ADMITTED_BY_MODERATOR:
+        case_id = "org.membership.moderator"
+    else:
+        case_id = "org.membership.national-id"
+    credential = _decode(CASES[case_id])
+    issuer = CASES[case_id]["related"]["issuerDID"]
+    registry = org.CredentialStatusRegistry()
+    mirrored_at = NOW - MEMBERSHIP_MATRIX["maximumMirrorAgeSeconds"] - 1 if scenario["status"] == "stale" else NOW
+    registry.accept(_decode(CASES["org.status.v1"]), now=mirrored_at)
+    if scenario["status"] == "revoked":
+        registry.accept(_decode(CASES["org.status.membership-revoked"]), now=mirrored_at)
+    path, value = REQUIREMENTS[scenario["requirement"]]
+    result = org.role_access(
+        credential,
+        trusted_issuers={issuer: [MEMBERSHIP_MATRIX["contextId"]]} if scenario["issuerTrusted"] else {},
+        context_id=MEMBERSHIP_MATRIX["contextId"], requester_did=il.did_key(PARTY["bob"]),
+        required_type="InteropGruppeRoleCredential", expected_role=value, subject_path=path,
+        registry=registry, now=NOW)
+    assert ("met" if result.decision == "trusted" else "unresolved") == scenario["decision"], result.reasons
+    assert scenario["reason"] in result.reasons
+
+
+PSEUDONYMS = json.loads((FIXTURES / "org.membership.pseudonym-vectors.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("vector", PSEUDONYMS["vectors"], ids=lambda x: x["id"])
+def test_national_id_pseudonym_matches_swift(vector):
+    assert PSEUDONYMS["domain"] == org.NATIONAL_ID_PSEUDONYM_DOMAIN
+    assert org.group_national_id_pseudonym(
+        key=bytes.fromhex(vector["keyHex"]), group_anchor_id=vector["groupAnchorID"],
+        country=vector["country"], number=vector["number"]) == vector["pseudonym"]
+
+
+def test_national_id_pseudonym_refuses_bad_input():
+    key = bytes.fromhex(PSEUDONYMS["vectors"][0]["keyHex"])
+    for bad in PSEUDONYMS["malformed"]:
+        with pytest.raises(org.OrganizationFailure) as failure:
+            org.group_national_id_pseudonym(key=key, group_anchor_id="entity:a", number=bad["number"])
+        assert failure.value.args[0] == bad["error"]
+    with pytest.raises(org.OrganizationFailure) as failure:
+        org.group_national_id_pseudonym(key=bytes.fromhex(PSEUDONYMS["shortKey"]["keyHex"]),
+                                        group_anchor_id="entity:a", number="01017012345")
+    assert failure.value.args[0] == PSEUDONYMS["shortKey"]["error"]

@@ -414,6 +414,48 @@
       "flow" : "org",
       "id" : "org.status.wrong-key",
       "type" : "OrganizationRoleStatusList"
+    },
+    {
+      "file" : "org.policy.moderated.json",
+      "flow" : "org",
+      "id" : "org.policy.moderated",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.membership.moderator.json",
+      "flow" : "org",
+      "id" : "org.membership.moderator",
+      "type" : "VCClaim"
+    },
+    {
+      "file" : "org.membership.national-id.json",
+      "flow" : "org",
+      "id" : "org.membership.national-id",
+      "type" : "VCClaim"
+    },
+    {
+      "file" : "org.membership.tampered.json",
+      "flow" : "org",
+      "id" : "org.membership.tampered",
+      "type" : "VCClaim"
+    },
+    {
+      "file" : "org.bundle.membership-admit.moderator.json",
+      "flow" : "org",
+      "id" : "org.bundle.membership-admit.moderator",
+      "type" : "ApprovalBundle"
+    },
+    {
+      "file" : "org.bundle.role-issue.moderator.json",
+      "flow" : "org",
+      "id" : "org.bundle.role-issue.moderator",
+      "type" : "ApprovalBundle"
+    },
+    {
+      "file" : "org.status.membership-revoked.json",
+      "flow" : "org",
+      "id" : "org.status.membership-revoked",
+      "type" : "OrganizationRoleStatusList"
     }
   ],
   "generator" : "Tests\/CellBaseTests\/InteropFixturesV1Tests.swift",
@@ -461,6 +503,17 @@
       },
       "name" : "custodian",
       "seedHex" : "aaae460dd8df858642b9949f59762759f03ffb4328520a64b6040ca7cf159dfa"
+    },
+    {
+      "descriptor" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "carol",
+        "publicKey" : "DK\/ldrqzUKcO8NVBJTlIoyxPm5C4bs\/Hl8mONpaXHVY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000CA70"
+      },
+      "name" : "carol",
+      "seedHex" : "2e186df4d6c06ce1298577401379fc3cc0a6b5655ea83e35d59e4273daebd9fb"
     }
   ],
   "schema" : "haven.interop.fixtures.v1",
