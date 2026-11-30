@@ -175,6 +175,7 @@ def verify_link_admission(
         status="active",
         linked_at=iso8601(now),
         revocation_reference=subject.revocation_reference,
+        valid_until=subject.valid_until,
     )
     return AdmissionResult(
         record=record, credential_id=credential.id, presentation_id=presentation.id, valid_until=subject.valid_until
@@ -301,6 +302,13 @@ class LinkStatusBook:
                 raise StatusFailure("link_status_list_older_than_held")
         self._held[owner_key.uuid] = (envelope, issued_at)
 
+    def held(self, owner_uuid: str) -> Optional[EntityLinkStatusEnvelope]:
+        held = self._held.get(owner_uuid)
+        return held[0] if held is not None else None
+
+    def forget(self, owner_uuid: str) -> None:
+        self._held.pop(owner_uuid, None)
+
     def standing(self, link_id: str, *, owner_uuid: str, now: float) -> str:
         """made_here | on_fresh_list | no_fresh_list | not_on_list. Usable: the first two."""
         credential_id = credential_id_for_admitted_link(link_id)
@@ -321,3 +329,114 @@ class LinkStatusBook:
             "no_fresh_list": "linked_identity_status_list_stale",
             "not_on_list": "linked_identity_not_on_status_list",
         }.get(standing)
+
+
+def designate_status_authority(
+    authority: IdentityPublicKeyDescriptor, *, owner_uuid: str, owner_signer: Callable[[bytes], bytes], now: float
+) -> EntityLinkStatusAuthority:
+    """`EntityLinkStatus.designate`: the owner key points out who signs the lists."""
+    designation = EntityLinkStatusAuthority(owner_uuid=owner_uuid, authority=authority, designated_at=iso8601(now))
+    signature = owner_signer(designation.canonical_payload())
+    if not signature:
+        raise StatusFailure("link_status_signing_failed")
+    return designation.replace(signature=signature)
+
+
+def issue_status_list(
+    valid_credential_ids: Iterable[str],
+    *,
+    owner_uuid: str,
+    authority_uuid: str,
+    authority_signer: Callable[[bytes], bytes],
+    now: float,
+) -> EntityLinkStatusList:
+    """`EntityLinkStatus.issue`: the credentials the entity stands by now, sorted."""
+    status = EntityLinkStatusList(
+        owner_uuid=owner_uuid,
+        issued_at=iso8601(now),
+        valid_credential_ids=sorted(valid_credential_ids),
+        authority_uuid=authority_uuid,
+    )
+    signature = authority_signer(status.canonical_payload())
+    if not signature:
+        raise StatusFailure("link_status_signing_failed")
+    return status.replace(signature=signature)
+
+
+# ---------------------------------------------------------------------------
+# What a key sends to a host that has not seen it before
+# ---------------------------------------------------------------------------
+
+CHALLENGE_LIFETIME = 300.0
+CHALLENGE_CAPACITY = 256
+CHALLENGE_CAPACITY_PER_REQUESTER = 4
+
+
+@dataclass
+class EntityLinkAdmissionChallenge(WireModel):
+    challenge_id: str
+    challenge: bytes
+    #: The domain the presentation must be bound to: this host, as it names itself.
+    domain: str
+    expires_at: str
+
+    SPECS = {
+        "challenge_id": _s("challengeID"),
+        "challenge": _s("challenge", "bytes"),
+        "domain": _s("domain"),
+        "expires_at": _s("expiresAt"),
+    }
+
+
+@dataclass
+class EntityLinkAdmissionEnvelope(WireModel):
+    challenge_id: str
+    credential: VCClaim
+    presentation: VCPresentation
+    issuer_identity: IdentityPublicKeyDescriptor
+    #: The entity's current status list, carried by the key itself.
+    status: Optional[EntityLinkStatusEnvelope] = None
+
+    SPECS = {
+        "challenge_id": _s("challengeID"),
+        "credential": _s("credential", "model", model=VCClaim),
+        "presentation": _s("presentation", "model", model=VCPresentation),
+        "issuer_identity": _s("issuerIdentity", "model", model=IdentityPublicKeyDescriptor),
+        "status": _s("status", "model", model=EntityLinkStatusEnvelope, optional=True),
+    }
+
+
+class LinkAdmissionChallenges:
+    """`EntityLinkAdmissionChallenges`: each challenge is used once, lives five
+    minutes, and the number waiting is bounded, in all and for each key that
+    asks. Any key may ask, so one key must not be able to take all of them."""
+
+    def __init__(self, random_bytes: Callable[[int], bytes], new_id: Callable[[], str]) -> None:
+        self._pending: dict[str, tuple[bytes, str, float, Optional[str]]] = {}
+        self._random_bytes = random_bytes
+        self._new_id = new_id
+
+    def issue(self, *, domain: str, requester: Optional[str], now: float) -> EntityLinkAdmissionChallenge:
+        self._pending = {key: entry for key, entry in self._pending.items() if entry[2] > now}
+        if len(self._pending) >= CHALLENGE_CAPACITY:
+            raise AdmissionFailure("link_admission_too_many_pending_challenges")
+        if requester is not None:
+            waiting = sum(1 for entry in self._pending.values() if entry[3] == requester)
+            if waiting >= CHALLENGE_CAPACITY_PER_REQUESTER:
+                raise AdmissionFailure("link_admission_too_many_pending_challenges")
+        challenge = self._random_bytes(32)
+        if len(challenge) != 32:
+            raise RuntimeError("the host's random source did not give 32 bytes")
+        challenge_id = self._new_id()
+        expires_at = now + CHALLENGE_LIFETIME
+        self._pending[challenge_id] = (challenge, domain, expires_at, requester)
+        return EntityLinkAdmissionChallenge(
+            challenge_id=challenge_id, challenge=challenge, domain=domain, expires_at=iso8601(expires_at)
+        )
+
+    def consume(self, challenge_id: str, *, now: float) -> Optional[tuple[bytes, str]]:
+        """Removes the challenge whether or not the proof that follows holds."""
+        entry = self._pending.pop(challenge_id, None)
+        if entry is None or entry[2] <= now:
+            return None
+        return entry[0], entry[1]

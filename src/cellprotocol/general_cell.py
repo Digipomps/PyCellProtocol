@@ -7,6 +7,7 @@ from typing import Any, AsyncIterator
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from . import agreement as agreements
+from . import link_registry
 from .agreement import AgreementRequest, AgreementTemplate, Contract, Grant, evaluating_conditions
 from .identity import Identity, proves_identity_control, same_identity_reference
 from .keypath import KeyPathError, get_keypath, set_keypath
@@ -101,6 +102,9 @@ class GeneralCell:
         self._revoked_before: dict[str, float] = {}
         self._clock_for_contracts = agreements.now
         self.identity_domain: str | None = None
+        # Which keys are the same entity as an owner on this host. Every cell
+        # asks the same registry; only an EntityAnchorCell writes to it.
+        self.link_registry = link_registry.shared
         self._storage: dict[str, Any] = {}
         self._get_handlers: dict[str, GetHandler] = {}
         self._set_handlers: dict[str, SetHandler] = {}
@@ -343,8 +347,12 @@ class GeneralCell:
         now = self._clock_for_contracts()
         template = self.agreement_template
         for contract in list(self._contracts):
+            # The contract's own subject, or another whole key of the same entity.
+            via_entity = False
             if not same_identity_reference(requester, contract.subject):
-                continue
+                if not await self._same_entity_as(requester, contract.subject):
+                    continue
+                via_entity = True
             if contract.issued_at <= self._revoked_before.get(contract.subject.uuid, float("-inf")) or not contract.active(now):
                 continue
             if not (
@@ -355,8 +363,79 @@ class GeneralCell:
                 continue
             if not any(grant.grants(requested) for grant in contract.grants):
                 continue
-            if await self._conditions_hold(contract.conditions, requester):
-                return True
+            if not await self._conditions_hold(contract.conditions, requester):
+                continue
+            # The link may have been revoked while the conditions were evaluated.
+            if via_entity and not await self._same_entity_as(requester, contract.subject):
+                continue
+            if contract.issued_at <= self._revoked_before.get(contract.subject.uuid, float("-inf")):
+                continue
+            return True
+        return False
+
+    # -- linked keys ----------------------------------------------------------
+    # purpose://candidate.entitetsutvidelse.any-scaffold: the decisions below
+    # are the ones Swift `GeneralCell` makes, for every cell and every scaffold.
+
+    def _link_domain(self) -> str:
+        return self.identity_domain or link_registry.DEFAULT_IDENTITY_DOMAIN
+
+    def _link_now(self) -> float:
+        return self._clock_for_contracts()
+
+    async def _linked_as_owner(self, requester: Any | None) -> Any | None:
+        """The whole link that makes `requester` the same entity as the owner,
+        once the requester has proven the key the link names. A record in the
+        registry alone never proves key control."""
+        if requester is None or self.owner is None:
+            return None
+        # The entity is the one with this cell's owner key, not anyone under the same UUID.
+        owner_key = link_registry.descriptor_of(self.owner)
+        record = self.link_registry.same_entity_link(
+            owner_key,
+            requester.uuid,
+            link_registry.signing_key_of(requester),
+            self._link_domain(),
+            now=self._link_now(),
+        )
+        if record is None:
+            return None
+        trusted = link_registry.identity_from(record.linked_identity)
+        if trusted is None or not await proves_identity_control(requester, trusted):
+            return None
+        # Still there after the proof was awaited.
+        current = self.link_registry.same_entity_link(
+            owner_key, requester.uuid, link_registry.signing_key_of(requester), self._link_domain(), now=self._link_now()
+        )
+        return current if current is not None and current.link_id == record.link_id else None
+
+    async def _same_entity_as(self, requester: Any, subject: Any) -> bool:
+        """An agreement is given to an entity, so every whole key of that
+        entity may use it. The requester is held to the key the registry
+        names: the same reference a contract's own subject is held to, and a
+        signature whenever the requester can sign. A link that is not whole
+        inherits nothing."""
+        match = self.link_registry.same_entity_match(
+            requester.uuid,
+            link_registry.signing_key_of(requester),
+            getattr(subject, "uuid", ""),
+            link_registry.signing_key_of(subject),
+            self._link_domain(),
+            now=self._link_now(),
+        )
+        if match is None:
+            return False
+        trusted = link_registry.identity_from(match.requester_key)
+        if trusted is None or not same_identity_reference(requester, trusted):
+            return False
+        if getattr(requester, "identityVault", None) is not None:
+            return await proves_identity_control(requester, trusted)
+        return True
+
+    async def validate_cell_specific_access(self, permission: str, keypath: str, requester: Any | None) -> bool:
+        """A cell's own exception from «all access by owner proof or
+        agreement». None by default."""
+        _ = permission, keypath, requester
         return False
 
     def remove_contracts(self, subject_uuid: str) -> None:
@@ -411,10 +490,34 @@ class GeneralCell:
             return True
         if await proves_identity_control(requester, self.owner):
             return True
+        if await self._linked_as_owner(requester) is not None:
+            return True
+        if await self.validate_cell_specific_access(permission, keypath, requester):
+            return True
         return await self.contract_allows(permission, keypath, requester)
+
+    def _link_refusal(self, requester: Any | None) -> str | None:
+        """Why a linked key was refused, when the reason is this host's status list."""
+        if requester is None:
+            return None
+        blocked = self.link_registry.blocked_admitted_link(
+            requester.uuid, link_registry.signing_key_of(requester), self._link_domain(), now=self._link_now()
+        )
+        if blocked is None:
+            return None
+        _owner_uuid, record, standing = blocked
+        if standing == "not_on_list":
+            return f"linked_identity_not_on_status_list: the requester's link ({record.link_id}) is not on the entity's current status list"
+        return (
+            "linked_identity_status_list_stale: this host holds no status list for the entity that is at most "
+            f"ten minutes old, so the requester's link ({record.link_id}) cannot be used"
+        )
 
     async def _require_access(self, permission: str, keypath: str, requester: Any | None) -> None:
         if not await self.validate_access(permission, keypath, requester):
+            refusal = self._link_refusal(requester)
+            if refusal is not None:
+                raise PermissionError(f"Cell access denied: {refusal}")
             raise PermissionError("Cell access denied: requester did not prove control of the owner identity and holds no contract that allows it")
 
 

@@ -369,6 +369,9 @@ class SameEntityIdentityLinkCredentialSubject(WireModel):
     valid_until: str
     link_type: str = "same_entity"
     revocation_reference: Optional[str] = None
+    #: The passkey confirmation the link was approved with, so that a host
+    #: that sees only the credential can ask for it too.
+    fresh_auth_evidence: Optional[IdentityLinkFreshAuthEvidence] = None
 
     SPECS = {
         "id": _s("id"),
@@ -383,6 +386,7 @@ class SameEntityIdentityLinkCredentialSubject(WireModel):
         "assurance_level": _s("assuranceLevel"),
         "valid_until": _s("validUntil"),
         "revocation_reference": _s("revocationReference", optional=True),
+        "fresh_auth_evidence": _s("freshAuthEvidence", "model", model=IdentityLinkFreshAuthEvidence, optional=True),
     }
 
 
@@ -401,6 +405,8 @@ class IdentityLinkRecord(WireModel):
     last_used_at: Optional[str] = None
     revoked_at: Optional[str] = None
     revocation_reference: Optional[str] = None
+    #: Set on a link admitted from a portable credential: the credential's own end.
+    valid_until: Optional[str] = None
 
     SPECS = {
         "link_id": _s("linkID"),
@@ -416,7 +422,15 @@ class IdentityLinkRecord(WireModel):
         "last_used_at": _s("lastUsedAt", optional=True),
         "revoked_at": _s("revokedAt", optional=True),
         "revocation_reference": _s("revocationReference", optional=True),
+        "valid_until": _s("validUntil", optional=True),
     }
+
+    def is_current(self, now: float) -> bool:
+        """Swift `isCurrent(at:)`: false once `validUntil` has passed, or cannot be read."""
+        if self.valid_until is None:
+            return True
+        expiry = parse_iso8601(self.valid_until)
+        return expiry is not None and expiry.timestamp() >= now
 
 
 @dataclass
@@ -466,6 +480,9 @@ class IdentityLinkApprovalEnvelope(WireModel):
     fresh_auth_performed_at: Optional[str] = None
     fresh_auth_evidence: Optional[IdentityLinkFreshAuthEvidence] = None
     revocation_reference: Optional[str] = None
+    #: How long the credential may be shown to other hosts. Unset, it lives as
+    #: long as the approval (five minutes by default): enough for this host only.
+    credential_valid_until: Optional[str] = None
 
     SPECS = {
         "request": _s("request", "model", model=IdentityEnrollmentRequest),
@@ -479,7 +496,13 @@ class IdentityLinkApprovalEnvelope(WireModel):
         "fresh_auth_performed_at": _s("freshAuthPerformedAt", optional=True),
         "fresh_auth_evidence": _s("freshAuthEvidence", "model", model=IdentityLinkFreshAuthEvidence, optional=True),
         "revocation_reference": _s("revocationReference", optional=True),
+        "credential_valid_until": _s("credentialValidUntil", optional=True),
     }
+
+
+#: The longest a portable link credential may live before the key has to
+#: fetch a new one from a host that knows it.
+MAX_PORTABLE_CREDENTIAL_LIFETIME = 30 * 24 * 3600.0
 
 
 @dataclass
@@ -651,6 +674,9 @@ def _validate_credential(
         or subject.approved_scopes != approval.approved_scopes
     ):
         raise LinkFailure("invalidCredentialSubject", "approval linkage")
+    # The credential may carry the passkey confirmation, never another one than the approval's.
+    if subject.fresh_auth_evidence is not None and subject.fresh_auth_evidence != approval.fresh_auth_evidence:
+        raise LinkFailure("invalidCredentialSubject", "fresh auth evidence")
     _ensure_not_expired(subject.valid_until, now)
     return subject
 
@@ -735,6 +761,12 @@ def approve_enrollment(
         expiry = parsed.timestamp()
     else:
         expiry = now + 300
+    credential_expiry = expiry
+    if envelope.credential_valid_until is not None:
+        requested = parse_iso8601(envelope.credential_valid_until)
+        if requested is None or not (now < requested.timestamp() <= now + MAX_PORTABLE_CREDENTIAL_LIFETIME):
+            raise LinkFailure("invalidExpiry", envelope.credential_valid_until)
+        credential_expiry = requested.timestamp()
     performed: Optional[str] = envelope.fresh_auth_performed_at
     if performed is not None and parse_iso8601(performed) is None:
         raise LinkFailure("invalidExpiry", performed)
@@ -777,8 +809,9 @@ def approve_enrollment(
         enrollment_request_hash=hash_,
         assurance_source="fresh_auth_and_possession" if approval.fresh_auth_required else "possession_only",
         assurance_level="high" if approval.fresh_auth_required else "medium",
-        valid_until=iso8601(expiry),
+        valid_until=iso8601(credential_expiry),
         revocation_reference=envelope.revocation_reference,
+        fresh_auth_evidence=approval.fresh_auth_evidence,
     )
     credential = VCClaim.issue(
         credential_type=CREDENTIAL_TYPE,

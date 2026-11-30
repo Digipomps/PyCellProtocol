@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 import base64
+import os
 import time
 from typing import Any, Awaitable, Callable, Optional, TypeVar
 from uuid import uuid4
 
 from ..general_cell import FlowElement, GeneralCell
 from ..identity import proves_identity_control
+from .. import link_registry
 from ..interop import identity_link as il
+from ..interop import link_admission as la
 from ..interop.models import IdentityPublicKeyDescriptor, WireDecodeError
 from ..interop.verify import VerificationFailure
 from ..keypath import get_keypath, set_keypath
@@ -31,21 +34,36 @@ IDENTITY_LINK_ACTIONS = [
     "identityLinks.approveEnrollment",
     "identityLinks.completeEnrollment",
     "identityLinks.revoke",
+    "identityLinks.admissionChallenge",
+    "identityLinks.admit",
+    "identityLinks.designateStatusAuthority",
+    "identityLinks.statusList",
+    "identityLinks.acceptStatus",
 ]
+
+#: purpose://candidate.entitetsutvidelse.credential-admits. The one exception
+#: from «all access by owner proof or agreement», the same in Swift and Go: a
+#: key this host has never seen may ask for a challenge and hand in its link
+#: proof. What it hands in proves itself, and nothing is read or changed for
+#: a caller whose proof does not hold.
+OPEN_LINK_ADMISSION_ENTRIES = frozenset({"identityLinks.admissionChallenge", "identityLinks.admit"})
+
+STATUS_AUTHORITY_CONTEXT = "entity-link-status"
+STATUS_AUTHORITY_KEYPATH = "identityLinks.statusAuthority"
+
+
+def is_identity_link_keypath(keypath: str) -> bool:
+    """`EntityAnchorLinkGuard.isIdentityLinkKeypath`: the first segment, however the rest is written."""
+    trimmed = keypath.strip().lstrip(".")
+    first = trimmed.split(".", 1)[0].split("[", 1)[0]
+    return first.strip() == "identityLinks"
 
 T = TypeVar("T")
 
 
 def descriptor_for(identity: Any) -> Optional[IdentityPublicKeyDescriptor]:
     """`IdentityLinkProtocolService.descriptor(for:)` for a Python identity."""
-    key = getattr(identity, "publicSecureKey", None)
-    if not isinstance(key, str):
-        return None
-    try:
-        raw = base64.b64decode(key, validate=True)
-    except ValueError:
-        return None
-    return IdentityPublicKeyDescriptor(uuid=identity.uuid, public_key=raw, display_name=getattr(identity, "displayName", None))
+    return link_registry.descriptor_of(identity)
 
 
 async def with_identity_signer(identity: Any, build: Callable[[Callable[[bytes], bytes]], T]) -> T:
@@ -78,10 +96,28 @@ class EntityAnchorCell(GeneralCell):
         uuid: str | None = None,
         clock: Callable[[], float] = time.time,
         new_uuid: Callable[[], str] = lambda: str(uuid4()).upper(),
+        registry: Optional[link_registry.IdentityLinkRegistry] = None,
+        status_vault: Any | None = None,
     ) -> None:
         super().__init__(owner=owner, name=name, uuid=uuid)
         self._clock = clock
         self._new_uuid = new_uuid
+        if registry is not None:
+            self.link_registry = registry
+        # Where the key that signs this entity's status lists is kept.
+        self._status_vault = status_vault
+        self._status_designation: Optional[la.EntityLinkStatusAuthority] = None
+        self.link_challenges = la.LinkAdmissionChallenges(os.urandom, new_uuid)
+        # What the host demands of a link made elsewhere, and who the host is.
+        # A scaffold sets these at startup; they are never read from a request.
+        self.require_fresh_auth_evidence = False
+        self.admission_fresh_auth_verifier: Optional[la.AdmissionFreshAuthVerifier] = None
+        self.host_audience: Optional[str] = None
+        self.host_origin: Optional[str] = None
+        # The owner key is one of the entity's whole keys.
+        owner_key = descriptor_for(owner) if owner is not None else None
+        if owner_key is not None:
+            self.link_registry.bind_owner(owner_key)
         self._storage = {root: {} for root in ENTITY_ROOTS}
         self._storage["chronicle"] = []
         for root in ENTITY_ROOTS:
@@ -90,6 +126,26 @@ class EntityAnchorCell(GeneralCell):
             self._set_handlers[root] = self._set_entity
         for action in [*IDENTITY_LINK_ACTIONS, "entity.batchPersist"]:
             self._set_handlers[action] = self._set_entity_action
+
+    # -- access ---------------------------------------------------------------
+
+    def _link_now(self) -> float:
+        return self._clock()
+
+    async def validate_cell_specific_access(self, permission: str, keypath: str, requester: Any | None) -> bool:
+        _ = requester
+        return permission == "-w--" and keypath in OPEN_LINK_ADMISSION_ENTRIES
+
+    def _owner_key(self) -> IdentityPublicKeyDescriptor:
+        owner_key = descriptor_for(self.owner) if self.owner is not None else None
+        if owner_key is None:
+            raise il.LinkFailure("missingRequiredContext", "ownerIdentity")
+        return owner_key
+
+    def _belongs_to_entity(self, candidate: Optional[IdentityPublicKeyDescriptor]) -> bool:
+        return candidate is not None and self.link_registry.belongs_to_entity(
+            candidate, self._owner_key(), self._link_domain(), now=self._clock()
+        )
 
     # -- reads and plain writes ---------------------------------------------
 
@@ -125,6 +181,10 @@ class EntityAnchorCell(GeneralCell):
         seal = self.genesis_seal()
         if seal is not None and keypath.startswith(il.RECORDS_KEYPATH + ".") and keypath == il.record_keypath(seal.link_id):
             return _link_error(keypath, "genesisKeypathIsImmutable")
+        if is_identity_link_keypath(keypath):
+            # Links are written by the named actions only. What decides access
+            # is the registry, which is never filled from this storage.
+            return _link_error(keypath, "raw_link_write_not_allowed")
         set_keypath(self._storage, keypath, value)
         self._push_entity_event(keypath, value, "entity.identityLinks" if keypath.startswith("identityLinks") else "entity", requester)
         return {"status": "stored", "keypath": keypath}
@@ -145,6 +205,16 @@ class EntityAnchorCell(GeneralCell):
                 return self._complete(payload, requester)
             if keypath == "identityLinks.revoke":
                 return self._revoke(payload, requester)
+            if keypath == "identityLinks.admissionChallenge":
+                return self._admission_challenge(requester)
+            if keypath == "identityLinks.admit":
+                return self._admit(payload, requester)
+            if keypath == "identityLinks.designateStatusAuthority":
+                return await self._designate_status_authority(requester)
+            if keypath == "identityLinks.statusList":
+                return await self._status_list()
+            if keypath == "identityLinks.acceptStatus":
+                return self._accept_status(payload)
         except VerificationFailure as failure:
             return _link_error(keypath, failure.code)
         except (WireDecodeError, TypeError, ValueError, KeyError) as error:
@@ -166,6 +236,8 @@ class EntityAnchorCell(GeneralCell):
                 return {"status": "failed", "error": "invalid mutation"}
             if il.is_immutable_genesis_keypath(mutation["keypath"]):
                 return {"status": "failed", "error": "genesisKeypathIsImmutable"}
+            if is_identity_link_keypath(mutation["keypath"]):
+                return {"status": "failed", "error": "identity_links_not_entity_data"}
             set_keypath(self._storage, mutation["keypath"], mutation["value"])
             persisted.append(mutation["keypath"])
         response = {"status": "persisted", "schema": payload["schema"], "persistedPaths": persisted}
@@ -204,6 +276,8 @@ class EntityAnchorCell(GeneralCell):
         set_keypath(self._storage, il.SEAL_KEYPATH, seal_wire)
         set_keypath(self._storage, il.record_keypath(record.link_id), record_wire)
         set_keypath(self._storage, f"proofs.identityLinks.{il.safe_record_key(record.link_id)}", {"record": record_wire, "seal": seal_wire})
+        il.verify_genesis(seal, record)
+        self.link_registry.register(self._owner_key(), record)
         self._push_entity_event(il.SEAL_KEYPATH, seal_wire, "entity.identityLinks", requester)
         return seal, record
 
@@ -214,6 +288,9 @@ class EntityAnchorCell(GeneralCell):
         issuer = descriptor_for(requester)
         if issuer is None:
             raise il.LinkFailure("missingRequiredContext", "issuerIdentity")
+        # The key that signs an approval must already be the entity here.
+        if not self._belongs_to_entity(issuer):
+            raise il.LinkFailure("approver_is_not_the_entity", issuer.uuid)
         now, approval_id, credential_uuid = self._clock(), self._new_uuid(), self._new_uuid()
         package = await with_identity_signer(
             requester,
@@ -235,6 +312,15 @@ class EntityAnchorCell(GeneralCell):
 
     def _complete(self, payload: Any, requester: Any | None) -> dict[str, Any]:
         envelope = il.IdentityLinkCompletionEnvelope.from_wire(payload)
+        # The approval and the credential are signed by `issuerIdentity`. Unless
+        # that key already is this entity, anyone could approve their own link.
+        if not self._belongs_to_entity(envelope.issuer_identity):
+            raise il.LinkFailure("issuer_is_not_the_entity", envelope.issuer_identity.uuid)
+        # The host says who it is. What the envelope claims the host expects is not read.
+        if self.host_audience is not None:
+            envelope = envelope.replace(expected_audience=self.host_audience)
+        if self.host_origin is not None:
+            envelope = envelope.replace(expected_origin=self.host_origin)
         result = il.verify_completion(envelope, now=self._clock(), used_approval_jtis=self._used_approval_jtis())
         record_wire = result.record.to_wire()
         record_key = il.safe_record_key(result.record.link_id)
@@ -254,6 +340,7 @@ class EntityAnchorCell(GeneralCell):
             },
         )
         set_keypath(self._storage, f"identityLinks.usedApprovalJTIs.{il.safe_record_key(result.approval_jti)}", result.approval_jti)
+        self.link_registry.register(self._owner_key(), result.record, credential_id=result.credential_id)
         self._push_entity_event(record_keypath, record_wire, "entity.identityLinks", requester)
         return {
             "status": "completed",
@@ -279,11 +366,117 @@ class EntityAnchorCell(GeneralCell):
             raise il.LinkFailure("recordNotFound", link_id)
         record = il.IdentityLinkRecord.from_wire(stored)
         record = record.replace(status="revoked", revoked_at=il.iso8601(self._clock()))
+        # From here on no cell on this host counts the key as the entity.
+        self.link_registry.revoke(self._owner_key(), link_id, record.revoked_at or "")
         record_wire = record.to_wire()
         set_keypath(self._storage, record_keypath, record_wire)
         set_keypath(self._storage, f"proofs.identityLinks.{record_key}.record", record_wire)
         self._push_entity_event(record_keypath, record_wire, "entity.identityLinks", requester)
         return {"status": "revoked", "record": record_wire, "recordKeypath": record_keypath}
+
+    # -- a link made on another host ------------------------------------------
+
+    def _admission_challenge(self, requester: Any | None) -> dict[str, Any]:
+        asking = f"{getattr(requester, 'uuid', '')}:{getattr(requester, 'publicSecureKey', None) or ''}"
+        challenge = self.link_challenges.issue(
+            domain=self.host_audience or self._link_domain(), requester=asking, now=self._clock()
+        )
+        return {"status": "challenge", "admissionChallenge": challenge.to_wire()}
+
+    def _admit(self, payload: Any, requester: Any | None) -> dict[str, Any]:
+        envelope = la.EntityLinkAdmissionEnvelope.from_wire(payload)
+        owner_key = self._owner_key()
+        now = self._clock()
+        # The list the key carries from the entity's home is taken first: the
+        # issuer of the credential may itself be a key admitted here. The list
+        # proves itself against the owner key this host knows, whoever hands it in.
+        if envelope.status is not None:
+            self.link_registry.accept_status(owner_key, envelope.status, now=now)
+        # The challenge is this host's own and is spent whether or not the proof holds.
+        challenge = self.link_challenges.consume(envelope.challenge_id, now=now)
+        if challenge is None:
+            raise la.AdmissionFailure("link_admission_challenge_unknown_or_expired")
+        result = la.verify_link_admission(
+            envelope.credential,
+            envelope.presentation,
+            envelope.issuer_identity,
+            owner=owner_key,
+            identity_domain=self._link_domain(),
+            presentation_challenge=challenge[0],
+            presentation_domain=challenge[1],
+            now=now,
+            is_entity_key=self._belongs_to_entity,
+            # A host that demands a fresh passkey for linking demands it of links made elsewhere too.
+            require_fresh_auth_evidence=self.require_fresh_auth_evidence,
+            fresh_auth_verifier=self.admission_fresh_auth_verifier,
+        )
+        # Showing the credential again never brings back a link revoked here.
+        if not self.link_registry.admit(owner_key, result.record):
+            raise il.LinkFailure("replayDetected", result.record.link_id)
+        record_wire = result.record.to_wire()
+        record_key = il.safe_record_key(result.record.link_id)
+        record_keypath = f"identityLinks.records.{record_key}"
+        set_keypath(self._storage, record_keypath, record_wire)
+        set_keypath(
+            self._storage,
+            f"proofs.identityLinks.{record_key}",
+            {
+                "record": record_wire,
+                "credentialID": result.credential_id,
+                "presentationID": result.presentation_id,
+                "admittedAt": result.record.linked_at,
+            },
+        )
+        self._push_entity_event(record_keypath, record_wire, "entity.identityLinks", requester)
+        return {"status": "admitted", "record": record_wire, "recordKeypath": record_keypath}
+
+    # -- status list ----------------------------------------------------------
+
+    async def _status_authority(self) -> Any:
+        vault = self._status_vault or getattr(self.owner, "identityVault", None)
+        authority = await vault.identity(STATUS_AUTHORITY_CONTEXT, True) if vault is not None else None
+        if authority is None or descriptor_for(authority) is None:
+            raise la.StatusFailure("link_status_signing_failed")
+        return authority
+
+    async def _designate_status_authority(self, requester: Any | None) -> dict[str, Any]:
+        # Only the owner key itself points out who vouches for the entity's links.
+        if requester is None or requester.uuid != self.owner.uuid or not await proves_identity_control(requester, self.owner):
+            raise la.StatusFailure("link_status_authority_not_designated_by_owner")
+        authority = await self._status_authority()
+        designation = await with_identity_signer(
+            requester,
+            lambda sign: la.designate_status_authority(
+                descriptor_for(authority), owner_uuid=self.owner.uuid, owner_signer=sign, now=self._clock()
+            ),
+        )
+        self._status_designation = designation
+        wire = designation.to_wire()
+        set_keypath(self._storage, STATUS_AUTHORITY_KEYPATH, wire)
+        return {"status": "designated", "statusAuthority": wire}
+
+    async def _status_list(self) -> dict[str, Any]:
+        designation = self._status_designation
+        if designation is None:
+            raise la.StatusFailure("link_status_authority_not_designated_by_owner")
+        authority = await self._status_authority()
+        if not descriptor_for(authority).same_key(designation.authority):
+            raise la.StatusFailure("link_status_list_not_signed_by_authority")
+        now = self._clock()
+        valid = self.link_registry.valid_credential_ids(self._owner_key(), now=now)
+        status = await with_identity_signer(
+            authority,
+            lambda sign: la.issue_status_list(
+                valid, owner_uuid=self.owner.uuid, authority_uuid=authority.uuid, authority_signer=sign, now=now
+            ),
+        )
+        envelope = la.EntityLinkStatusEnvelope(designation=designation, list=status)
+        return {"status": "statusList", "linkStatus": envelope.to_wire()}
+
+    def _accept_status(self, payload: Any) -> dict[str, Any]:
+        envelope = la.EntityLinkStatusEnvelope.from_wire(payload)
+        self.link_registry.accept_status(self._owner_key(), envelope, now=self._clock())
+        return {"status": "accepted", "issuedAt": envelope.list.issued_at}
 
     def _push_entity_event(self, keypath: str, value: Any, topic: str, requester: Any | None) -> None:
         self.push_flow_element(
