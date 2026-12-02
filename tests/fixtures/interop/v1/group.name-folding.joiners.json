@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "c3R5cmV0IGFiIOKdpA==",
+  "canonicalSHA256Hex" : "3646f57d52945679d18fc7dba6bae9c9884385cb3d2f803f471842b46beba639",
+  "description" : "The zero width non-joiner, the zero width joiner and the emoji variation selector are left out.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IlN0eeKAjHJldCBh4oCNYiDinaTvuI8ifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.joiners",
+  "object" : {
+    "displayName" : "Sty‌ret a‍b ❤️"
+  },
+  "type" : "GroupDisplayName"
+}

@@ -1,0 +1,25 @@
+{
+  "canonicalBase64" : "eyJncm91cCI6Ikdyb3VwLWludGVyb3AtZ3JvdXAiLCJ2YXVsdCI6Ikdyb3VwVmF1bHQtaW50ZXJvcC1ncm91cCJ9",
+  "canonicalSHA256Hex" : "ad9ebdd8231eedbe0acdfe349c28e4db9c81397b2da63ae1fce378046a3a5e3b",
+  "description" : "The names derived from the anchor entity:interop-group.",
+  "encodedBase64" : "eyJncm91cCI6Ikdyb3VwLWludGVyb3AtZ3JvdXAiLCJ2YXVsdCI6Ikdyb3VwVmF1bHQtaW50ZXJvcC1ncm91cCJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.names.derived",
+  "object" : {
+    "group" : "Group-interop-group",
+    "vault" : "GroupVault-interop-group"
+  },
+  "related" : {
+    "anchorID" : "entity:interop-group",
+    "groupEndpoint" : "cell:\/\/\/Group-interop-group",
+    "vaultEndpoint" : "cell:\/\/\/GroupVault-interop-group"
+  },
+  "type" : "GroupNames"
+}

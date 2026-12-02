@@ -1,0 +1,25 @@
+{
+  "canonicalBase64" : "eyJncm91cCI6IkludGVyb3BHcm91cCIsInZhdWx0IjoiSW50ZXJvcF9WYXVsdC0yIn0=",
+  "canonicalSHA256Hex" : "b5dd4c4981d670882ea3db7c1513f69bc5f599423e0b8682634403353f804f80",
+  "description" : "Names a definition chose for itself.",
+  "encodedBase64" : "eyJncm91cCI6IkludGVyb3BHcm91cCIsInZhdWx0IjoiSW50ZXJvcF9WYXVsdC0yIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.names.chosen",
+  "object" : {
+    "group" : "InteropGroup",
+    "vault" : "Interop_Vault-2"
+  },
+  "related" : {
+    "anchorID" : "entity:interop-group",
+    "groupEndpoint" : "cell:\/\/\/InteropGroup",
+    "vaultEndpoint" : "cell:\/\/\/Interop_Vault-2"
+  },
+  "type" : "GroupNames"
+}

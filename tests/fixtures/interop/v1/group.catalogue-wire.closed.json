@@ -1,0 +1,33 @@
+{
+  "canonicalBase64" : "eyJtb2RlIjoiY2xvc2VkIiwicm9sZXMiOlt7ImlkIjoic3R1ZGVudCIsImxhYmVsIjoiU3R1ZGVudCJ9LHsiaWQiOiJyZXNlYXJjaGVyIiwibGFiZWwiOiJGb3Jza2VyIChyZXNlYXJjaGVyKSJ9XX0=",
+  "canonicalSHA256Hex" : "3abd1a5cf3282e64269eef96f91bcf9f10a732c655dcad00b8a88a8f0bf577d7",
+  "description" : "A closed catalogue lists its roles in order.",
+  "encodedBase64" : "eyJtb2RlIjoiY2xvc2VkIiwicm9sZXMiOlt7ImlkIjoic3R1ZGVudCIsImxhYmVsIjoiU3R1ZGVudCJ9LHsiaWQiOiJyZXNlYXJjaGVyIiwibGFiZWwiOiJGb3Jza2VyIChyZXNlYXJjaGVyKSJ9XX0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.catalogue-wire.closed",
+  "object" : {
+    "mode" : "closed",
+    "roles" : [
+      {
+        "id" : "student",
+        "label" : "Student"
+      },
+      {
+        "id" : "researcher",
+        "label" : "Forsker (researcher)"
+      }
+    ]
+  },
+  "related" : {
+    "allowsModerator" : "false",
+    "allowsStudent" : "true"
+  },
+  "type" : "GroupRoleCatalogue"
+}

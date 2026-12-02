@@ -1,0 +1,47 @@
+{
+  "canonicalBase64" : "eyJoZWFkIjp7ImhlYWRIYXNoIjoiMmVjRVZxYTZmTStjbVBhUlBjQzlzSGF1VVB0dzMyb0NZUjVvWlJkeG5EZz0iLCJub2RlS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJzZXF1ZW5jZSI6MCwic2lnbmF0dXJlIjoiTVUzbzluaXBNRHI1TlZkV1VKWmxjd3pRK3lcL3hGUmJKMlBwY2poT2ZTUWFCSzQ2Ym11MDJFa1wvemJ3b2pTQVJicFloNm5DN1wvVVErcU1zK2xLZUZPQXc9PSJ9LCJrbm93bkhlYWRzIjpbXSwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwicmVjb3JkcyI6W119",
+  "canonicalSHA256Hex" : "870e509770703c67d441274b5a444456809a17edf70918f9c334add97c225876",
+  "description" : "No records under a head of sequence 0.",
+  "encodedBase64" : "eyJoZWFkIjp7ImhlYWRIYXNoIjoiMmVjRVZxYTZmTStjbVBhUlBjQzlzSGF1VVB0dzMyb0NZUjVvWlJkeG5EZz0iLCJub2RlS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJzZXF1ZW5jZSI6MCwic2lnbmF0dXJlIjoiTVUzbzluaXBNRHI1TlZkV1VKWmxjd3pRK3lcL3hGUmJKMlBwY2poT2ZTUWFCSzQ2Ym11MDJFa1wvemJ3b2pTQVJicFloNm5DN1wvVVErcU1zK2xLZUZPQXc9PSJ9LCJrbm93bkhlYWRzIjpbXSwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwicmVjb3JkcyI6W119",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-verdict.empty",
+  "object" : {
+    "head" : {
+      "headHash" : "2ecEVqa6fM+cmPaRPcC9sHauUPtw32oCYR5oZRdxnDg=",
+      "nodeKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "group-node-owner",
+        "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+        "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+      },
+      "sequence" : 0,
+      "signature" : "MU3o9nipMDr5NVdWUJZlcwzQ+y\/xFRbJ2PpcjhOfSQaBK46bmu02Ek\/zbwojSARbpYh6nC7\/UQ+qMs+lKeFOAw=="
+    },
+    "knownHeads" : [
+
+    ],
+    "nodeKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "records" : [
+
+    ]
+  },
+  "related" : {
+    "headSequence" : "0",
+    "records" : "0"
+  },
+  "type" : "GroupLedgerVerdictInput"
+}

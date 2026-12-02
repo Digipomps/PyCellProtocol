@@ -1,0 +1,34 @@
+{
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC10aGlyZC1ncm91cCIsImNyZWF0ZWRBdCI6IjIwMjYtMTAtMDJUMDk6MDY6NDBaIiwia2luZCI6InJlbGVhc2VkIiwicHJldmlvdXNSZWNvcmRIYXNoIjoidXJGbDdXUXU3TzV2bkxpc3dFQjJNTGFrYkRVV2p0Q0dwRndIWkF4UWdwOD0iLCJzZXF1ZW5jZSI6OH0=",
+  "canonicalSHA256Hex" : "7c60349c3b890d1873d5e3ad4f47477c902960ab9da92c9624f12d5abe2b5b99",
+  "description" : "The reservation ended without cells.",
+  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3AtdGhpcmQtZ3JvdXAiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjA2OjQwWiIsImtpbmQiOiJyZWxlYXNlZCIsInByZXZpb3VzUmVjb3JkSGFzaCI6InVyRmw3V1F1N081dm5MaXN3RUIyTUxha2JEVVdqdENHcEZ3SFpBeFFncDg9Iiwic2VxdWVuY2UiOjh9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-record.released",
+  "object" : {
+    "actor" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "anchor" : "entity:interop-third-group",
+    "createdAt" : "2026-10-02T09:06:40Z",
+    "kind" : "released",
+    "previousRecordHash" : "urFl7WQu7O5vnLiswEB2MLakbDUWjtCGpFwHZAxQgp8=",
+    "sequence" : 8
+  },
+  "related" : {
+    "recordHashBase64" : "fGA0nDuJDRhz1eOtT0dHfJApYKudqSyWJPEtWr4rW5k=",
+    "sequence" : "8"
+  },
+  "type" : "GroupLedgerRecord"
+}

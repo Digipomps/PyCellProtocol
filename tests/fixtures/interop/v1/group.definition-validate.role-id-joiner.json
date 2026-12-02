@@ -1,0 +1,74 @@
+{
+  "canonicalBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY2VsbE93bmVyS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtY2VsbC1vd25lciIsInB1YmxpY0tleSI6Ikxwa2J5K2lkekt4NXV4UGlXMkd1aVFHeGQzelZQa2JLa1lPYkszVGVpem89IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEUxMSJ9LCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImN1c3RvZGlhbiIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIiwiZm91bmRlcnMiOlt7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSx7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn1dLCJnZW5lc2lzT3BlblVudGlsIjoiMjAyNi0xMC0wOFQwMDowMDowMFoiLCJpbml0aWFsUm9sZXMiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InN0deKAjGRlbnQiLCJsYWJlbCI6IlN0dWRlbnQifV19LCJrZXlDdXN0b2R5Ijoic29mdHdhcmVUZXN0S2V5QWxsb3dlZCIsIm1lc3NhZ2VzIjp7InByb3Bvc2FsLnJ1bGUiOiJSZWdlbCDCq3tydWxlfcK7IGtyZXZlciB7cmVxdWlyZXN9LiB7YXBwcm92ZWR9IGhhciBnb2RramVudC4iLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIn0sIm5hbWVzIjp7Imdyb3VwIjoiSW50ZXJvcEdyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifSwib3duZXJzaGlwVGVtcGxhdGVJRCI6InJvbGVzLW9uZS1nb3Zlcm5hbmNlLWFsbCIsInB1cnBvc2VQcmVmaXgiOiJwdXJwb3NlOlwvXC90ZXN0LmludGVyb3AtZ3JvdXAuIiwic2VhbGVkQXQiOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiIsInRpbWVab25lSUQiOiJFdXJvcGVcL09zbG8ifQ==",
+  "canonicalSHA256Hex" : "555e4723b9902b1ae4c6dfc7077dad7aa9e269eb537ebef17eb37d1105a69d46",
+  "description" : "A role id is an identifier: no joiner in it.",
+  "encodedBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY2VsbE93bmVyS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtY2VsbC1vd25lciIsInB1YmxpY0tleSI6Ikxwa2J5K2lkekt4NXV4UGlXMkd1aVFHeGQzelZQa2JLa1lPYkszVGVpem89IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEUxMSJ9LCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImN1c3RvZGlhbiIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIiwiZm91bmRlcnMiOlt7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSx7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn1dLCJnZW5lc2lzT3BlblVudGlsIjoiMjAyNi0xMC0wOFQwMDowMDowMFoiLCJpbml0aWFsUm9sZXMiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InN0deKAjGRlbnQiLCJsYWJlbCI6IlN0dWRlbnQifV19LCJrZXlDdXN0b2R5Ijoic29mdHdhcmVUZXN0S2V5QWxsb3dlZCIsIm1lc3NhZ2VzIjp7InByb3Bvc2FsLnJ1bGUiOiJSZWdlbCDCq3tydWxlfcK7IGtyZXZlciB7cmVxdWlyZXN9LiB7YXBwcm92ZWR9IGhhciBnb2RramVudC4iLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIn0sIm5hbWVzIjp7Imdyb3VwIjoiSW50ZXJvcEdyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifSwib3duZXJzaGlwVGVtcGxhdGVJRCI6InJvbGVzLW9uZS1nb3Zlcm5hbmNlLWFsbCIsInB1cnBvc2VQcmVmaXgiOiJwdXJwb3NlOlwvXC90ZXN0LmludGVyb3AtZ3JvdXAuIiwic2VhbGVkQXQiOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiIsInRpbWVab25lSUQiOiJFdXJvcGVcL09zbG8ifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "invalid_role_catalogue"
+  },
+  "flow" : "group",
+  "id" : "group.definition-validate.role-id-joiner",
+  "object" : {
+    "anchorID" : "entity:interop-group",
+    "cellOwnerKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-cell-owner",
+      "publicKey" : "Lpkby+idzKx5uxPiW2GuiQGxd3zVPkbKkYObK3Teizo=",
+      "uuid" : "0D9A0000-0000-4000-8000-0000000C0E11"
+    },
+    "credentialType" : "InteropRoleCredential",
+    "custodianKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "custodian",
+      "publicKey" : "fV0O3AY+dFFsldKtti8kABqAr0rkmosI6FlGB8FSZvQ=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000C057"
+    },
+    "displayName" : "Interop Group (test)",
+    "founders" : [
+      {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "bob",
+        "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+      }
+    ],
+    "genesisOpenUntil" : "2026-10-08T00:00:00Z",
+    "initialRoles" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "stu‌dent",
+          "label" : "Student"
+        }
+      ]
+    },
+    "keyCustody" : "softwareTestKeyAllowed",
+    "messages" : {
+      "proposal.rule" : "Regel «{rule}» krever {requires}. {approved} har godkjent.",
+      "requires.all" : "alle eiere"
+    },
+    "names" : {
+      "group" : "InteropGroup",
+      "vault" : "InteropVault"
+    },
+    "ownershipTemplateID" : "roles-one-governance-all",
+    "purposePrefix" : "purpose:\/\/test.interop-group.",
+    "sealedAt" : "2026-10-01T00:00:00Z",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "type" : "GroupDefinitionRefused"
+}

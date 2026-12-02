@@ -1,0 +1,38 @@
+{
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsImNyZWF0ZWRBdCI6IjIwMjYtMTAtMDJUMDk6MDE6MDBaIiwiZGVmaW5pdGlvbkhhc2giOiI1U2NUaXJ1NGp5aGVKSjlObVl5a3I5K2JYNWRqRmREOXhTTDBLOTIyWDQ0PSIsImdyb3VwQ2VsbFVVSUQiOiI1QzBGRkExRC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJraW5kIjoiY2VsbHMiLCJwcmV2aW91c1JlY29yZEhhc2giOiJyTWRzR1VEUFFwSTlNdXk1Vmt1RzlTbmwwNnE0bEMyYk5xNnExT29jM01jPSIsInNlYWxIYXNoIjoiY0xxVzZGZzJQTytESnNDSXVSY05IMTQ0RHY2M3hzSWpSQUhBbVFuR1F2az0iLCJzZXF1ZW5jZSI6MiwidmF1bHRDZWxsVVVJRCI6IjVDMEZGQTFELTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMiJ9",
+  "canonicalSHA256Hex" : "3bfa17d4a666e8a7b086eafc4fc55aa0638f66cd9ee63c0824f3de1a34c7d972",
+  "description" : "The group's two cells by UUID, bound to the definition and the seal they were built for.",
+  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjAxOjAwWiIsImRlZmluaXRpb25IYXNoIjoiNVNjVGlydTRqeWhlSko5Tm1ZeWtyOStiWDVkakZkRDl4U0wwSzkyMlg0ND0iLCJncm91cENlbGxVVUlEIjoiNUMwRkZBMUQtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMDAxIiwia2luZCI6ImNlbGxzIiwicHJldmlvdXNSZWNvcmRIYXNoIjoick1kc0dVRFBRcEk5TXV5NVZrdUc5U25sMDZxNGxDMmJOcTZxMU9vYzNNYz0iLCJzZWFsSGFzaCI6ImNMcVc2RmcyUE8rREpzQ0l1UmNOSDE0NER2NjN4c0lqUkFIQW1RbkdRdms9Iiwic2VxdWVuY2UiOjIsInZhdWx0Q2VsbFVVSUQiOiI1QzBGRkExRC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDIifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-record.cells",
+  "object" : {
+    "actor" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "anchor" : "entity:interop-group",
+    "createdAt" : "2026-10-02T09:01:00Z",
+    "definitionHash" : "5ScTiru4jyheJJ9NmYykr9+bX5djFdD9xSL0K922X44=",
+    "groupCellUUID" : "5C0FFA1D-0000-4000-8000-000000000001",
+    "kind" : "cells",
+    "previousRecordHash" : "rMdsGUDPQpI9Muy5VkuG9Snl06q4lC2bNq6q1Ooc3Mc=",
+    "sealHash" : "cLqW6Fg2PO+DJsCIuRcNH144Dv63xsIjRAHAmQnGQvk=",
+    "sequence" : 2,
+    "vaultCellUUID" : "5C0FFA1D-0000-4000-8000-000000000002"
+  },
+  "related" : {
+    "recordHashBase64" : "O\/oX1KZm6Kewhur8T8VaoGOPZs2e5jwIJPPeGjTH2XI=",
+    "sequence" : "2"
+  },
+  "type" : "GroupLedgerRecord"
+}

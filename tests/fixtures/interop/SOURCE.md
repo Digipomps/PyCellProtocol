@@ -1,5 +1,14 @@
 Copied from Digipomps/CellProtocol `fixtures/interop/v1`, branch
-`claude/organization-entity-informasjonssystemer` at 4878dd5 (PR #91), which
-adds the `org.*` cases to the fixtures from `pdd/interop-fixtures-v1` at
-8406d34 (PR #75). Do not edit here: regenerate in CellProtocol and copy again,
-so Python is always measured against Swift.
+`claude/cellbase-group-entity` at 37f1d37 (the `group.*` cases and the `org.*`
+cases with the decision-4 rule ids `roles` and `governance`). Do not edit
+here: regenerate in CellProtocol and copy again, so Python is always measured
+against Swift.
+
+One exception, until CellProtocol merges main into that branch: the membership
+cases (`org.policy.moderated`, `org.membership.*`,
+`org.bundle.membership-admit.moderator`, `org.bundle.role-issue.moderator`,
+`org.status.membership-revoked`) and the `carol` party are kept from
+CellProtocol main at 32673b3 (PR #120), which the group-entity branch does not
+have yet. Their files are unchanged; `manifest.json` is the branch's manifest
+with those seven cases and `carol` added back. They predate decision 4 and still
+carry the rule ids `roller` and `styring`.

@@ -103,6 +103,185 @@ TrustedIssuer reason every implementation must reach. Swift checks it in
 `OrganizationVaultTests.testAccessMatrixMatchesSharedTable` through
 `ProvedClaimCondition` and `TrustedIssuerCell`.
 
+## Group entities (`group`)
+
+The `group.*` cases come from `Tests/CellBaseTests/InteropFixturesV1GroupCases.swift`.
+They cover the pure types of the group entity in `Sources/CellBase/Organization/GroupEntity/`.
+Apart from the ledger heads (below) none is signed: `signer` and
+`signatureBase64` are absent and `expect.signatureValid` is `false`. The manifest has a fifth party,
+`group-cell-owner`: the identity that owns a group's two cells.
+
+What `canonicalBase64` holds, and what its SHA-256 is, depends on `type`:
+
+| `type` | `encodedBase64` | `canonicalBase64` | `canonicalSHA256Hex` |
+|---|---|---|---|
+| `GroupDefinition` | a definition file | the canonical file bytes: every field written, sorted keys | not used |
+| `GroupDefinitionRefused` | a definition file that must be refused | the input, unchanged | not used; `expect.verdict` is the reason code |
+| `GroupDefinitionHashInput` | a definition file | `"haven.group.definition.v1\n"` + the canonical fields without `initialRoles`, `messages` and `genesisOpenUntil` | the definition hash |
+| `GroupDefinitionSeal` | a definition file | the unsigned genesis seal, canonical | the seal hash a stored vault must match |
+| `GroupNames`, `GroupNamesRefused` | `{"group":..,"vault":..}` | the same, sorted keys | not used |
+| `GroupRoleCatalogue` | `{"mode":"closed","roles":[..]}` or `{"mode":"open"}` | the same, sorted keys | not used |
+| `GroupApprovalChallengeInput` | proposal hash, decision, approver uuid and nonce | `"haven.group.approval.v2\n"` then the four fields, each as a four-byte big-endian length and its bytes | the challenge the passkey answers |
+| `GroupProposalEvent` | one event of a group's own log | `"haven.group.proposal-event.v1\n"` + the canonical event | the event hash |
+| `GroupDisplayName` | `{"displayName":..}` | the folded name as UTF-8 | not used |
+| `GroupContract` | keys, grants, refusal codes, sentence codes and placeholders of the two cells, and the node directory's keys and template | the same | not used |
+| `GroupRoleAgreementTemplate` | an Agreement template whose one condition is `{"type":"groupRole","condition":{..}}` | the template decoded and encoded again, sorted keys | not used; `expect.verdict` is `valid` |
+| `GroupRoleAgreementTemplateRefused` | the same template with one field of the condition changed | the input, unchanged | not used; `expect.verdict` is a fault code or `undecodable` |
+
+Rules another implementation must match:
+
+- A definition file is refused on any key the format does not have, at the
+  top level and one level down (`names`, `initialRoles`, a role, a key
+  descriptor). `keyCustody` is required. `names`, `messages` and
+  `genesisOpenUntil` may be left out; the canonical bytes then carry the
+  derived names (`Group-<slug>`, `GroupVault-<slug>`) and `"messages":{}`.
+- JSON `null` is never read as a key left out: a definition that holds a
+  `null` anywhere is refused with `null_value`, as a file and as a record.
+  A writer leaves the key out.
+- An anchor is `entity:<slug>`, the slug 3 to 48 of `a-z0-9-`, starting and
+  ending with a letter or digit. A cell name is 3 to 64 ASCII characters, a
+  letter first, then letters, digits, `-` or `_`; the two names differ when
+  lower-cased and neither is `groups`.
+- Every length limit is a number of Unicode scalars (code points): Python
+  `len`, Go `utf8.RuneCountInString`. Not grapheme clusters and not UTF-16
+  units. The limits are in `group.contract.json` under `textRules.limits`.
+- A text is refused when it holds a scalar of general category Cc, Cf, Zl,
+  Zp, Cs, Co or Cn, a scalar assigned after Unicode 15.0 (so a runtime with
+  newer tables refuses what one with 15.0 tables cannot know), or a scalar in
+  `textRules.invisibleRangesHex` (Default_Ignorable_Code_Point as of 15.0 and
+  U+2800). One exception, for text a person reads (display name, role label,
+  sentence) and never for an identifier (role id, credential type, purpose
+  prefix, key uuid, separator): U+200C, U+200D and U+FE0F are let through
+  when they are not first, do not follow white space and do not follow
+  themselves.
+- Display names are folded with NFKC, lower case, upper case, lower case
+  (full, context-free mappings), final sigma (U+03C2) written as sigma
+  (U+03C3), NFKC again, U+200C, U+200D and U+FE0F taken out, then every run
+  of Unicode white space becomes one space and the ends are trimmed. In
+  Python: `normalize("NFKC", normalize("NFKC", s).lower().upper().lower().replace("ς", "σ"))`.
+- `textRules.tableSHA256Hex` pins both rules over all of Unicode: one line
+  per scalar that text may hold (the three joiners included), in code point
+  order, `<scalar hex>;<the scalars of its fold in hex, one space between>\n`,
+  hex in lower case without padding; the value is the SHA-256 of the lines.
+  The value in the contract was reproduced with Python's `unicodedata`
+  (Unicode 15.1 with the 15.1 additions taken out) before it was committed.
+- A time zone is `UTC` or an IANA name of two or three parts (`Area/Location`)
+  in ASCII letters, digits, `_`, `+` and `-`, at most 64 long, that the
+  runtime's time zone database has. Abbreviations and offsets are refused.
+- A sentence uses only the placeholders its code has and all of
+  `requiredPlaceholders`; `key.note.software` holds at least
+  `textRules.limits.keyNoteLetters` alphabetic scalars. A date pattern holds
+  only `dMy.-/` and space (with `Hm:` for `format.day-month-time`); a
+  separator is 1 to 8 scalars and may be white space.
+- The approval challenge binds the nonce the group cell issued. A nonce is
+  32 random bytes, used once, valid at most 120 seconds and kept in memory
+  only. One approver holds at most 16 at a time; asking for one more drops
+  that approver's oldest.
+
+### The node ledger
+
+The `group.ledger-*` cases come from
+`Tests/CellBaseTests/InteropFixturesV1GroupLedgerCases.swift` and cover
+`GroupNodeLedger.swift`. The manifest has a sixth party, `group-node-owner`:
+the key that signs ledger heads. The head cases are signed
+(`signer`, `signatureBase64`, `expect.signatureValid`); the others are not.
+
+| `type` | `encodedBase64` | `canonicalBase64` | `expect.verdict` |
+|---|---|---|---|
+| `GroupLedgerRecord` | one record | `"haven.group.ledger-record.v1\n"` + the canonical record (a nil field is left out); its SHA-256 is the record hash, also in `related.recordHashBase64` | `valid` |
+| `GroupLedgerHead` | a head with its signature | `"haven.group.ledger-head.v1\n"` + the canonical head without `signature`: the bytes the node owner signs | `valid`, or `bad_signature` |
+| `GroupLedgerVerdictInput` | `{"records":[..],"head":{..},"nodeKey":{..},"knownHeads":[..]}` | the same, sorted keys | one of `ledger.verdicts` in `group.contract.json` |
+| `GroupReceiptVerdictInput` | `{"receipt":{"seal","record","head"},"records":[..],"head":{..},"nodeKey":{..}}` | the same, sorted keys | `valid`, `mismatch`, `truncated` or `invalid` |
+
+Rules another implementation must match. The constants are in
+`group.contract.json` under `ledger`.
+
+- Records count from 1. The first carries the origin hash, SHA-256 of
+  `"haven.group.ledger-origin.v1\n"`, as `previousRecordHash`; each later one
+  carries the hash of the record before it. The head holds the number of
+  records and the hash of the last one (the origin hash when there is none)
+  and is signed by the node owner.
+- The verdict is the first of these that applies:
+  1. `unknown_node_key`: the head's `nodeKey` is not the expected key. Keys
+     are compared by `uuid`, `publicKey`, `algorithm` and `curveType`;
+     `displayName` is a label and is not compared.
+  2. `bad_signature`: the head's signature does not verify.
+  3. `broken_chain`: `head.sequence` is not the number of records, a record's
+     `sequence` is not its position, a `previousRecordHash` is not the hash
+     before it, or the last hash is not `head.headHash`.
+  4. `malformed_record`: a record has a field its kind does not have or lacks
+     one it must have, or it may not follow the records before it (below).
+  5. For each known head in order: `unknown_node_key` or `bad_signature` when
+     it is not the node's (it is never skipped); `sequence_regression` when
+     its `sequence` is above the ledger's; `broken_chain` when the hash the
+     ledger has at that sequence is not its `headHash`.
+  6. `valid`.
+- Fields by kind. `declared`: `definition`, `definitionHash`, `sealHash`.
+  `reserved`: those and `expiresAt`, at most 600 seconds after `createdAt`.
+  `cells`: both hashes, `groupCellUUID`, `vaultCellUUID` (1 to 128 ASCII
+  letters, digits and `-`, different when lower-cased). `active`: both hashes.
+  `genesisOpened`: both hashes and `expiresAt`, at most 86 400 seconds after
+  `createdAt`. `stopped`: `reason`, trimmed, 8 to 512 code points, under the
+  text rule for text a person reads. `released`, `abandoned`, `resumed`:
+  none. Any other field present refuses. Hashes are 32 bytes. `expiresAt` is
+  after `createdAt`. `definition` is the canonical file bytes of a recorded
+  definition (no genesis window) for the record's anchor, and the two hashes
+  are that definition's.
+- Steps, per anchor. Nothing follows `abandoned`. `declared` and `reserved`
+  need an anchor without a definition and without cells, and a definition
+  that shares no cell name, group key or folded display name with a
+  definition the ledger holds, and whose founders are no other group's keys
+  and whose keys are no other group's founders; a released definition is no
+  longer held, an abandoned one is. `released` needs a reservation without
+  cells. `cells` are recorded once, with UUIDs no other `cells` record has
+  (compared lower-cased) and the hashes of the anchor's definition when the
+  ledger holds one: for a declared group inside a window opened for that
+  definition (`createdAt` before the window's `expiresAt`), for a reserved one
+  before the reservation's `expiresAt`. `active` needs `cells` with the same
+  hashes and comes once. `abandoned` needs a definition or cells and no
+  `active`. `genesisOpened` needs no cells, no reservation, and the hashes of
+  a declared definition when there is one. `stopped` needs a group that is
+  not stopped; `resumed` one that is. A `reserved` record closes a window
+  opened before it; a `declared` record closes one opened for other hashes.
+- A receipt is `invalid` unless its head is the node's and verifies, its
+  record is a well-formed `active` record whose hash and sequence are the
+  head's, and the record's anchor and `sealHash` are the seal's. Then
+  `truncated` when the receipt's head is above the ledger's, `mismatch` when
+  the ledger holds another record at that sequence, else `valid`. The ledger a
+  receipt is held against has itself verified.
+
+### The node directory and the role condition
+
+`group.contract` holds, under `directory`, the node directory cell
+(`cell:///Groups`, label `groups`): every key with `method`, `permission`
+and `access` (`open` before any Agreement; `agreement` through the
+template; `agreementWhileCreationOpen` granted only while creation is not
+closed; `nodeOwner` on the node owner's own proof, never granted), the
+template's one condition (a `lookup` on `target.admission.admitted`), and
+under `admission` the admission policy and the template's grants
+(`<keypath>:<permission>`, sorted) for each creation policy.
+
+A `groupRole` condition has the fields `uuid`, `name`,
+`organizationAnchorID`, `issuerDID`, `role`, `credentialType` (may be left
+out), `credentialKeypath` and `trustContextID`; every one but
+`credentialType` is required, or the Agreement does not decode
+(`undecodable`). It is checkable only when, in this order: the anchor is an
+anchor (`invalid_anchor`); the issuer starts with `did:key:` and has at least
+one character after it, untrimmed (`issuer_not_did_key`: `did:key:` alone is
+refused); the role is not empty after trimming white space (`role_missing`:
+a role of white space only is refused); the keypath, after trimming white
+space at both ends, starts with `identity.` and has at least one character
+after it (`keypath_not_requesters`: ` identity.claims.x` is checkable,
+`identity.` alone is not); and the trust context is not empty after trimming
+white space (`trust_context_missing`). Trimming removes Unicode white space
+and newlines at both ends; it only decides the verdict and never changes the
+encoded field. The keypath read is the trimmed one; the role compared with
+`credentialSubject.role` is the field as written.
+The verdict is the first fault, else `valid`. A runtime that evaluates the
+condition meets it only when the presented role is good on the group's
+mirrored status list and the node's TrustedIssuers trusts the issuer for
+`trustContextID`.
+
 ## Regenerating
 
 On Linux, where swift-crypto's Ed25519 is deterministic, through the Linux gate

@@ -1,0 +1,20 @@
+{
+  "canonicalBase64" : "eyJncm91cCI6IkludGVyb3BHcm91cCIsInZhdWx0IjoiSU5URVJPUEdST1VQIn0=",
+  "canonicalSHA256Hex" : "bd9abd6188068b5f8efdbbab959ada83b03903fcc2df2ed091ad7a866d005060",
+  "description" : "The same name in another case.",
+  "encodedBase64" : "eyJncm91cCI6IkludGVyb3BHcm91cCIsInZhdWx0IjoiSU5URVJPUEdST1VQIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "cell_names_collide"
+  },
+  "flow" : "group",
+  "id" : "group.names.collide",
+  "object" : {
+    "group" : "InteropGroup",
+    "vault" : "INTEROPGROUP"
+  },
+  "type" : "GroupNamesRefused"
+}

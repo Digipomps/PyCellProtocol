@@ -19,8 +19,9 @@ from cellprotocol.interop import verify as v
 
 FIXTURES = Path(__file__).parent / "fixtures" / "interop" / "v1"
 MANIFEST = json.loads((FIXTURES / "manifest.json").read_text(encoding="utf-8"))
-# Organization cases (flow "org") are checked in test_interop_organization.py.
-ALL_CASES = {entry["id"]: json.loads((FIXTURES / entry["file"]).read_text(encoding="utf-8")) for entry in MANIFEST["cases"] if entry["flow"] != "org"}
+# Organization cases (flow "org") are checked in test_interop_organization.py,
+# group entity cases (flow "group") in test_interop_group.py.
+ALL_CASES = {entry["id"]: json.loads((FIXTURES / entry["file"]).read_text(encoding="utf-8")) for entry in MANIFEST["cases"] if entry["flow"] not in ("org", "group")}
 # Bridge channel admission vectors are checked in test_interop_channel.py.
 # Channel vectors and the VC chain have their own tests (test_interop_channel,
 # test_interop_identity_link).
@@ -46,7 +47,7 @@ def _related(case: dict, name: str):
 
 
 def test_manifest_covers_all_three_flows_and_the_bridge_proof():
-    flows = {entry["flow"] for entry in MANIFEST["cases"] if entry["flow"] != "org"}
+    flows = {entry["flow"] for entry in MANIFEST["cases"] if entry["flow"] not in ("org", "group")}
     assert {case["type"] for case in ALL_CASES.values()} - set(WIRE_TYPES) == OWN_TESTS
     assert flows == {"extend", "invite", "chat", "bridge"}
     assert len(CASES) >= 28

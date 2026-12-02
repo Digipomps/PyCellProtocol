@@ -1,0 +1,20 @@
+{
+  "canonicalBase64" : "eyJncm91cCI6IjFJbnRlcm9wR3JvdXAiLCJ2YXVsdCI6IkludGVyb3BWYXVsdCJ9",
+  "canonicalSHA256Hex" : "0f892ca99b15356e6b42b86f46d8c5a81472521b3d288726b3f62a328a77cf2b",
+  "description" : "A name starts with a letter.",
+  "encodedBase64" : "eyJncm91cCI6IjFJbnRlcm9wR3JvdXAiLCJ2YXVsdCI6IkludGVyb3BWYXVsdCJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "invalid_cell_name"
+  },
+  "flow" : "group",
+  "id" : "group.names.digit-first",
+  "object" : {
+    "group" : "1InteropGroup",
+    "vault" : "InteropVault"
+  },
+  "type" : "GroupNamesRefused"
+}

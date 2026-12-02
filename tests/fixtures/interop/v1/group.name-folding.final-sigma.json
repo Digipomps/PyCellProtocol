@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "zr\/OtM6\/z4Mgzr\/OtM6\/z4M=",
+  "canonicalSHA256Hex" : "282461f2466c7705a16a268f3d426ff2580448b6fbaad5ee073570d3f1cdf11d",
+  "description" : "A word-final sigma is written as sigma.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6Is6fzpTOn86jIM6\/zrTOv8+CIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.final-sigma",
+  "object" : {
+    "displayName" : "ΟΔΟΣ οδος"
+  },
+  "type" : "GroupDisplayName"
+}

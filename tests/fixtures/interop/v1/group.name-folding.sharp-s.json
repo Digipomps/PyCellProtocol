@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "c3RyYXNzZSBzdHJhc3NlIHNz",
+  "canonicalSHA256Hex" : "d6e4819c880cdd2f7d201fd8c1b9ce0406db75a19caa11309b4e970ddb26e80f",
+  "description" : "Lower case, upper case, lower case: sharp s, capital sharp s and SS are the same.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IlN0cmHDn2UgU1RSQVNTRSDhup4ifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.sharp-s",
+  "object" : {
+    "displayName" : "Straße STRASSE ẞ"
+  },
+  "type" : "GroupDisplayName"
+}

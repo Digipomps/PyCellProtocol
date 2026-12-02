@@ -1,0 +1,23 @@
+{
+  "canonicalBase64" : "eyJtb2RlIjoib3BlbiJ9",
+  "canonicalSHA256Hex" : "cf47d3a034eb704dbc6a1b479427ab513892062349ae526c3b96a4ba6465e3d4",
+  "description" : "An open catalogue lists none.",
+  "encodedBase64" : "eyJtb2RlIjoib3BlbiJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.catalogue-wire.open",
+  "object" : {
+    "mode" : "open"
+  },
+  "related" : {
+    "allowsModerator" : "true",
+    "allowsStudent" : "true"
+  },
+  "type" : "GroupRoleCatalogue"
+}

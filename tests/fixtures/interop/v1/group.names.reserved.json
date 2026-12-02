@@ -1,0 +1,20 @@
+{
+  "canonicalBase64" : "eyJncm91cCI6Imdyb3VwcyIsInZhdWx0IjoiSW50ZXJvcFZhdWx0In0=",
+  "canonicalSHA256Hex" : "a1b0dcef18f163c82c8ae8777d20f9be47705e96522aec71f3947f08307c3f2b",
+  "description" : "The node's directory cell keeps its name.",
+  "encodedBase64" : "eyJncm91cCI6Imdyb3VwcyIsInZhdWx0IjoiSW50ZXJvcFZhdWx0In0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "reserved_cell_name"
+  },
+  "flow" : "group",
+  "id" : "group.names.reserved",
+  "object" : {
+    "group" : "groups",
+    "vault" : "InteropVault"
+  },
+  "type" : "GroupNamesRefused"
+}

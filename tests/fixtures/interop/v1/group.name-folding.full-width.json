@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "aW50ZXJvcCBncm91cA==",
+  "canonicalSHA256Hex" : "b34eb1ad9defc62d827abc92255b6e542fe3961a23c12e27a1ec792c9bb83cba",
+  "description" : "Full-width letters become plain ones (NFKC).",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6Iu+8qe+9ju+9lO+9he+9ku+9j++9kCDvvKfvvZLvvY\/vvZXvvZAifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.full-width",
+  "object" : {
+    "displayName" : "Ｉｎｔｅｒｏｐ Ｇｒｏｕｐ"
+  },
+  "type" : "GroupDisplayName"
+}

@@ -1,0 +1,96 @@
+{
+  "canonicalBase64" : "eyJoZWFkIjp7ImhlYWRIYXNoIjoiZGFcLzhYcmt5QmNIcjFSNUZUQXNtSXZjeFE3NVJaZm9MZVNHXC91d0lYTWo0PSIsIm5vZGVLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sInNlcXVlbmNlIjozLCJzaWduYXR1cmUiOiJ5WXZQWjNTUEFmblwvVmppQjYwTTJDUlNrb0lESGhSZjZubWZ5eng4Y1MzTFRVMlRnaDR1TEdqa2daeWRTcVFqUytYK0xjU3NLcEREcUlOVUFBVE5YQWc9PSJ9LCJrbm93bkhlYWRzIjpbXSwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwicmVjb3JkcyI6W3siYWN0b3IiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sImFuY2hvciI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowMDowMFoiLCJkZWZpbml0aW9uSGFzaCI6IjVTY1RpcnU0anloZUpKOU5tWXlrcjkrYlg1ZGpGZEQ5eFNMMEs5MjJYNDQ9IiwiZXhwaXJlc0F0IjoiMjAyNi0xMC0wM1QwOTowMDowMFoiLCJraW5kIjoiZ2VuZXNpc09wZW5lZCIsInByZXZpb3VzUmVjb3JkSGFzaCI6IjJlY0VWcWE2Zk0rY21QYVJQY0M5c0hhdVVQdHczMm9DWVI1b1pSZHhuRGc9Iiwic2VhbEhhc2giOiJjTHFXNkZnMlBPK0RKc0NJdVJjTkgxNDREdjYzeHNJalJBSEFtUW5HUXZrPSIsInNlcXVlbmNlIjoxfSx7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsImNyZWF0ZWRBdCI6IjIwMjYtMTAtMDJUMDk6MDE6MDBaIiwiZGVmaW5pdGlvbkhhc2giOiI1U2NUaXJ1NGp5aGVKSjlObVl5a3I5K2JYNWRqRmREOXhTTDBLOTIyWDQ0PSIsImdyb3VwQ2VsbFVVSUQiOiI1QzBGRkExRC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJraW5kIjoiY2VsbHMiLCJwcmV2aW91c1JlY29yZEhhc2giOiJyTWRzR1VEUFFwSTlNdXk1Vmt1RzlTbmwwNnE0bEMyYk5xNnExT29jM01jPSIsInNlYWxIYXNoIjoiY0xxVzZGZzJQTytESnNDSXVSY05IMTQ0RHY2M3hzSWpSQUhBbVFuR1F2az0iLCJzZXF1ZW5jZSI6Mn0seyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjAyOjAwWiIsImRlZmluaXRpb25IYXNoIjoiNVNjVGlydTRqeWhlSko5Tm1ZeWtyOStiWDVkakZkRDl4U0wwSzkyMlg0ND0iLCJraW5kIjoiYWN0aXZlIiwicHJldmlvdXNSZWNvcmRIYXNoIjoia29WN0FINWJ3MmNBZVg4WmhKTWdhazdpcVpaendwbXRUc0d2RGZtZlJVaz0iLCJzZWFsSGFzaCI6ImNMcVc2RmcyUE8rREpzQ0l1UmNOSDE0NER2NjN4c0lqUkFIQW1RbkdRdms9Iiwic2VxdWVuY2UiOjN9XX0=",
+  "canonicalSHA256Hex" : "efddf17dc02c4534014067906e659f65d245d09d8c81097cf5ad9b84ca18290a",
+  "description" : "Chain and signature hold, and the cells record has no vault cell.",
+  "encodedBase64" : "eyJoZWFkIjp7ImhlYWRIYXNoIjoiZGFcLzhYcmt5QmNIcjFSNUZUQXNtSXZjeFE3NVJaZm9MZVNHXC91d0lYTWo0PSIsIm5vZGVLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sInNlcXVlbmNlIjozLCJzaWduYXR1cmUiOiJ5WXZQWjNTUEFmblwvVmppQjYwTTJDUlNrb0lESGhSZjZubWZ5eng4Y1MzTFRVMlRnaDR1TEdqa2daeWRTcVFqUytYK0xjU3NLcEREcUlOVUFBVE5YQWc9PSJ9LCJrbm93bkhlYWRzIjpbXSwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwicmVjb3JkcyI6W3siYWN0b3IiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sImFuY2hvciI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowMDowMFoiLCJkZWZpbml0aW9uSGFzaCI6IjVTY1RpcnU0anloZUpKOU5tWXlrcjkrYlg1ZGpGZEQ5eFNMMEs5MjJYNDQ9IiwiZXhwaXJlc0F0IjoiMjAyNi0xMC0wM1QwOTowMDowMFoiLCJraW5kIjoiZ2VuZXNpc09wZW5lZCIsInByZXZpb3VzUmVjb3JkSGFzaCI6IjJlY0VWcWE2Zk0rY21QYVJQY0M5c0hhdVVQdHczMm9DWVI1b1pSZHhuRGc9Iiwic2VhbEhhc2giOiJjTHFXNkZnMlBPK0RKc0NJdVJjTkgxNDREdjYzeHNJalJBSEFtUW5HUXZrPSIsInNlcXVlbmNlIjoxfSx7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsImNyZWF0ZWRBdCI6IjIwMjYtMTAtMDJUMDk6MDE6MDBaIiwiZGVmaW5pdGlvbkhhc2giOiI1U2NUaXJ1NGp5aGVKSjlObVl5a3I5K2JYNWRqRmREOXhTTDBLOTIyWDQ0PSIsImdyb3VwQ2VsbFVVSUQiOiI1QzBGRkExRC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAwMDEiLCJraW5kIjoiY2VsbHMiLCJwcmV2aW91c1JlY29yZEhhc2giOiJyTWRzR1VEUFFwSTlNdXk1Vmt1RzlTbmwwNnE0bEMyYk5xNnExT29jM01jPSIsInNlYWxIYXNoIjoiY0xxVzZGZzJQTytESnNDSXVSY05IMTQ0RHY2M3hzSWpSQUhBbVFuR1F2az0iLCJzZXF1ZW5jZSI6Mn0seyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjAyOjAwWiIsImRlZmluaXRpb25IYXNoIjoiNVNjVGlydTRqeWhlSko5Tm1ZeWtyOStiWDVkakZkRDl4U0wwSzkyMlg0ND0iLCJraW5kIjoiYWN0aXZlIiwicHJldmlvdXNSZWNvcmRIYXNoIjoia29WN0FINWJ3MmNBZVg4WmhKTWdhazdpcVpaendwbXRUc0d2RGZtZlJVaz0iLCJzZWFsSGFzaCI6ImNMcVc2RmcyUE8rREpzQ0l1UmNOSDE0NER2NjN4c0lqUkFIQW1RbkdRdms9Iiwic2VxdWVuY2UiOjN9XX0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "malformed_record"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-verdict.malformed-cells",
+  "object" : {
+    "head" : {
+      "headHash" : "da\/8XrkyBcHr1R5FTAsmIvcxQ75RZfoLeSG\/uwIXMj4=",
+      "nodeKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "group-node-owner",
+        "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+        "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+      },
+      "sequence" : 3,
+      "signature" : "yYvPZ3SPAfn\/VjiB60M2CRSkoIDHhRf6nmfyzx8cS3LTU2Tgh4uLGjkgZydSqQjS+X+LcSsKpDDqINUAATNXAg=="
+    },
+    "knownHeads" : [
+
+    ],
+    "nodeKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "records" : [
+      {
+        "actor" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "group-node-owner",
+          "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+          "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+        },
+        "anchor" : "entity:interop-group",
+        "createdAt" : "2026-10-02T09:00:00Z",
+        "definitionHash" : "5ScTiru4jyheJJ9NmYykr9+bX5djFdD9xSL0K922X44=",
+        "expiresAt" : "2026-10-03T09:00:00Z",
+        "kind" : "genesisOpened",
+        "previousRecordHash" : "2ecEVqa6fM+cmPaRPcC9sHauUPtw32oCYR5oZRdxnDg=",
+        "sealHash" : "cLqW6Fg2PO+DJsCIuRcNH144Dv63xsIjRAHAmQnGQvk=",
+        "sequence" : 1
+      },
+      {
+        "actor" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "group-node-owner",
+          "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+          "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+        },
+        "anchor" : "entity:interop-group",
+        "createdAt" : "2026-10-02T09:01:00Z",
+        "definitionHash" : "5ScTiru4jyheJJ9NmYykr9+bX5djFdD9xSL0K922X44=",
+        "groupCellUUID" : "5C0FFA1D-0000-4000-8000-000000000001",
+        "kind" : "cells",
+        "previousRecordHash" : "rMdsGUDPQpI9Muy5VkuG9Snl06q4lC2bNq6q1Ooc3Mc=",
+        "sealHash" : "cLqW6Fg2PO+DJsCIuRcNH144Dv63xsIjRAHAmQnGQvk=",
+        "sequence" : 2
+      },
+      {
+        "actor" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "group-node-owner",
+          "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+          "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+        },
+        "anchor" : "entity:interop-group",
+        "createdAt" : "2026-10-02T09:02:00Z",
+        "definitionHash" : "5ScTiru4jyheJJ9NmYykr9+bX5djFdD9xSL0K922X44=",
+        "kind" : "active",
+        "previousRecordHash" : "koV7AH5bw2cAeX8ZhJMgak7iqZZzwpmtTsGvDfmfRUk=",
+        "sealHash" : "cLqW6Fg2PO+DJsCIuRcNH144Dv63xsIjRAHAmQnGQvk=",
+        "sequence" : 3
+      }
+    ]
+  },
+  "related" : {
+    "headSequence" : "3",
+    "records" : "3"
+  },
+  "type" : "GroupLedgerVerdictInput"
+}

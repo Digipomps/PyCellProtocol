@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "w6VwZW4gZmlyZQ==",
+  "canonicalSHA256Hex" : "91ee5c99d26c0153e20745c30451c10f3263b580ac4a5402e30f24fcbd216558",
+  "description" : "A letter and a combining mark become one letter; a ligature becomes its letters.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IkHMinBlbiDvrIFyZSJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.composed",
+  "object" : {
+    "displayName" : "Åpen ﬁre"
+  },
+  "type" : "GroupDisplayName"
+}

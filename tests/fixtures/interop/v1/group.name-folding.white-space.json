@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "aW50ZXJvcCBncm91cCAodGVzdCk=",
+  "canonicalSHA256Hex" : "20cfd173d8362500e74bd6db79301c2787be37cba39ac31bf0582d3c164372c8",
+  "description" : "Every run of white space, of any kind, becomes one space; the ends are trimmed.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IiAgSW50ZXJvcMKg44CAR3JvdXBcdCh0ZXN0KSBcbiJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.white-space",
+  "object" : {
+    "displayName" : "  Interop 　Group\t(test) \n"
+  },
+  "type" : "GroupDisplayName"
+}

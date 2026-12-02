@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "aSBpIGnMhw==",
+  "canonicalSHA256Hex" : "2824da005c60efa3f8d8a5cb389c3e7171317e9fceb5366291b4a47546260844",
+  "description" : "Dotless i becomes i on the way through upper case; a dotted capital I keeps its dot.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IsSxIEkgxLAifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.dotless-i",
+  "object" : {
+    "displayName" : "ı I İ"
+  },
+  "type" : "GroupDisplayName"
+}

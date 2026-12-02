@@ -1,0 +1,39 @@
+{
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLWhlYWQudjEKeyJoZWFkSGFzaCI6IjJlY0VWcWE2Zk0rY21QYVJQY0M5c0hhdVVQdHczMm9DWVI1b1pSZHhuRGc9Iiwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwic2VxdWVuY2UiOjB9",
+  "canonicalSHA256Hex" : "fa041a063c48966884c2c828b88cfb7cd5446dc1883c72e4b53e7f0f5319821d",
+  "description" : "The head of a ledger without records: sequence 0 over the origin hash.",
+  "encodedBase64" : "eyJoZWFkSGFzaCI6IjJlY0VWcWE2Zk0rY21QYVJQY0M5c0hhdVVQdHczMm9DWVI1b1pSZHhuRGc9Iiwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwic2VxdWVuY2UiOjAsInNpZ25hdHVyZSI6Ik1VM285bmlwTURyNU5WZFdVSlpsY3d6USt5XC94RlJiSjJQcGNqaE9mU1FhQks0NmJtdTAyRWtcL3pid29qU0FSYnBZaDZuQzdcL1VRK3FNcytsS2VGT0F3PT0ifQ==",
+  "excludedTopLevelKeys" : [
+    "signature"
+  ],
+  "expect" : {
+    "signatureValid" : true,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-head.empty",
+  "object" : {
+    "headHash" : "2ecEVqa6fM+cmPaRPcC9sHauUPtw32oCYR5oZRdxnDg=",
+    "nodeKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "sequence" : 0,
+    "signature" : "MU3o9nipMDr5NVdWUJZlcwzQ+y\/xFRbJ2PpcjhOfSQaBK46bmu02Ek\/zbwojSARbpYh6nC7\/UQ+qMs+lKeFOAw=="
+  },
+  "related" : {
+    "sequence" : "0"
+  },
+  "signatureBase64" : "MU3o9nipMDr5NVdWUJZlcwzQ+y\/xFRbJ2PpcjhOfSQaBK46bmu02Ek\/zbwojSARbpYh6nC7\/UQ+qMs+lKeFOAw==",
+  "signer" : {
+    "algorithm" : "EdDSA",
+    "curveType" : "Curve25519",
+    "displayName" : "group-node-owner",
+    "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+    "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+  },
+  "type" : "GroupLedgerHead"
+}

@@ -1,0 +1,34 @@
+{
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1zZWNvbmQiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjA3OjQwWiIsImtpbmQiOiJhYmFuZG9uZWQiLCJwcmV2aW91c1JlY29yZEhhc2giOiJmR0EwbkR1SkRSaHoxZU90VDBkSGZKQXBZS3VkcVN5V0pQRXRXcjRyVzVrPSIsInNlcXVlbmNlIjo5fQ==",
+  "canonicalSHA256Hex" : "8603d1c48542361454842c087e7eb11f72fd6af697cccef12ed13f686eed90b1",
+  "description" : "A creation that did not finish. The anchor is never used again.",
+  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3Atc2Vjb25kIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowNzo0MFoiLCJraW5kIjoiYWJhbmRvbmVkIiwicHJldmlvdXNSZWNvcmRIYXNoIjoiZkdBMG5EdUpEUmh6MWVPdFQwZEhmSkFwWUt1ZHFTeVdKUEV0V3I0clc1az0iLCJzZXF1ZW5jZSI6OX0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-record.abandoned",
+  "object" : {
+    "actor" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "anchor" : "entity:interop-second",
+    "createdAt" : "2026-10-02T09:07:40Z",
+    "kind" : "abandoned",
+    "previousRecordHash" : "fGA0nDuJDRhz1eOtT0dHfJApYKudqSyWJPEtWr4rW5k=",
+    "sequence" : 9
+  },
+  "related" : {
+    "recordHashBase64" : "hgPRxIVCNhRUhCwIfn6xH3L9avaXzM7xLtE\/aG7tkLE=",
+    "sequence" : "9"
+  },
+  "type" : "GroupLedgerRecord"
+}

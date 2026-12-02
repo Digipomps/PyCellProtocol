@@ -15,6 +15,7 @@ a revoked or stale role fails closed.
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 from pathlib import Path
 
@@ -210,14 +211,14 @@ def test_ge_owner_change_is_a_new_version_needing_all_owners():
 
 
 @pytest.mark.parametrize("agreement,owners,approvers,action,expected", [
-    (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, "met:roller:0"),
+    (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, "met:roles:0"),
     (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.POLICY_AMEND, "clauseNotSatisfied"),
     (org.ALL_TWO, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, "clauseNotSatisfied"),
-    (org.ALL_TWO, ["alice", "bob"], ["alice", "bob"], org.POLICY_AMEND, "met:styring:0"),
-    (org.ONE_ALONE, ["alice", "bob"], ["bob"], org.POLICY_AMEND, "met:styring:0"),
+    (org.ALL_TWO, ["alice", "bob"], ["alice", "bob"], org.POLICY_AMEND, "met:governance:0"),
+    (org.ONE_ALONE, ["alice", "bob"], ["bob"], org.POLICY_AMEND, "met:governance:0"),
     (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["alice"], org.ROLE_REVOKE, "clauseNotSatisfied"),
-    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["bob", "mallory"], org.ROLE_REVOKE, "met:roller:0"),
-    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["alice", "mallory"], org.POLICY_AMEND, "met:styring:0"),
+    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["bob", "mallory"], org.ROLE_REVOKE, "met:roles:0"),
+    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["alice", "mallory"], org.POLICY_AMEND, "met:governance:0"),
 ])
 def test_ge_agreement_templates(agreement, owners, approvers, action, expected):
     policy = _policy_for(owners, agreement)
@@ -344,15 +345,27 @@ def test_membership_policy_and_credentials_build_like_swift():
     moderated = org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]],
                                        agreement=org.ROLES_ONE_GOVERNANCE_ALL,
                                        valid_from="2026-10-01T00:00:00Z", moderators=[CAROL])
-    assert moderated.to_json_bytes() == _b(CASES["org.policy.moderated"]["encodedBase64"])
-    assert moderated.policy_hash() == _b(CASES["org.policy.moderated"]["related"]["policyHashBase64"])
+    # The membership cases come from CellProtocol main at 32673b3, written
+    # before decision 4 renamed the rule ids "roller"/"styring" to
+    # "roles"/"governance"; the pinned group-entity branch does not have them
+    # yet. Compare with Swift's bytes after that rename only, until CellProtocol
+    # regenerates them on a branch that has both.
+    swift_policy = _b(CASES["org.policy.moderated"]["encodedBase64"])
+    renamed = swift_policy.replace(b'"ruleID":"roller"', b'"ruleID":"roles"') \
+        .replace(b'"ruleID":"styring"', b'"ruleID":"governance"') \
+        .replace(b'"amendmentRuleID":"styring"', b'"amendmentRuleID":"governance"')
+    assert renamed != swift_policy
+    assert moderated.to_json_bytes() == renamed
+    assert moderated.policy_hash() == hashlib.sha256(renamed).digest()
+    swift_policy_hash = _b(CASES["org.policy.moderated"]["related"]["policyHashBase64"])
+    assert hashlib.sha256(swift_policy).digest() == swift_policy_hash
 
     for case_id, via, serial in (("org.membership.moderator", org.ADMITTED_BY_MODERATOR, "0101"),
                                  ("org.membership.national-id", org.ADMITTED_BY_NATIONAL_ID_NO, "0102")):
         credential = org.unsigned_role_credential(
             organization_anchor_id=ANCHOR, credential_type="InteropGruppeRoleCredential",
             custodian=PARTY["custodian"], subject=PARTY["bob"], role=org.MEMBER_ROLE, cohort=None,
-            valid_until="2027-06-30", policy_hash=moderated.policy_hash(),
+            valid_until="2027-06-30", policy_hash=swift_policy_hash,
             issued_at=il.parse_iso8601("2026-10-27T11:59:45Z").timestamp(),
             claim_uuid=f"0201E000-0000-4000-8000-00000000{serial}", admitted_via=via)
         credential.proof.signature_data = custodian_sign(credential.unsigned_bytes())

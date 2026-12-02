@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "dGVsIG1oeg==",
+  "canonicalSHA256Hex" : "02f0b1c052a1ee7b81abce7ffe6a9d1c4d55ad05799e05339daf9fabbf0221de",
+  "description" : "A compatibility form that holds capitals (TEL, MHz) is taken apart first and lower-cased after.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IuKEoSDjjpIifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.compatibility-capitals",
+  "object" : {
+    "displayName" : "℡ ㎒"
+  },
+  "type" : "GroupDisplayName"
+}

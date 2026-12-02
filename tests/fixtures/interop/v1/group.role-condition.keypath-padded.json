@@ -1,0 +1,59 @@
+{
+  "canonicalBase64" : "eyJjb25kaXRpb25zIjpbeyJjb25kaXRpb24iOnsiY3JlZGVudGlhbEtleXBhdGgiOiIgaWRlbnRpdHkuY2xhaW1zLmhvdXNlX3N0YWZmXG4iLCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImlzc3VlckRJRCI6ImRpZDprZXk6ejZNa250ZEpyandmS1pvRUZRUlpKMkVVSG1nMkNBcmdUZjJBeDYyd1hzbXg2dlVqIiwibmFtZSI6ImhvdXNlLnN0YWZmIiwib3JnYW5pemF0aW9uQW5jaG9ySUQiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsInJvbGUiOiJzdGFmZiIsInRydXN0Q29udGV4dElEIjoiaG91c2Uuc3RhZmYiLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTU1In0sInR5cGUiOiJncm91cFJvbGUifV0sImR1cmF0aW9uIjozNjAwLCJncmFudHMiOlt7ImtleXBhdGgiOiJzdGFmZi5jaGFuZ2UiLCJuYW1lIjoiQ2hhbmdlIHRoZSBzdGFmZiBsaXN0IiwicGVybWlzc2lvbiI6eyJncm91cCI6Miwib3RoZXIiOjAsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTQifSwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1MyJ9XSwibmFtZSI6IkhvdXNlIHN0YWZmIiwib3duZXIiOnsiZGlzcGxheU5hbWUiOiJjb25zdW1lciIsInByb3BlcnRpZXMiOnt9LCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTUxIn0sInNpZ25hdG9yaWVzIjpbXSwic3RhdGUiOiJ0ZW1wbGF0ZSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTIifQ==",
+  "canonicalSHA256Hex" : "6bd7d772b573e42651a1252f1b07dae74bbf72c4fe49cc39314b6e7d828e9da3",
+  "description" : "The valid template with white space at both ends of credentialKeypath. The keypath is judged and read trimmed, so the condition is checkable; the field is encoded as written.",
+  "encodedBase64" : "eyJjb25kaXRpb25zIjpbeyJjb25kaXRpb24iOnsiY3JlZGVudGlhbEtleXBhdGgiOiIgaWRlbnRpdHkuY2xhaW1zLmhvdXNlX3N0YWZmXG4iLCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImlzc3VlckRJRCI6ImRpZDprZXk6ejZNa250ZEpyandmS1pvRUZRUlpKMkVVSG1nMkNBcmdUZjJBeDYyd1hzbXg2dlVqIiwibmFtZSI6ImhvdXNlLnN0YWZmIiwib3JnYW5pemF0aW9uQW5jaG9ySUQiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsInJvbGUiOiJzdGFmZiIsInRydXN0Q29udGV4dElEIjoiaG91c2Uuc3RhZmYiLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTU1In0sInR5cGUiOiJncm91cFJvbGUifV0sImR1cmF0aW9uIjozNjAwLCJncmFudHMiOlt7ImtleXBhdGgiOiJzdGFmZi5jaGFuZ2UiLCJuYW1lIjoiQ2hhbmdlIHRoZSBzdGFmZiBsaXN0IiwicGVybWlzc2lvbiI6eyJncm91cCI6Miwib3RoZXIiOjAsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTQifSwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1MyJ9XSwibmFtZSI6IkhvdXNlIHN0YWZmIiwib3duZXIiOnsiZGlzcGxheU5hbWUiOiJjb25zdW1lciIsInByb3BlcnRpZXMiOnt9LCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTUxIn0sInNpZ25hdG9yaWVzIjpbXSwic3RhdGUiOiJ0ZW1wbGF0ZSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTIifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.role-condition.keypath-padded",
+  "object" : {
+    "conditions" : [
+      {
+        "condition" : {
+          "credentialKeypath" : " identity.claims.house_staff\n",
+          "credentialType" : "InteropRoleCredential",
+          "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
+          "name" : "house.staff",
+          "organizationAnchorID" : "entity:interop-group",
+          "role" : "staff",
+          "trustContextID" : "house.staff",
+          "uuid" : "0D9A0000-0000-4000-8000-0000000C0A55"
+        },
+        "type" : "groupRole"
+      }
+    ],
+    "duration" : 3600,
+    "grants" : [
+      {
+        "keypath" : "staff.change",
+        "name" : "Change the staff list",
+        "permission" : {
+          "group" : 2,
+          "other" : 0,
+          "uuid" : "0D9A0000-0000-4000-8000-0000000C0A54"
+        },
+        "uuid" : "0D9A0000-0000-4000-8000-0000000C0A53"
+      }
+    ],
+    "name" : "House staff",
+    "owner" : {
+      "displayName" : "consumer",
+      "properties" : {
+
+      },
+      "uuid" : "0D9A0000-0000-4000-8000-0000000C0A51"
+    },
+    "signatories" : [
+
+    ],
+    "state" : "template",
+    "uuid" : "0D9A0000-0000-4000-8000-0000000C0A52"
+  },
+  "type" : "GroupRoleAgreementTemplate"
+}

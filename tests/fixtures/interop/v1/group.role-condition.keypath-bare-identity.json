@@ -1,0 +1,59 @@
+{
+  "canonicalBase64" : "eyJjb25kaXRpb25zIjpbeyJjb25kaXRpb24iOnsiY3JlZGVudGlhbEtleXBhdGgiOiIgaWRlbnRpdHkuICIsImNyZWRlbnRpYWxUeXBlIjoiSW50ZXJvcFJvbGVDcmVkZW50aWFsIiwiaXNzdWVyRElEIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJuYW1lIjoiaG91c2Uuc3RhZmYiLCJvcmdhbml6YXRpb25BbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwicm9sZSI6InN0YWZmIiwidHJ1c3RDb250ZXh0SUQiOiJob3VzZS5zdGFmZiIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTUifSwidHlwZSI6Imdyb3VwUm9sZSJ9XSwiZHVyYXRpb24iOjM2MDAsImdyYW50cyI6W3sia2V5cGF0aCI6InN0YWZmLmNoYW5nZSIsIm5hbWUiOiJDaGFuZ2UgdGhlIHN0YWZmIGxpc3QiLCJwZXJtaXNzaW9uIjp7Imdyb3VwIjoyLCJvdGhlciI6MCwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1NCJ9LCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTUzIn1dLCJuYW1lIjoiSG91c2Ugc3RhZmYiLCJvd25lciI6eyJkaXNwbGF5TmFtZSI6ImNvbnN1bWVyIiwicHJvcGVydGllcyI6e30sInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTEifSwic2lnbmF0b3JpZXMiOltdLCJzdGF0ZSI6InRlbXBsYXRlIiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1MiJ9",
+  "canonicalSHA256Hex" : "cc8c1270d8679362851b79039d577a7b94f500154378278908e78e6d9248632f",
+  "description" : "The identity. prefix and nothing after it, once trimmed.",
+  "encodedBase64" : "eyJjb25kaXRpb25zIjpbeyJjb25kaXRpb24iOnsiY3JlZGVudGlhbEtleXBhdGgiOiIgaWRlbnRpdHkuICIsImNyZWRlbnRpYWxUeXBlIjoiSW50ZXJvcFJvbGVDcmVkZW50aWFsIiwiaXNzdWVyRElEIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJuYW1lIjoiaG91c2Uuc3RhZmYiLCJvcmdhbml6YXRpb25BbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwicm9sZSI6InN0YWZmIiwidHJ1c3RDb250ZXh0SUQiOiJob3VzZS5zdGFmZiIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTUifSwidHlwZSI6Imdyb3VwUm9sZSJ9XSwiZHVyYXRpb24iOjM2MDAsImdyYW50cyI6W3sia2V5cGF0aCI6InN0YWZmLmNoYW5nZSIsIm5hbWUiOiJDaGFuZ2UgdGhlIHN0YWZmIGxpc3QiLCJwZXJtaXNzaW9uIjp7Imdyb3VwIjoyLCJvdGhlciI6MCwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1NCJ9LCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTUzIn1dLCJuYW1lIjoiSG91c2Ugc3RhZmYiLCJvd25lciI6eyJkaXNwbGF5TmFtZSI6ImNvbnN1bWVyIiwicHJvcGVydGllcyI6e30sInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTEifSwic2lnbmF0b3JpZXMiOltdLCJzdGF0ZSI6InRlbXBsYXRlIiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1MiJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "keypath_not_requesters"
+  },
+  "flow" : "group",
+  "id" : "group.role-condition.keypath-bare-identity",
+  "object" : {
+    "conditions" : [
+      {
+        "condition" : {
+          "credentialKeypath" : " identity. ",
+          "credentialType" : "InteropRoleCredential",
+          "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
+          "name" : "house.staff",
+          "organizationAnchorID" : "entity:interop-group",
+          "role" : "staff",
+          "trustContextID" : "house.staff",
+          "uuid" : "0D9A0000-0000-4000-8000-0000000C0A55"
+        },
+        "type" : "groupRole"
+      }
+    ],
+    "duration" : 3600,
+    "grants" : [
+      {
+        "keypath" : "staff.change",
+        "name" : "Change the staff list",
+        "permission" : {
+          "group" : 2,
+          "other" : 0,
+          "uuid" : "0D9A0000-0000-4000-8000-0000000C0A54"
+        },
+        "uuid" : "0D9A0000-0000-4000-8000-0000000C0A53"
+      }
+    ],
+    "name" : "House staff",
+    "owner" : {
+      "displayName" : "consumer",
+      "properties" : {
+
+      },
+      "uuid" : "0D9A0000-0000-4000-8000-0000000C0A51"
+    },
+    "signatories" : [
+
+    ],
+    "state" : "template",
+    "uuid" : "0D9A0000-0000-4000-8000-0000000C0A52"
+  },
+  "type" : "GroupRoleAgreementTemplateRefused"
+}

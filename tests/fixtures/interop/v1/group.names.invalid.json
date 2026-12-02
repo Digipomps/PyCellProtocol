@@ -1,0 +1,20 @@
+{
+  "canonicalBase64" : "eyJncm91cCI6IkludGVyb3BcL0dyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifQ==",
+  "canonicalSHA256Hex" : "90b9b0e14529bcfcf9a66b13e53df072517fd51f28eeea1d39884b88f87c167a",
+  "description" : "A path separator in a cell name.",
+  "encodedBase64" : "eyJncm91cCI6IkludGVyb3BcL0dyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifQ==",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "invalid_cell_name"
+  },
+  "flow" : "group",
+  "id" : "group.names.invalid",
+  "object" : {
+    "group" : "Interop\/Group",
+    "vault" : "InteropVault"
+  },
+  "type" : "GroupNamesRefused"
+}

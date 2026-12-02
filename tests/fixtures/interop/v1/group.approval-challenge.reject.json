@@ -1,0 +1,25 @@
+{
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAuYXBwcm92YWwudjIKAAAAICMfpWpYo7HoztcWgNf5F3Ozcnz+iKiFGr6Hf\/GEhsP5AAAABnJlamVjdAAAACQ2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMAAAAgjqDGfx9QHd8EFc\/gXRCQCvvxylHK8qJyqm3nQ\/tQJhQ=",
+  "canonicalSHA256Hex" : "dd70fdc0c8137717e025aba6c57bc0301ada272f13003bcd2d801206c8463b68",
+  "description" : "What Alice's passkey answers to reject one proposal: the domain separator, then proposal hash, decision, approver uuid and nonce, each as a four-byte big-endian length and its bytes. canonicalSHA256Hex is the challenge.",
+  "encodedBase64" : "eyJhcHByb3ZlclVVSUQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMiLCJkZWNpc2lvbiI6InJlamVjdCIsIm5vbmNlIjoianFER2Z4OVFIZDhFRmNcL2dYUkNRQ3Z2eHlsSEs4cUp5cW0zblFcL3RRSmhRPSIsInByb3Bvc2FsSGFzaCI6Ikl4K2xhbGlqc2VqTzF4YUExXC9rWGM3TnlmUDZJcUlVYXZvZFwvOFlTR3dcL2s9In0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.approval-challenge.reject",
+  "object" : {
+    "approverUUID" : "6F1C2B0A-0000-4000-8000-00000000A11C",
+    "decision" : "reject",
+    "nonce" : "jqDGfx9QHd8EFc\/gXRCQCvvxylHK8qJyqm3nQ\/tQJhQ=",
+    "proposalHash" : "Ix+lalijsejO1xaA1\/kXc7NyfP6IqIUavod\/8YSGw\/k="
+  },
+  "related" : {
+    "challengeBase64" : "3XD9wMgTdxfgJaumxXvAMBraJy8TADvNLYASBshGO2g="
+  },
+  "type" : "GroupApprovalChallengeInput"
+}

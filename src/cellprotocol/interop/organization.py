@@ -188,8 +188,8 @@ class GovernancePolicy(WireModel):
 # Ownership agreement
 # ---------------------------------------------------------------------------
 
-ROLES_RULE_ID = "roller"
-GOVERNANCE_RULE_ID = "styring"
+ROLES_RULE_ID = "roles"
+GOVERNANCE_RULE_ID = "governance"
 # Only in a policy that admits members: one moderator, or owners by the roles quorum.
 MEMBERSHIP_RULE_ID = "medlemskap"
 AGREEMENT_EVIDENCE_KIND = "ownershipAgreement"

@@ -1,0 +1,62 @@
+{
+  "canonicalBase64" : "eyJoZWFkIjp7ImhlYWRIYXNoIjoiWVAwMGNtcG50OXJpaU1oc2JHWk5EZ1lEU1MxZDFnRWE1elB4TjFBTXdPaz0iLCJub2RlS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJzZXF1ZW5jZSI6MSwic2lnbmF0dXJlIjoibUVHSFluZm84TVJpVmV0aW9hT0NkVmhVYXV6WVlPMHhuSTFjc1Qra2NSRHpXTlNmUU16NFhTM3plN3lYbmJVUGgzejhYanlvblNDVVFiOWhlaXN0REE9PSJ9LCJrbm93bkhlYWRzIjpbXSwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwicmVjb3JkcyI6W3siYWN0b3IiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sImFuY2hvciI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowMjowMFoiLCJkZWZpbml0aW9uSGFzaCI6IjVTY1RpcnU0anloZUpKOU5tWXlrcjkrYlg1ZGpGZEQ5eFNMMEs5MjJYNDQ9Iiwia2luZCI6ImFjdGl2ZSIsInByZXZpb3VzUmVjb3JkSGFzaCI6IjJlY0VWcWE2Zk0rY21QYVJQY0M5c0hhdVVQdHczMm9DWVI1b1pSZHhuRGc9Iiwic2VhbEhhc2giOiJjTHFXNkZnMlBPK0RKc0NJdVJjTkgxNDREdjYzeHNJalJBSEFtUW5HUXZrPSIsInNlcXVlbmNlIjoxfV19",
+  "canonicalSHA256Hex" : "92c79515cafb28826c0241de2c761cb8e0495f37c3806934d031f965964d0539",
+  "description" : "Chain and signature hold, and the group is made active without cells.",
+  "encodedBase64" : "eyJoZWFkIjp7ImhlYWRIYXNoIjoiWVAwMGNtcG50OXJpaU1oc2JHWk5EZ1lEU1MxZDFnRWE1elB4TjFBTXdPaz0iLCJub2RlS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJzZXF1ZW5jZSI6MSwic2lnbmF0dXJlIjoibUVHSFluZm84TVJpVmV0aW9hT0NkVmhVYXV6WVlPMHhuSTFjc1Qra2NSRHpXTlNmUU16NFhTM3plN3lYbmJVUGgzejhYanlvblNDVVFiOWhlaXN0REE9PSJ9LCJrbm93bkhlYWRzIjpbXSwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwicmVjb3JkcyI6W3siYWN0b3IiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sImFuY2hvciI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowMjowMFoiLCJkZWZpbml0aW9uSGFzaCI6IjVTY1RpcnU0anloZUpKOU5tWXlrcjkrYlg1ZGpGZEQ5eFNMMEs5MjJYNDQ9Iiwia2luZCI6ImFjdGl2ZSIsInByZXZpb3VzUmVjb3JkSGFzaCI6IjJlY0VWcWE2Zk0rY21QYVJQY0M5c0hhdVVQdHczMm9DWVI1b1pSZHhuRGc9Iiwic2VhbEhhc2giOiJjTHFXNkZnMlBPK0RKc0NJdVJjTkgxNDREdjYzeHNJalJBSEFtUW5HUXZrPSIsInNlcXVlbmNlIjoxfV19",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "malformed_record"
+  },
+  "flow" : "group",
+  "id" : "group.ledger-verdict.step-not-allowed",
+  "object" : {
+    "head" : {
+      "headHash" : "YP00cmpnt9riiMhsbGZNDgYDSS1d1gEa5zPxN1AMwOk=",
+      "nodeKey" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "group-node-owner",
+        "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+        "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+      },
+      "sequence" : 1,
+      "signature" : "mEGHYnfo8MRiVetioaOCdVhUauzYYO0xnI1csT+kcRDzWNSfQMz4XS3ze7yXnbUPh3z8XjyonSCUQb9heistDA=="
+    },
+    "knownHeads" : [
+
+    ],
+    "nodeKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-node-owner",
+      "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+    },
+    "records" : [
+      {
+        "actor" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "group-node-owner",
+          "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+          "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+        },
+        "anchor" : "entity:interop-group",
+        "createdAt" : "2026-10-02T09:02:00Z",
+        "definitionHash" : "5ScTiru4jyheJJ9NmYykr9+bX5djFdD9xSL0K922X44=",
+        "kind" : "active",
+        "previousRecordHash" : "2ecEVqa6fM+cmPaRPcC9sHauUPtw32oCYR5oZRdxnDg=",
+        "sealHash" : "cLqW6Fg2PO+DJsCIuRcNH144Dv63xsIjRAHAmQnGQvk=",
+        "sequence" : 1
+      }
+    ]
+  },
+  "related" : {
+    "headSequence" : "1",
+    "records" : "1"
+  },
+  "type" : "GroupLedgerVerdictInput"
+}

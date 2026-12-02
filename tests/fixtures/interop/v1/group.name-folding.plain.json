@@ -1,0 +1,19 @@
+{
+  "canonicalBase64" : "aW50ZXJvcCBncm91cCAodGVzdCk=",
+  "canonicalSHA256Hex" : "20cfd173d8362500e74bd6db79301c2787be37cba39ac31bf0582d3c164372c8",
+  "description" : "Case is folded.",
+  "encodedBase64" : "eyJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKFRFU1QpIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.name-folding.plain",
+  "object" : {
+    "displayName" : "Interop Group (TEST)"
+  },
+  "type" : "GroupDisplayName"
+}

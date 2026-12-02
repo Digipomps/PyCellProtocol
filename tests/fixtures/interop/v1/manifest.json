@@ -456,6 +456,582 @@
       "flow" : "org",
       "id" : "org.status.membership-revoked",
       "type" : "OrganizationRoleStatusList"
+    },
+    {
+      "file" : "group.definition-validate.valid.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.valid",
+      "type" : "GroupDefinition"
+    },
+    {
+      "file" : "group.definition-validate.derived-names.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.derived-names",
+      "type" : "GroupDefinition"
+    },
+    {
+      "file" : "group.definition-validate.unknown-key.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.unknown-key",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.custody-missing.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.custody-missing",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.invalid-anchor.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.invalid-anchor",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.names-collide.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.names-collide",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.custodian-is-cell-owner.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.custodian-is-cell-owner",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.founder-is-group-identity.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.founder-is-group-identity",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.duplicate-founder.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.duplicate-founder",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.template-unmet.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.template-unmet",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.unknown-message-code.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.unknown-message-code",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.unknown-placeholder.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.unknown-placeholder",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-duplicate-role.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-duplicate-role",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.display-name-too-long.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.display-name-too-long",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.display-name-invisible.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.display-name-invisible",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.display-name-too-new.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.display-name-too-new",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.display-name-joiner-first.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.display-name-joiner-first",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.role-id-joiner.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.role-id-joiner",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.null-genesis-window.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.null-genesis-window",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.null-roles.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.null-roles",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.time-zone-abbreviation.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.time-zone-abbreviation",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.time-zone-unknown.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.time-zone-unknown",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.missing-placeholder.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.missing-placeholder",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.key-note-too-short.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.key-note-too-short",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.display-name-longest.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.display-name-longest",
+      "type" : "GroupDefinition"
+    },
+    {
+      "file" : "group.definition-validate.display-name-joiners.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.display-name-joiners",
+      "type" : "GroupDefinition"
+    },
+    {
+      "file" : "group.definition-hash.json",
+      "flow" : "group",
+      "id" : "group.definition-hash",
+      "type" : "GroupDefinitionHashInput"
+    },
+    {
+      "file" : "group.seal-hash.json",
+      "flow" : "group",
+      "id" : "group.seal-hash",
+      "type" : "GroupDefinitionSeal"
+    },
+    {
+      "file" : "group.names.derived.json",
+      "flow" : "group",
+      "id" : "group.names.derived",
+      "type" : "GroupNames"
+    },
+    {
+      "file" : "group.names.chosen.json",
+      "flow" : "group",
+      "id" : "group.names.chosen",
+      "type" : "GroupNames"
+    },
+    {
+      "file" : "group.names.collide.json",
+      "flow" : "group",
+      "id" : "group.names.collide",
+      "type" : "GroupNamesRefused"
+    },
+    {
+      "file" : "group.names.reserved.json",
+      "flow" : "group",
+      "id" : "group.names.reserved",
+      "type" : "GroupNamesRefused"
+    },
+    {
+      "file" : "group.names.invalid.json",
+      "flow" : "group",
+      "id" : "group.names.invalid",
+      "type" : "GroupNamesRefused"
+    },
+    {
+      "file" : "group.names.digit-first.json",
+      "flow" : "group",
+      "id" : "group.names.digit-first",
+      "type" : "GroupNamesRefused"
+    },
+    {
+      "file" : "group.catalogue-wire.closed.json",
+      "flow" : "group",
+      "id" : "group.catalogue-wire.closed",
+      "type" : "GroupRoleCatalogue"
+    },
+    {
+      "file" : "group.catalogue-wire.open.json",
+      "flow" : "group",
+      "id" : "group.catalogue-wire.open",
+      "type" : "GroupRoleCatalogue"
+    },
+    {
+      "file" : "group.approval-challenge.approve.json",
+      "flow" : "group",
+      "id" : "group.approval-challenge.approve",
+      "type" : "GroupApprovalChallengeInput"
+    },
+    {
+      "file" : "group.approval-challenge.reject.json",
+      "flow" : "group",
+      "id" : "group.approval-challenge.reject",
+      "type" : "GroupApprovalChallengeInput"
+    },
+    {
+      "file" : "group.proposal-event-hash.first.json",
+      "flow" : "group",
+      "id" : "group.proposal-event-hash.first",
+      "type" : "GroupProposalEvent"
+    },
+    {
+      "file" : "group.proposal-event-hash.chained.json",
+      "flow" : "group",
+      "id" : "group.proposal-event-hash.chained",
+      "type" : "GroupProposalEvent"
+    },
+    {
+      "file" : "group.name-folding.plain.json",
+      "flow" : "group",
+      "id" : "group.name-folding.plain",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.full-width.json",
+      "flow" : "group",
+      "id" : "group.name-folding.full-width",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.white-space.json",
+      "flow" : "group",
+      "id" : "group.name-folding.white-space",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.composed.json",
+      "flow" : "group",
+      "id" : "group.name-folding.composed",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.final-sigma.json",
+      "flow" : "group",
+      "id" : "group.name-folding.final-sigma",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.compatibility-capitals.json",
+      "flow" : "group",
+      "id" : "group.name-folding.compatibility-capitals",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.sharp-s.json",
+      "flow" : "group",
+      "id" : "group.name-folding.sharp-s",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.dotless-i.json",
+      "flow" : "group",
+      "id" : "group.name-folding.dotless-i",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.name-folding.joiners.json",
+      "flow" : "group",
+      "id" : "group.name-folding.joiners",
+      "type" : "GroupDisplayName"
+    },
+    {
+      "file" : "group.ledger-record.genesis-opened.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.genesis-opened",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.cells.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.cells",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.active.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.active",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.declared.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.declared",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.stopped.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.stopped",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.resumed.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.resumed",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.reserved.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.reserved",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.released.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.released",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-record.abandoned.json",
+      "flow" : "group",
+      "id" : "group.ledger-record.abandoned",
+      "type" : "GroupLedgerRecord"
+    },
+    {
+      "file" : "group.ledger-head.empty.json",
+      "flow" : "group",
+      "id" : "group.ledger-head.empty",
+      "type" : "GroupLedgerHead"
+    },
+    {
+      "file" : "group.ledger-head.nine-records.json",
+      "flow" : "group",
+      "id" : "group.ledger-head.nine-records",
+      "type" : "GroupLedgerHead"
+    },
+    {
+      "file" : "group.ledger-head.forged.json",
+      "flow" : "group",
+      "id" : "group.ledger-head.forged",
+      "type" : "GroupLedgerHead"
+    },
+    {
+      "file" : "group.ledger-verdict.valid.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.valid",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.empty.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.empty",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.cut-back-unnoticed.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.cut-back-unnoticed",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.cut-back-known-head.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.cut-back-known-head",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.known-head-contained.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.known-head-contained",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.records-dropped.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.records-dropped",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.reordered.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.reordered",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.altered-record.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.altered-record",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.appended-under-old-head.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.appended-under-old-head",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.forged-head.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.forged-head",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.other-node-key.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.other-node-key",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.replaced-history.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.replaced-history",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.known-head-not-the-nodes.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.known-head-not-the-nodes",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.malformed-cells.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.malformed-cells",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.step-not-allowed.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.step-not-allowed",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.time-went-back.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.time-went-back",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.definition-not-accepted.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.definition-not-accepted",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-verdict.cells-twice.json",
+      "flow" : "group",
+      "id" : "group.ledger-verdict.cells-twice",
+      "type" : "GroupLedgerVerdictInput"
+    },
+    {
+      "file" : "group.ledger-receipt.valid.json",
+      "flow" : "group",
+      "id" : "group.ledger-receipt.valid",
+      "type" : "GroupReceiptVerdictInput"
+    },
+    {
+      "file" : "group.ledger-receipt.truncated.json",
+      "flow" : "group",
+      "id" : "group.ledger-receipt.truncated",
+      "type" : "GroupReceiptVerdictInput"
+    },
+    {
+      "file" : "group.ledger-receipt.mismatch.json",
+      "flow" : "group",
+      "id" : "group.ledger-receipt.mismatch",
+      "type" : "GroupReceiptVerdictInput"
+    },
+    {
+      "file" : "group.ledger-receipt.invalid.json",
+      "flow" : "group",
+      "id" : "group.ledger-receipt.invalid",
+      "type" : "GroupReceiptVerdictInput"
+    },
+    {
+      "file" : "group.role-condition.valid.json",
+      "flow" : "group",
+      "id" : "group.role-condition.valid",
+      "type" : "GroupRoleAgreementTemplate"
+    },
+    {
+      "file" : "group.role-condition.keypath-padded.json",
+      "flow" : "group",
+      "id" : "group.role-condition.keypath-padded",
+      "type" : "GroupRoleAgreementTemplate"
+    },
+    {
+      "file" : "group.role-condition.invalid-anchor.json",
+      "flow" : "group",
+      "id" : "group.role-condition.invalid-anchor",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.issuer-not-did-key.json",
+      "flow" : "group",
+      "id" : "group.role-condition.issuer-not-did-key",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.issuer-bare-did-key.json",
+      "flow" : "group",
+      "id" : "group.role-condition.issuer-bare-did-key",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.role-missing.json",
+      "flow" : "group",
+      "id" : "group.role-condition.role-missing",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.role-blank.json",
+      "flow" : "group",
+      "id" : "group.role-condition.role-blank",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.keypath-not-requesters.json",
+      "flow" : "group",
+      "id" : "group.role-condition.keypath-not-requesters",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.keypath-bare-identity.json",
+      "flow" : "group",
+      "id" : "group.role-condition.keypath-bare-identity",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.trust-context-missing.json",
+      "flow" : "group",
+      "id" : "group.role-condition.trust-context-missing",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.trust-context-absent.json",
+      "flow" : "group",
+      "id" : "group.role-condition.trust-context-absent",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.unknown-type.json",
+      "flow" : "group",
+      "id" : "group.role-condition.unknown-type",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.contract.json",
+      "flow" : "group",
+      "id" : "group.contract",
+      "type" : "GroupContract"
     }
   ],
   "generator" : "Tests\/CellBaseTests\/InteropFixturesV1Tests.swift",
@@ -503,6 +1079,28 @@
       },
       "name" : "custodian",
       "seedHex" : "aaae460dd8df858642b9949f59762759f03ffb4328520a64b6040ca7cf159dfa"
+    },
+    {
+      "descriptor" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "group-cell-owner",
+        "publicKey" : "Lpkby+idzKx5uxPiW2GuiQGxd3zVPkbKkYObK3Teizo=",
+        "uuid" : "0D9A0000-0000-4000-8000-0000000C0E11"
+      },
+      "name" : "group-cell-owner",
+      "seedHex" : "b16ba364ef5e11a271850e4e6146f6a334ed995dca323088fb957bad162bfde0"
+    },
+    {
+      "descriptor" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "group-node-owner",
+        "publicKey" : "EgyQzM2rL0+EABk5YK5rYI9yoCdjA5qyYNibVd+kUrk=",
+        "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
+      },
+      "name" : "group-node-owner",
+      "seedHex" : "ef91507e919384c8d3ae17528cfa47d3cd794c9523d4c57027e9a94147cf4b30"
     },
     {
       "descriptor" : {

@@ -1,0 +1,59 @@
+{
+  "canonicalBase64" : "eyJjb25kaXRpb25zIjpbeyJjb25kaXRpb24iOnsiY3JlZGVudGlhbEtleXBhdGgiOiJ0YXJnZXQuY2xhaW1zLmhvdXNlX3N0YWZmIiwiY3JlZGVudGlhbFR5cGUiOiJJbnRlcm9wUm9sZUNyZWRlbnRpYWwiLCJpc3N1ZXJESUQiOiJkaWQ6a2V5Ono2TWtudGRKcmp3Zktab0VGUVJaSjJFVUhtZzJDQXJnVGYyQXg2MndYc214NnZVaiIsIm5hbWUiOiJob3VzZS5zdGFmZiIsIm9yZ2FuaXphdGlvbkFuY2hvcklEIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJyb2xlIjoic3RhZmYiLCJ0cnVzdENvbnRleHRJRCI6ImhvdXNlLnN0YWZmIiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1NSJ9LCJ0eXBlIjoiZ3JvdXBSb2xlIn1dLCJkdXJhdGlvbiI6MzYwMCwiZ3JhbnRzIjpbeyJrZXlwYXRoIjoic3RhZmYuY2hhbmdlIiwibmFtZSI6IkNoYW5nZSB0aGUgc3RhZmYgbGlzdCIsInBlcm1pc3Npb24iOnsiZ3JvdXAiOjIsIm90aGVyIjowLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTU0In0sInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTMifV0sIm5hbWUiOiJIb3VzZSBzdGFmZiIsIm93bmVyIjp7ImRpc3BsYXlOYW1lIjoiY29uc3VtZXIiLCJwcm9wZXJ0aWVzIjp7fSwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1MSJ9LCJzaWduYXRvcmllcyI6W10sInN0YXRlIjoidGVtcGxhdGUiLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTUyIn0=",
+  "canonicalSHA256Hex" : "dbcd76453d59dac5cd60d017aad324f30f29c0821002f1ef1afc4fc77f6bcc70",
+  "description" : "A credential read from the target, not from the requester's own identity.",
+  "encodedBase64" : "eyJjb25kaXRpb25zIjpbeyJjb25kaXRpb24iOnsiY3JlZGVudGlhbEtleXBhdGgiOiJ0YXJnZXQuY2xhaW1zLmhvdXNlX3N0YWZmIiwiY3JlZGVudGlhbFR5cGUiOiJJbnRlcm9wUm9sZUNyZWRlbnRpYWwiLCJpc3N1ZXJESUQiOiJkaWQ6a2V5Ono2TWtudGRKcmp3Zktab0VGUVJaSjJFVUhtZzJDQXJnVGYyQXg2MndYc214NnZVaiIsIm5hbWUiOiJob3VzZS5zdGFmZiIsIm9yZ2FuaXphdGlvbkFuY2hvcklEIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJyb2xlIjoic3RhZmYiLCJ0cnVzdENvbnRleHRJRCI6ImhvdXNlLnN0YWZmIiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1NSJ9LCJ0eXBlIjoiZ3JvdXBSb2xlIn1dLCJkdXJhdGlvbiI6MzYwMCwiZ3JhbnRzIjpbeyJrZXlwYXRoIjoic3RhZmYuY2hhbmdlIiwibmFtZSI6IkNoYW5nZSB0aGUgc3RhZmYgbGlzdCIsInBlcm1pc3Npb24iOnsiZ3JvdXAiOjIsIm90aGVyIjowLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTU0In0sInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwQzBBNTMifV0sIm5hbWUiOiJIb3VzZSBzdGFmZiIsIm93bmVyIjp7ImRpc3BsYXlOYW1lIjoiY29uc3VtZXIiLCJwcm9wZXJ0aWVzIjp7fSwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEE1MSJ9LCJzaWduYXRvcmllcyI6W10sInN0YXRlIjoidGVtcGxhdGUiLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwQTUyIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "keypath_not_requesters"
+  },
+  "flow" : "group",
+  "id" : "group.role-condition.keypath-not-requesters",
+  "object" : {
+    "conditions" : [
+      {
+        "condition" : {
+          "credentialKeypath" : "target.claims.house_staff",
+          "credentialType" : "InteropRoleCredential",
+          "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
+          "name" : "house.staff",
+          "organizationAnchorID" : "entity:interop-group",
+          "role" : "staff",
+          "trustContextID" : "house.staff",
+          "uuid" : "0D9A0000-0000-4000-8000-0000000C0A55"
+        },
+        "type" : "groupRole"
+      }
+    ],
+    "duration" : 3600,
+    "grants" : [
+      {
+        "keypath" : "staff.change",
+        "name" : "Change the staff list",
+        "permission" : {
+          "group" : 2,
+          "other" : 0,
+          "uuid" : "0D9A0000-0000-4000-8000-0000000C0A54"
+        },
+        "uuid" : "0D9A0000-0000-4000-8000-0000000C0A53"
+      }
+    ],
+    "name" : "House staff",
+    "owner" : {
+      "displayName" : "consumer",
+      "properties" : {
+
+      },
+      "uuid" : "0D9A0000-0000-4000-8000-0000000C0A51"
+    },
+    "signatories" : [
+
+    ],
+    "state" : "template",
+    "uuid" : "0D9A0000-0000-4000-8000-0000000C0A52"
+  },
+  "type" : "GroupRoleAgreementTemplateRefused"
+}
