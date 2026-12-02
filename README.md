@@ -77,6 +77,16 @@ replay the Swift vectors and show the Python server and client emit the same
 bytes. The cells that run the three flows on a Python scaffold are not here
 yet.
 
+`cellprotocol.interop.organization` and `cellprotocol.interop.group` are the
+pure part of organizations owned by a group and of the group entity: policy,
+genesis seal, role credentials, the group definition file and its hashes,
+names and display-name folding, the message table, the approval challenge
+and its nonces, the group's proposal log, the node ledger and its verdicts,
+the `groupRole` Agreement condition and the cells' contract. Every `org.*`
+and `group.*` fixture is checked (`tests/test_interop_organization.py`,
+`tests/test_interop_group.py`). The group text rules need Unicode 15.0 or 15.1
+tables, so Python 3.12 or 3.13. The cells themselves are hosted in Swift.
+
 ## Upstream parity watch
 
 The `Upstream CellProtocol sync` GitHub Actions workflow watches upstream
