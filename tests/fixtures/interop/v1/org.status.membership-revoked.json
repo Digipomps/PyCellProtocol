@@ -1,0 +1,38 @@
+{
+  "canonicalBase64" : "eyJpc3N1ZWRBdCI6IjIwMjYtMTAtMjdUMTE6NTk6NTBaIiwiaXNzdWVyRElEIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJvcmdhbml6YXRpb25BbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInJldm9rZWRDcmVkZW50aWFsSURzIjpbImNlbGw6XC9cL1wvaWRlbnRpdHlcLzZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQlwvY2xhaW1zXC8wMjAxRTAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMDIiXSwic2VxdWVuY2UiOjIsInZlcnNpb24iOjF9",
+  "canonicalSHA256Hex" : "f3ca60efff1e7de074fe97724162a4460f39bf807720f8323fcbe60fc7f3ccac",
+  "description" : "Moderator har trukket Bobs eID-medlemskap tilbake.",
+  "encodedBase64" : "eyJpc3N1ZWRBdCI6IjIwMjYtMTAtMjdUMTE6NTk6NTBaIiwiaXNzdWVyRElEIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJvcmdhbml6YXRpb25BbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInJldm9rZWRDcmVkZW50aWFsSURzIjpbImNlbGw6XC9cL1wvaWRlbnRpdHlcLzZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQlwvY2xhaW1zXC8wMjAxRTAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDAxMDIiXSwic2VxdWVuY2UiOjIsInNpZ25hdHVyZSI6InFLUSs0dDF4Sit1THBpNXF0WUUwU0lpaTVrN2JueVFKRmt6RUhRNFV2eVB0YXdzU3pUak1NZnNOT09IUHlQU2pFdDFPMVRBT0pJRnBMSXlHRFg2WUJ3PT0iLCJ2ZXJzaW9uIjoxfQ==",
+  "excludedTopLevelKeys" : [
+    "signature"
+  ],
+  "expect" : {
+    "signatureValid" : true,
+    "verdict" : "valid"
+  },
+  "flow" : "org",
+  "id" : "org.status.membership-revoked",
+  "object" : {
+    "issuedAt" : "2026-10-27T11:59:50Z",
+    "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
+    "organizationAnchorID" : "entity:interop-gruppe",
+    "revokedCredentialIDs" : [
+      "cell:\/\/\/identity\/6F1C2B0A-0000-4000-8000-000000000B0B\/claims\/0201E000-0000-4000-8000-000000000102"
+    ],
+    "sequence" : 2,
+    "signature" : "qKQ+4t1xJ+uLpi5qtYE0SIii5k7bnyQJFkzEHQ4UvyPtawsSzTjMMfsNOOHPyPSjEt1O1TAOJIFpLIyGDX6YBw==",
+    "version" : 1
+  },
+  "related" : {
+    "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj"
+  },
+  "signatureBase64" : "qKQ+4t1xJ+uLpi5qtYE0SIii5k7bnyQJFkzEHQ4UvyPtawsSzTjMMfsNOOHPyPSjEt1O1TAOJIFpLIyGDX6YBw==",
+  "signer" : {
+    "algorithm" : "EdDSA",
+    "curveType" : "Curve25519",
+    "displayName" : "custodian",
+    "publicKey" : "fV0O3AY+dFFsldKtti8kABqAr0rkmosI6FlGB8FSZvQ=",
+    "uuid" : "0D9A0000-0000-4000-8000-00000000C057"
+  },
+  "type" : "OrganizationRoleStatusList"
+}

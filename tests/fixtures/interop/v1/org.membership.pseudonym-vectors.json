@@ -1,0 +1,71 @@
+{
+  "schema": "haven.interop.org-membership-pseudonym-vectors.v1",
+  "description": "GroupNationalIDPseudonym: hex HMAC-SHA256 under the group key of [domain, groupAnchorID, country, number without spaces], each field a 4-byte big-endian length followed by its UTF-8 bytes. Swift (CellBase/Organization/GroupMembership.swift), Python and Go must all produce `pseudonym`. The numbers are synthetic. PDD_medlemsbevis-gruppe_2026-11-24, test.nid.unlinkable.",
+  "domain": "haven.group-national-id-pseudonym.v1",
+  "vectors": [
+    {
+      "id": "same-group",
+      "keyHex": "0101010101010101010101010101010101010101010101010101010101010101",
+      "groupAnchorID": "entity:a",
+      "country": "NO",
+      "number": "01017012345",
+      "pseudonym": "f60ab6728f5cb5e2c23c99ac22cdf717d804beddbe02e8b60a9ea4c58cdf4fb5"
+    },
+    {
+      "id": "same-group-spaces",
+      "keyHex": "0101010101010101010101010101010101010101010101010101010101010101",
+      "groupAnchorID": "entity:a",
+      "country": "NO",
+      "number": "010170 12345",
+      "pseudonym": "f60ab6728f5cb5e2c23c99ac22cdf717d804beddbe02e8b60a9ea4c58cdf4fb5"
+    },
+    {
+      "id": "other-key",
+      "keyHex": "0202020202020202020202020202020202020202020202020202020202020202",
+      "groupAnchorID": "entity:b",
+      "country": "NO",
+      "number": "01017012345",
+      "pseudonym": "37510c459dc19ee47d0b1c1e024efd560efc5a846ee2eb865d49616d50ab27db"
+    },
+    {
+      "id": "same-key-other-group",
+      "keyHex": "0101010101010101010101010101010101010101010101010101010101010101",
+      "groupAnchorID": "entity:b",
+      "country": "NO",
+      "number": "01017012345",
+      "pseudonym": "eb2cf5923938b6eec594af64212f4b27903333af159bd3edae5058fc0f9fd3fc"
+    },
+    {
+      "id": "d-number",
+      "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "groupAnchorID": "entity:ifi-informasjonssystemer",
+      "country": "NO",
+      "number": "41017012345",
+      "pseudonym": "a5a5844cefc8e6968623dbae945e74ff50b20a36149de1e6301c7263a850ba2a"
+    },
+    {
+      "id": "unicode-anchor",
+      "keyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "groupAnchorID": "entity:øl-gruppa",
+      "country": "NO",
+      "number": "01017012345",
+      "pseudonym": "6fb3356d7c91c70926d5b4a873ee9e2ea2df3830e170475e504d2f5a49e1f115"
+    }
+  ],
+  "malformed": [
+    {
+      "id": "ten-digits",
+      "number": "0101701234",
+      "error": "malformedNumber"
+    },
+    {
+      "id": "letters",
+      "number": "0101701234x",
+      "error": "malformedNumber"
+    }
+  ],
+  "shortKey": {
+    "keyHex": "01010101010101010101010101010101",
+    "error": "keyTooShort"
+  }
+}

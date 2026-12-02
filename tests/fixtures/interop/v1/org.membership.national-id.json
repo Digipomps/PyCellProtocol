@@ -1,0 +1,60 @@
+{
+  "canonicalBase64" : "eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSIsImh0dHBzOi8vd3d3LnczLm9yZy8yMDE4L2NyZWRlbnRpYWxzL2V4YW1wbGVzL3YxIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImFkbWl0dGVkVmlhIjoibmF0aW9uYWwtaWQ6Tk8iLCJpZCI6ImRpZDprZXk6ejZNa2laemVmUWlidVljaWFpS3l0eVZnSlI5N1Nlc2pkdko3VWNZVmt3dWt5aEgyIiwib3JnYW5pemF0aW9uIjoiZW50aXR5OmludGVyb3AtZ3J1cHBlIiwicG9saWN5SGFzaCI6IkppcERrRmZycWxkZnRqWk4wUSswZThJb1dsaWZmUUdERjBXQUZOMnF6MXc9Iiwicm9sZSI6Im1lbWJlciIsInZhbGlkVW50aWwiOiIyMDI3LTA2LTMwIn0sImlkIjoiY2VsbDovLy9pZGVudGl0eS82RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIvY2xhaW1zLzAyMDFFMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDEwMiIsImlzc3VhbmNlRGF0ZSI6IjIwMjYtMTAtMjdUMTE6NTk6NDVaIiwiaXNzdWVyIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiT3JnYW5pemF0aW9uUm9sZUNyZWRlbnRpYWwiLCJJbnRlcm9wR3J1cHBlUm9sZUNyZWRlbnRpYWwiXX0=",
+  "canonicalSHA256Hex" : "9ed8ae55ad51ef392d72401155e118924e41b9f3996697ccc414c00f3cf11c17",
+  "description" : "Gruppa godtar Bob som medlem etter eID med norsk nummer. admittedVia = national-id:NO. Nummeret og pseudonymet er ikke i beviset.",
+  "encodedBase64" : "eyJAY29udGV4dCI6WyJodHRwczpcL1wvd3d3LnczLm9yZ1wvMjAxOFwvY3JlZGVudGlhbHNcL3YxIiwiaHR0cHM6XC9cL3d3dy53My5vcmdcLzIwMThcL2NyZWRlbnRpYWxzXC9leGFtcGxlc1wvdjEiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiYWRtaXR0ZWRWaWEiOiJuYXRpb25hbC1pZDpOTyIsImlkIjoiZGlkOmtleTp6Nk1raVp6ZWZRaWJ1WWNpYWlLeXR5VmdKUjk3U2VzamR2SjdVY1lWa3d1a3loSDIiLCJvcmdhbml6YXRpb24iOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJwb2xpY3lIYXNoIjoiSmlwRGtGZnJxbGRmdGpaTjBRKzBlOElvV2xpZmZRR0RGMFdBRk4ycXoxdz0iLCJyb2xlIjoibWVtYmVyIiwidmFsaWRVbnRpbCI6IjIwMjctMDYtMzAifSwiaWQiOiJjZWxsOlwvXC9cL2lkZW50aXR5XC82RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEJcL2NsYWltc1wvMDIwMUUwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTAyIiwiaXNzdWFuY2VEYXRlIjoiMjAyNi0xMC0yN1QxMTo1OTo0NVoiLCJpc3N1ZXIiOiJkaWQ6a2V5Ono2TWtudGRKcmp3Zktab0VGUVJaSjJFVUhtZzJDQXJnVGYyQXg2MndYc214NnZVaiIsInByb29mIjp7ImNyZWF0ZWQiOiIyMDI2LTEwLTI3VDExOjU5OjQ1WiIsInByb29mUHVycG9zZSI6ImFzc2VydGlvbk1ldGhvZCIsInNpZ25hdHVyZURhdGEiOiJNNm5rYlJDR1VxajNTcXlcL0xicWRKNVJxMDl0OEtXcUJQbzcrV1c0ZFZVVXRRTEtpN1lpczUzZ1wvaDdYUTZUZFwveXhkT01WRVpnRTZMTDdSSWNjREdBUT09IiwidHlwZSI6IkVkMjU1MTlTaWduYXR1cmUyMDIwIiwidmVyaWZpY2F0aW9uTWV0aG9kIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBDMDU3In0sInR5cGUiOlsiVmVyaWZpYWJsZUNyZWRlbnRpYWwiLCJPcmdhbml6YXRpb25Sb2xlQ3JlZGVudGlhbCIsIkludGVyb3BHcnVwcGVSb2xlQ3JlZGVudGlhbCJdfQ==",
+  "excludedTopLevelKeys" : [
+    "proof"
+  ],
+  "expect" : {
+    "signatureValid" : true,
+    "verdict" : "valid"
+  },
+  "flow" : "org",
+  "id" : "org.membership.national-id",
+  "object" : {
+    "@context" : [
+      "https:\/\/www.w3.org\/2018\/credentials\/v1",
+      "https:\/\/www.w3.org\/2018\/credentials\/examples\/v1"
+    ],
+    "credentialSubject" : {
+      "admittedVia" : "national-id:NO",
+      "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+      "organization" : "entity:interop-gruppe",
+      "policyHash" : "JipDkFfrqldftjZN0Q+0e8IoWliffQGDF0WAFN2qz1w=",
+      "role" : "member",
+      "validUntil" : "2027-06-30"
+    },
+    "id" : "cell:\/\/\/identity\/6F1C2B0A-0000-4000-8000-000000000B0B\/claims\/0201E000-0000-4000-8000-000000000102",
+    "issuanceDate" : "2026-10-27T11:59:45Z",
+    "issuer" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
+    "proof" : {
+      "created" : "2026-10-27T11:59:45Z",
+      "proofPurpose" : "assertionMethod",
+      "signatureData" : "M6nkbRCGUqj3Sqy\/LbqdJ5Rq09t8KWqBPo7+WW4dVUUtQLKi7Yis53g\/h7XQ6Td\/yxdOMVEZgE6LL7RIccDGAQ==",
+      "type" : "Ed25519Signature2020",
+      "verificationMethod" : "0D9A0000-0000-4000-8000-00000000C057"
+    },
+    "type" : [
+      "VerifiableCredential",
+      "OrganizationRoleCredential",
+      "InteropGruppeRoleCredential"
+    ]
+  },
+  "related" : {
+    "holderDID" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
+    "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
+    "payloadHashBase64" : "ntiuVa1R7zktckARVeEYkk5BufOZZpfMxBTADzzxHBc=",
+    "policy" : "org.policy.moderated",
+    "summary" : "Interop-gruppa (test) gir rollen «member» til did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2 (godtatt med eID (norsk nummer)), gyldig til 2027-06-30."
+  },
+  "signatureBase64" : "M6nkbRCGUqj3Sqy\/LbqdJ5Rq09t8KWqBPo7+WW4dVUUtQLKi7Yis53g\/h7XQ6Td\/yxdOMVEZgE6LL7RIccDGAQ==",
+  "signer" : {
+    "algorithm" : "EdDSA",
+    "curveType" : "Curve25519",
+    "displayName" : "custodian",
+    "publicKey" : "fV0O3AY+dFFsldKtti8kABqAr0rkmosI6FlGB8FSZvQ=",
+    "uuid" : "0D9A0000-0000-4000-8000-00000000C057"
+  },
+  "type" : "VCClaim"
+}

@@ -1,0 +1,58 @@
+{
+  "canonicalBase64" : "eyJhcHByb3ZhbHMiOlt7ImFwcHJvdmVkQXQiOiIyMDI2LTEwLTI3VDExOjU5OjMwWiIsImFwcHJvdmVyIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiY2Fyb2wiLCJwdWJsaWNLZXkiOiJES1wvbGRycXpVS2NPOE5WQkpUbElveXhQbTVDNGJzXC9IbDhtT05wYVhIVlk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQ0E3MCJ9LCJkZWNpc2lvbiI6ImFwcHJvdmUiLCJwcm9wb3NhbEhhc2giOiJSbythbENPcnlFMVNkNkRoYmpXdm9zdGNyNU5FaUx1WTVpaUljSTRQV1NVPSIsInJvbGUiOiJtb2RlcmF0b3IiLCJzaWduYXR1cmUiOiJhdVVvMmFMcU96VzhKdE95ZlZxZU1TNTZFQTB4WjlQR25IeWZoTndNbTZObHJBdEFqN3lMeUN5V3NkZ21IN3NMNnNcL1FaRTErV29nZ2RoWEh6U2lZRGc9PSIsInZlcnNpb24iOjF9XSwicHJvcG9zYWwiOnsiYWN0aW9uQ2xhc3MiOiJtZW1iZXJzaGlwLmFkbWl0IiwiYXVkaWVuY2UiOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTI3VDExOjU5OjAwWiIsImV4cGlyZXNBdCI6IjIwMjYtMTAtMjdUMTI6MDk6MDBaIiwibm9uY2UiOiJBczVDMG9yTnpyTzdNWW9zMTZhNmpnPT0iLCJvcmdhbml6YXRpb25BbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInBheWxvYWRIYXNoIjoiQzE3NEpaZTlYbWw4Y3NcL212QUxGVkd3ZUs4QWw4R0NmRTJneWVIZm9ibTQ9IiwicGF5bG9hZFN1bW1hcnkiOiJJbnRlcm9wLWdydXBwYSAodGVzdCkgZ2lyIHJvbGxlbiDCq21lbWJlcsK7IHRpbCBkaWQ6a2V5Ono2TWtpWnplZlFpYnVZY2lhaUt5dHlWZ0pSOTdTZXNqZHZKN1VjWVZrd3VreWhIMiAoZ29kdGF0dCBhdiBtb2RlcmF0b3IpLCBneWxkaWcgdGlsIDIwMjctMDYtMzAuIiwicG9saWN5SGFzaCI6IkppcERrRmZycWxkZnRqWk4wUSswZThJb1dsaWZmUUdERjBXQUZOMnF6MXc9IiwicHJvcG9zYWxJRCI6InByb3AtaW50ZXJvcC1tZW1iZXJzaGlwLWFkbWl0IiwicHJvcG9zZXIiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJib2IiLCJwdWJsaWNLZXkiOiJQU2huNUpiYWFLVDBscHpISEZnYzRmcThJQkRHNFd5T2tkWkwwVWVmdXpFPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIifSwidmVyc2lvbiI6MX19",
+  "canonicalSHA256Hex" : "bfab3c929a1ea672969d71f99b3e94fed25dd039815ae3335b3719a081dcbc14",
+  "description" : "Carol godkjenner medlemskapet som moderator; regelen medlemskap holder.",
+  "encodedBase64" : "eyJhcHByb3ZhbHMiOlt7ImFwcHJvdmVkQXQiOiIyMDI2LTEwLTI3VDExOjU5OjMwWiIsImFwcHJvdmVyIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiY2Fyb2wiLCJwdWJsaWNLZXkiOiJES1wvbGRycXpVS2NPOE5WQkpUbElveXhQbTVDNGJzXC9IbDhtT05wYVhIVlk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQ0E3MCJ9LCJkZWNpc2lvbiI6ImFwcHJvdmUiLCJwcm9wb3NhbEhhc2giOiJSbythbENPcnlFMVNkNkRoYmpXdm9zdGNyNU5FaUx1WTVpaUljSTRQV1NVPSIsInJvbGUiOiJtb2RlcmF0b3IiLCJzaWduYXR1cmUiOiJhdVVvMmFMcU96VzhKdE95ZlZxZU1TNTZFQTB4WjlQR25IeWZoTndNbTZObHJBdEFqN3lMeUN5V3NkZ21IN3NMNnNcL1FaRTErV29nZ2RoWEh6U2lZRGc9PSIsInZlcnNpb24iOjF9XSwicHJvcG9zYWwiOnsiYWN0aW9uQ2xhc3MiOiJtZW1iZXJzaGlwLmFkbWl0IiwiYXVkaWVuY2UiOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTI3VDExOjU5OjAwWiIsImV4cGlyZXNBdCI6IjIwMjYtMTAtMjdUMTI6MDk6MDBaIiwibm9uY2UiOiJBczVDMG9yTnpyTzdNWW9zMTZhNmpnPT0iLCJvcmdhbml6YXRpb25BbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInBheWxvYWRIYXNoIjoiQzE3NEpaZTlYbWw4Y3NcL212QUxGVkd3ZUs4QWw4R0NmRTJneWVIZm9ibTQ9IiwicGF5bG9hZFN1bW1hcnkiOiJJbnRlcm9wLWdydXBwYSAodGVzdCkgZ2lyIHJvbGxlbiDCq21lbWJlcsK7IHRpbCBkaWQ6a2V5Ono2TWtpWnplZlFpYnVZY2lhaUt5dHlWZ0pSOTdTZXNqZHZKN1VjWVZrd3VreWhIMiAoZ29kdGF0dCBhdiBtb2RlcmF0b3IpLCBneWxkaWcgdGlsIDIwMjctMDYtMzAuIiwicG9saWN5SGFzaCI6IkppcERrRmZycWxkZnRqWk4wUSswZThJb1dsaWZmUUdERjBXQUZOMnF6MXc9IiwicHJvcG9zYWxJRCI6InByb3AtaW50ZXJvcC1tZW1iZXJzaGlwLWFkbWl0IiwicHJvcG9zZXIiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJib2IiLCJwdWJsaWNLZXkiOiJQU2huNUpiYWFLVDBscHpISEZnYzRmcThJQkRHNFd5T2tkWkwwVWVmdXpFPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIifSwidmVyc2lvbiI6MX19",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "met:medlemskap:0"
+  },
+  "flow" : "org",
+  "id" : "org.bundle.membership-admit.moderator",
+  "object" : {
+    "approvals" : [
+      {
+        "approvedAt" : "2026-10-27T11:59:30Z",
+        "approver" : {
+          "algorithm" : "EdDSA",
+          "curveType" : "Curve25519",
+          "displayName" : "carol",
+          "publicKey" : "DK\/ldrqzUKcO8NVBJTlIoyxPm5C4bs\/Hl8mONpaXHVY=",
+          "uuid" : "6F1C2B0A-0000-4000-8000-00000000CA70"
+        },
+        "decision" : "approve",
+        "proposalHash" : "Ro+alCOryE1Sd6DhbjWvostcr5NEiLuY5iiIcI4PWSU=",
+        "role" : "moderator",
+        "signature" : "auUo2aLqOzW8JtOyfVqeMS56EA0xZ9PGnHyfhNwMm6NlrAtAj7yLyCyWsdgmH7sL6s\/QZE1+WoggdhXHzSiYDg==",
+        "version" : 1
+      }
+    ],
+    "proposal" : {
+      "actionClass" : "membership.admit",
+      "audience" : "entity:interop-gruppe",
+      "createdAt" : "2026-10-27T11:59:00Z",
+      "expiresAt" : "2026-10-27T12:09:00Z",
+      "nonce" : "As5C0orNzrO7MYos16a6jg==",
+      "organizationAnchorID" : "entity:interop-gruppe",
+      "payloadHash" : "C174JZe9Xml8cs\/mvALFVGweK8Al8GCfE2gyeHfobm4=",
+      "payloadSummary" : "Interop-gruppa (test) gir rollen «member» til did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2 (godtatt av moderator), gyldig til 2027-06-30.",
+      "policyHash" : "JipDkFfrqldftjZN0Q+0e8IoWliffQGDF0WAFN2qz1w=",
+      "proposalID" : "prop-interop-membership-admit",
+      "proposer" : {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "bob",
+        "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+      },
+      "version" : 1
+    }
+  },
+  "related" : {
+    "policy" : "org.policy.moderated"
+  },
+  "type" : "ApprovalBundle"
+}

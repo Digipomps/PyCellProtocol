@@ -59,9 +59,15 @@ ROLE_REVOKE = "role.revoke"
 ROLE_STATUS_PUBLISH = "role.status.publish"
 POLICY_AMEND = "policy.amend"
 ROLE_ACTIONS = [ROLE_ISSUE, ROLE_REVOKE, ROLE_STATUS_PUBLISH]
+# Admit or revoke a member (role `member`) and nothing else, so a moderator
+# cannot give any other role. purpose://candidate.medlemsbevis-gruppe.moderator-admits
+MEMBERSHIP_ADMIT = "membership.admit"
+MEMBERSHIP_REVOKE = "membership.revoke"
+MEMBERSHIP_ACTIONS = [MEMBERSHIP_ADMIT, MEMBERSHIP_REVOKE]
 WILDCARD_ACTION = "*"
 
 OWNER = "owner"
+MODERATOR = "moderator"
 
 
 # ---------------------------------------------------------------------------
@@ -184,6 +190,8 @@ class GovernancePolicy(WireModel):
 
 ROLES_RULE_ID = "roller"
 GOVERNANCE_RULE_ID = "styring"
+# Only in a policy that admits members: one moderator, or owners by the roles quorum.
+MEMBERSHIP_RULE_ID = "medlemskap"
 AGREEMENT_EVIDENCE_KIND = "ownershipAgreement"
 
 
@@ -221,7 +229,9 @@ class OwnershipAgreement:
     roles: OwnerQuorum
     governance: OwnerQuorum
 
-    def signing_rules(self, owner_count: int) -> list[SigningRule]:
+    def signing_rules(self, owner_count: int, admits_members: bool = False) -> list[SigningRule]:
+        """Without `admits_members` the rules, and so the policy hash, are
+        exactly what they were before membership."""
         roles_required = self.roles.required(owner_count)
         if roles_required is None:
             raise OrganizationFailure("quorumCannotBeMet", ROLES_RULE_ID)
@@ -231,7 +241,11 @@ class OwnershipAgreement:
         return [
             SigningRule(ROLES_RULE_ID, [ApprovalClause([RoleCount(OWNER, roles_required)])], list(ROLE_ACTIONS)),
             SigningRule(GOVERNANCE_RULE_ID, [ApprovalClause([RoleCount(OWNER, governance_required)])], [POLICY_AMEND]),
-        ]
+        ] + ([
+            SigningRule(MEMBERSHIP_RULE_ID, [ApprovalClause([RoleCount(MODERATOR, 1)]),
+                                             ApprovalClause([RoleCount(OWNER, roles_required)])],
+                        list(MEMBERSHIP_ACTIONS)),
+        ] if admits_members else [])
 
 
 ROLES_ONE_GOVERNANCE_ALL = OwnershipAgreement("roles-one-governance-all", ONE, ALL)
@@ -251,6 +265,8 @@ def owner_group_policy(
     previous_policy_hash: Optional[bytes] = None,
     evidence: Iterable[PolicyEvidenceReference] = (),
     owner_valid_from: Optional[dict[str, str]] = None,
+    moderators: Iterable[IdentityPublicKeyDescriptor] = (),
+    admits_members: bool = False,
 ) -> GovernancePolicy:
     """`GovernancePolicy.ownerGroup`."""
     if not owners:
@@ -260,13 +276,24 @@ def owner_group_policy(
         if owner.uuid in seen:
             raise OrganizationFailure("duplicateOwner", owner.uuid)
         seen.add(owner.uuid)
+    moderators = list(moderators)
+    moderator_ids: set[str] = set()
+    for moderator in moderators:
+        if moderator.uuid in moderator_ids:
+            raise OrganizationFailure("duplicateModerator", moderator.uuid)
+        moderator_ids.add(moderator.uuid)
     starts = owner_valid_from or {}
+    # An owner who is also a moderator is one member with both roles.
+    members = [OrganizationMember(owner, [OWNER, MODERATOR] if owner.uuid in moderator_ids else [OWNER],
+                                  starts.get(owner.uuid, valid_from)) for owner in owners]
+    members += [OrganizationMember(moderator, [MODERATOR], starts.get(moderator.uuid, valid_from))
+                for moderator in moderators if moderator.uuid not in seen]
     return GovernancePolicy(
         policy_id=policy_id,
         version=version,
         previous_policy_hash=previous_policy_hash,
-        members=[OrganizationMember(owner, [OWNER], starts.get(owner.uuid, valid_from)) for owner in owners],
-        rules=agreement.signing_rules(len(owners)),
+        members=members,
+        rules=agreement.signing_rules(len(owners), admits_members or bool(moderators)),
         amendment_rule_id=GOVERNANCE_RULE_ID,
         evidence=[PolicyEvidenceReference(AGREEMENT_EVIDENCE_KIND, agreement.template_id), *evidence],
         valid_from=valid_from,
@@ -705,6 +732,17 @@ FIELD_ROLE = "role"
 FIELD_COHORT = "cohort"
 FIELD_VALID_UNTIL = "validUntil"
 FIELD_POLICY_HASH = "policyHash"
+# Only on membership credentials (role `member`): how the group admitted the
+# member. An Agreement condition on it can only be met by a member. The
+# credential never carries the national-ID pseudonym.
+FIELD_ADMITTED_VIA = "admittedVia"
+MEMBER_ROLE = "member"
+ADMITTED_BY_MODERATOR = "moderator"
+ADMITTED_BY_NATIONAL_ID_NO = "national-id:NO"
+ADMISSION_ROUTES = {
+    ADMITTED_BY_MODERATOR: "godtatt av moderator",
+    ADMITTED_BY_NATIONAL_ID_NO: "godtatt med eID (norsk nummer)",
+}
 VC_CONTEXT = ["https://www.w3.org/2018/credentials/v1", "https://www.w3.org/2018/credentials/examples/v1"]
 
 
@@ -720,9 +758,15 @@ def unsigned_role_credential(
     policy_hash: bytes,
     issued_at: float,
     claim_uuid: str,
+    admitted_via: Optional[str] = None,
 ) -> VCClaim:
     """`OrganizationRoleCredential.unsigned`: what the owners approve."""
     import base64
+
+    if (role == MEMBER_ROLE) != (admitted_via is not None):
+        raise OrganizationFailure("admittedViaOnlyOnMembership")
+    if admitted_via is not None and admitted_via not in ADMISSION_ROUTES:
+        raise OrganizationFailure("unknownAdmissionRoute", admitted_via)
 
     body: dict[str, Any] = {
         FIELD_ORGANIZATION: organization_anchor_id,
@@ -733,6 +777,8 @@ def unsigned_role_credential(
     }
     if cohort is not None:
         body[FIELD_COHORT] = cohort
+    if admitted_via is not None:
+        body[FIELD_ADMITTED_VIA] = admitted_via
     return VCClaim(
         context=list(VC_CONTEXT),
         id=f"cell:///identity/{subject.uuid}/claims/{claim_uuid}",
@@ -761,6 +807,9 @@ def role_summary(claim: VCClaim, display_name: str) -> str:
     cohort = text(FIELD_COHORT)
     if cohort is not None:
         out += f" i kullet {cohort}"
+    via = text(FIELD_ADMITTED_VIA)
+    if via is not None:
+        out += f" ({ADMISSION_ROUTES.get(via, via)})"
     return out + f", gyldig til {text(FIELD_VALID_UNTIL) or '?'}."
 
 
@@ -920,12 +969,16 @@ def role_access(
     registry: CredentialStatusRegistry,
     now: float,
     require_revocation_check: bool = True,
+    subject_path: str = FIELD_ROLE,
 ) -> RoleAccessDecision:
     """Does `claim` open a cell whose Agreement condition asks for `expected_role`?
 
     Mirrors the TrustedIssuerCell checks a `ProvedClaimCondition` relies on:
     issuer registered for the context, credential type, signature, subject
-    binding, the signed `validUntil`, the mirrored status list, and the role.
+    binding, the signed `validUntil`, the mirrored status list, and
+    `credentialSubject[subject_path] == expected_role` (by default the role;
+    `subject_path=FIELD_ADMITTED_VIA` asks for a way of admission, which only
+    membership credentials carry).
     The same reason codes as Swift; any hard failure makes it untrusted.
     """
     reasons: list[str] = []
@@ -948,9 +1001,9 @@ def role_access(
                             "unknown": "revocation_status_unknown"}[status])
         else:
             reasons.append("revocation_check_unsupported")
-    if FIELD_ROLE not in subject:
+    if subject_path not in subject:
         reasons.append("claim_subject_path_missing")
-    elif subject[FIELD_ROLE] != expected_role:
+    elif subject[subject_path] != expected_role:
         reasons.append("claim_predicate_not_met")
     subject_id = subject.get("id")
     if not isinstance(subject_id, str) or not subject_id:
@@ -974,3 +1027,38 @@ ORGANIZATION_WIRE_TYPES: dict[str, type[WireModel]] = {
         OrganizationRoleStatusList,
     )
 }
+
+
+# ---------------------------------------------------------------------------
+# Membership by national ID: the group's pseudonym for a number
+# ---------------------------------------------------------------------------
+#
+# purpose://candidate.medlemsbevis-gruppe.national-id-admits.one-per-number
+# The group keeps an HMAC of the number under its own key, never the number.
+# Whoever holds the key can try every number, so the key must stay secret.
+# A second nationality, a D-nummer that became a fødselsnummer, or a new number
+# after a change of legal gender are different numbers and different pseudonyms.
+
+NATIONAL_ID_PSEUDONYM_DOMAIN = "haven.group-national-id-pseudonym.v1"
+NATIONAL_ID_COUNTRIES = {"NO"}
+
+
+def group_national_id_pseudonym(*, key: bytes, group_anchor_id: str, number: str, country: str = "NO") -> str:
+    """`GroupNationalIDPseudonym.derive`: hex HMAC-SHA256 under `key` of the
+    domain, group anchor id, country and number (spaces removed), each as a
+    4-byte big-endian length followed by its UTF-8 bytes."""
+    import hmac
+    import hashlib
+
+    if len(key) < 32:
+        raise OrganizationFailure("keyTooShort")
+    if country not in NATIONAL_ID_COUNTRIES:
+        raise OrganizationFailure("unknownCountry", country)
+    digits = number.replace(" ", "")
+    if len(digits) != 11 or not all("0" <= ch <= "9" for ch in digits):
+        raise OrganizationFailure("malformedNumber")
+    message = b"".join(
+        len(field.encode("utf-8")).to_bytes(4, "big") + field.encode("utf-8")
+        for field in (NATIONAL_ID_PSEUDONYM_DOMAIN, group_anchor_id, country, digits)
+    )
+    return hmac.new(key, message, hashlib.sha256).hexdigest()
