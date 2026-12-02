@@ -14,6 +14,15 @@ the Python test suite, runs the Swift bridge parity smoke against the checked ou
 `CellProtocol`, and records the tested upstream commit heads in
 `upstream-lock.json`.
 
+The CellProtocol ref follows the branch `upstream-lock.json` pins, not always
+`main`: the interop fixtures are copied from that branch
+(`tests/fixtures/interop/SOURCE.md`). While the lock pins a branch other than
+`main`, a scheduled run or a CellScaffold dispatch tests that branch's head and
+updates the lock from it; a CellProtocol dispatch with another commit is tested
+but leaves the lock as it is. A manual run that names `cellprotocol_ref` tests
+and records that ref. Moving the lock back to `main` is an edit to
+`upstream-lock.json`, made together with the fixtures from `main`.
+
 ## Required Secrets
 
 `CellProtocol` is public, so the default `GITHUB_TOKEN` can read it.

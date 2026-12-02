@@ -7,7 +7,7 @@ name = "pycellprotocol"
 version = "0.1.0"
 description = "Python implementation of HAVEN CellProtocol core contracts and scaffold bridge"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.14"
 license = "Apache-2.0"
 dependencies = [
   "cryptography>=42",

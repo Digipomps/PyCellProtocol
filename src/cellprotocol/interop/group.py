@@ -28,9 +28,14 @@ one and is as large.
 
 Known limits against Swift: `isAlphabetic` (the software-key note's letter
 count) is approximated by L* and Nl, since Python cannot name
-Other_Alphabetic; and lengths compared with Swift `String.count` (the
-`did:key:` and `identity.` prefixes of a role condition) count scalars, not
-grapheme clusters. Neither changes a fixture verdict.
+Other_Alphabetic. The `did:key:` and `identity.` prefixes of a role
+condition are tested as Swift tests them, on Characters (grapheme clusters):
+a mark, ZWJ or spacing mark right after the prefix joins its last character,
+so Swift's `hasPrefix` is false and so is ours. A scalar unassigned in this
+Python's Unicode tables at that place is refused as well (Swift's tables are
+newer and may call it a mark), which can refuse a condition Swift accepts but
+never accepts one Swift refuses. Once the prefix holds, a non-empty remainder
+is at least one Character, so scalar lengths agree with `String.count`.
 
 Swift sources (CellProtocol `Sources/CellBase/Organization/GroupEntity`):
 `GroupAnchor.swift`, `GroupDefinition.swift`, `GroupMessages.swift`,
@@ -1990,6 +1995,41 @@ ROLE_CONDITION_FAULTS = ("invalid_anchor", "issuer_not_did_key", "role_missing",
 _DID_KEY_PREFIX = "did:key:"
 _IDENTITY_PREFIX = "identity."
 
+# Mc scalars that are neither Extend nor SpacingMark (GraphemeBreakProperty):
+# they begin a new grapheme cluster, as Swift's `Character` view does.
+_MC_NOT_SPACING_MARK = frozenset(
+    [0x102B, 0x102C, 0x1038, 0x1062, 0x1063, 0x1064, 0x1083, 0x108F, 0x109A, 0x109B, 0x109C,
+     0x11720, 0x11721, 0x1A61, 0x1A63, 0x1A64, 0xAA7B, 0xAA7D]
+    + list(range(0x1067, 0x106E)) + list(range(0x1087, 0x108D))
+)
+# Extend, ZWJ and SpacingMark scalars outside Mn, Me and Mc.
+_JOINS_OUTSIDE_MARKS = frozenset(
+    [0x200C, 0x200D, 0x0E33, 0x0EB3, 0xFF9E, 0xFF9F]
+    + list(range(0xE0020, 0xE0080)) + list(range(0x1F3FB, 0x1F400))
+)
+
+
+def _has_character_prefix(text: str, prefix: str) -> bool:
+    """Swift `String.hasPrefix` for an ASCII `prefix` ending in punctuation.
+
+    Swift compares Characters (grapheme clusters): a scalar that extends the
+    cluster of the prefix's last character (Extend, ZWJ, SpacingMark) makes
+    the prefix test false. A scalar unassigned in this Python's 15.x tables
+    may be such a mark in Swift's newer tables (6.1 carries Unicode 16, 6.4
+    Unicode 17), so it is refused too: fail closed, never open.
+    """
+    if not text.startswith(prefix):
+        return False
+    if len(text) == len(prefix):
+        return True
+    code = ord(text[len(prefix)])
+    category = unicodedata.category(chr(code))
+    if category in ("Mn", "Me", "Cn") or code in _JOINS_OUTSIDE_MARKS:
+        return False
+    if category == "Mc":
+        return code in _MC_NOT_SPACING_MARK
+    return True
+
 
 @dataclass
 class GroupRoleCondition(WireModel):
@@ -2017,7 +2057,7 @@ class GroupRoleCondition(WireModel):
     def credential_path(self) -> Optional[str]:
         """The path under the requester's identity, read trimmed, or None."""
         keypath = trim(self.credential_keypath)
-        if not keypath.startswith(_IDENTITY_PREFIX) or len(keypath) <= len(_IDENTITY_PREFIX):
+        if not _has_character_prefix(keypath, _IDENTITY_PREFIX) or len(keypath) <= len(_IDENTITY_PREFIX):
             return None
         return keypath[len(_IDENTITY_PREFIX):]
 
@@ -2025,7 +2065,8 @@ class GroupRoleCondition(WireModel):
     def fault(self) -> Optional[str]:
         if not GroupAnchor.is_valid(self.organization_anchor_id):
             return "invalid_anchor"
-        if not self.issuer_did.startswith(_DID_KEY_PREFIX) or len(self.issuer_did) <= len(_DID_KEY_PREFIX):
+        if (not _has_character_prefix(self.issuer_did, _DID_KEY_PREFIX)
+                or len(self.issuer_did) <= len(_DID_KEY_PREFIX)):
             return "issuer_not_did_key"
         if not trim(self.role):
             return "role_missing"

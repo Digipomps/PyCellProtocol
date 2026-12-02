@@ -353,6 +353,41 @@ def test_role_condition_requirement_is_read_trimmed():
     assert conditions[0].requirement()["credentialType"] == "InteropRoleCredential"
 
 
+
+@pytest.mark.parametrize("after", ["\u0301", "\u200d", "\u0903", "\u200c", "\U0001f3fb", "\uff9e", "\U000e0020"])
+def test_role_condition_prefix_is_a_character_prefix(after):
+    """Swift's `hasPrefix` works on Characters: a scalar that joins the prefix's
+    last character (checked on Swift 6.1 and 6.4) makes the prefix false."""
+    _, conditions = g.decode_group_role_template(_b(CASES["group.role-condition.valid"]["encodedBase64"]))
+    condition = conditions[0]
+    assert condition.fault is None
+    issuer = condition.issuer_did
+    condition.issuer_did = "did:key:" + after + "z"
+    assert condition.fault == "issuer_not_did_key"
+    condition.issuer_did = issuer
+    condition.credential_keypath = "identity." + after + "claims.role"
+    assert condition.fault == "keypath_not_requesters"
+    assert condition.requirement() is None
+
+
+@pytest.mark.parametrize("after", ["z", "\u1100", "\u102b", "\u0e01"])
+def test_role_condition_prefix_holds_before_a_new_character(after):
+    _, conditions = g.decode_group_role_template(_b(CASES["group.role-condition.valid"]["encodedBase64"]))
+    condition = conditions[0]
+    condition.issuer_did = "did:key:" + after
+    condition.credential_keypath = "identity." + after
+    assert condition.fault is None
+    assert condition.credential_path == after
+
+
+def test_role_condition_refuses_an_unassigned_scalar_after_the_prefix():
+    # Unassigned in Unicode 15; Swift 6.1's tables (Unicode 16) call it a mark.
+    _, conditions = g.decode_group_role_template(_b(CASES["group.role-condition.valid"]["encodedBase64"]))
+    condition = conditions[0]
+    condition.issuer_did = "did:key:\u0897z"
+    assert condition.fault == "issuer_not_did_key"
+
+
 # ---------------------------------------------------------------------------
 # Approval nonces and the proposal log
 # ---------------------------------------------------------------------------

@@ -85,7 +85,8 @@ and its nonces, the group's proposal log, the node ledger and its verdicts,
 the `groupRole` Agreement condition and the cells' contract. Every `org.*`
 and `group.*` fixture is checked (`tests/test_interop_organization.py`,
 `tests/test_interop_group.py`). The group text rules need Unicode 15.0 or 15.1
-tables, so Python 3.12 or 3.13. The cells themselves are hosted in Swift.
+tables, so Python 3.12 or 3.13; `requires-python` says so (`>=3.12,<3.14`).
+The cells themselves are hosted in Swift.
 
 ## Upstream parity watch
 

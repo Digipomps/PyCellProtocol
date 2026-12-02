@@ -12,3 +12,8 @@ CellProtocol main at 32673b3 (PR #120), which the group-entity branch does not
 have yet. Their files are unchanged; `manifest.json` is the branch's manifest
 with those seven cases and `carol` added back. They predate decision 4 and still
 carry the rule ids `roller` and `styring`.
+Until they are regenerated, Swift does not pin the moderated policy under the
+new rule ids: `tests/test_interop_organization.py` compares Python with the
+Swift bytes after renaming the ids, so neither that policy's hash nor the
+membership credentials' binding to it (they carry the old Swift hash) is
+measured against Swift.

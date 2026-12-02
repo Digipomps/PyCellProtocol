@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       cellprotocol_ref:
-        description: CellProtocol ref to test
+        description: CellProtocol ref to test (empty means the branch upstream-lock.json pins)
         required: false
-        default: main
+        default: ""
       cellscaffold_ref:
         description: CellScaffold ref to test
         required: false
@@ -32,7 +32,9 @@ jobs:
     env:
       CELLPROTOCOL_SYNC_TOKEN: ${{ secrets.CELLPROTOCOL_SYNC_TOKEN }}
       CELLPROTOCOL_REPOSITORY: ${{ github.event.client_payload.repository == 'Digipomps/CellProtocol' && github.event.client_payload.head_repository || 'Digipomps/CellProtocol' }}
-      CELLPROTOCOL_REF: ${{ github.event.client_payload.repository == 'Digipomps/CellProtocol' && github.event.client_payload.sha || github.event.inputs.cellprotocol_ref || 'main' }}
+      # Empty unless a CellProtocol dispatch or a manual run names a ref; the
+      # "Choose CellProtocol ref" step then reads the branch upstream-lock.json pins.
+      CELLPROTOCOL_REQUESTED_REF: ${{ github.event.client_payload.repository == 'Digipomps/CellProtocol' && github.event.client_payload.sha || github.event.inputs.cellprotocol_ref || '' }}
       CELLSCAFFOLD_REPOSITORY: ${{ github.event.client_payload.repository == 'Digipomps/CellScaffold' && github.event.client_payload.head_repository || 'Digipomps/CellScaffold' }}
       CELLSCAFFOLD_REF: ${{ github.event.client_payload.repository == 'Digipomps/CellScaffold' && github.event.client_payload.sha || github.event.inputs.cellscaffold_ref || 'main' }}
       UPSTREAM_EVENT_NAME: ${{ github.event.client_payload.event_name || github.event_name }}
@@ -42,6 +44,37 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # The lock records which CellProtocol branch the fixtures were copied
+      # from (tests/fixtures/interop/SOURCE.md). The sync follows that branch
+      # and rewrites the lock only from it, so a scheduled run never moves the
+      # lock to a branch the fixtures did not come from. Pinning back to main
+      # is an edit to upstream-lock.json, made with the fixtures that go with it.
+      - name: Choose CellProtocol ref
+        env:
+          CELLPROTOCOL_MANUAL_REF: ${{ github.event.inputs.cellprotocol_ref || '' }}
+        run: |
+          pinned=$(python3 -c "import json; print(json.load(open('upstream-lock.json'))['repositories']['CellProtocol'].get('branch') or 'main')")
+          if [ -z "$pinned" ] || [ "$pinned" = "HEAD" ]; then pinned=main; fi
+          if [ -n "$CELLPROTOCOL_REQUESTED_REF" ]; then
+            ref="$CELLPROTOCOL_REQUESTED_REF"
+          else
+            ref="$pinned"
+          fi
+          # A lock on main moves with every tested head, as before. A lock on
+          # another branch moves only from that branch, or when a manual run
+          # names a ref (a person's choice).
+          if [ "$pinned" = "main" ] || [ "$ref" = "$pinned" ] || [ -n "$CELLPROTOCOL_MANUAL_REF" ]; then
+            update=true
+          else
+            update=false
+          fi
+          echo "CellProtocol: lock pins $pinned, testing $ref, lock update $update"
+          {
+            echo "CELLPROTOCOL_PINNED_BRANCH=$pinned"
+            echo "CELLPROTOCOL_REF=$ref"
+            echo "CELLPROTOCOL_LOCK_UPDATE=$update"
+          } >> "$GITHUB_ENV"
 
       - name: Check out CellProtocol
         uses: actions/checkout@v4
@@ -109,8 +142,12 @@ jobs:
         if: ${{ steps.upstream_relevance.outputs.relevant == 'true' && env.CELLPROTOCOL_SYNC_TOKEN == '' }}
         run: echo "CELLPROTOCOL_SYNC_TOKEN is not configured; SwiftPM private Digipomps dependencies are not available."
 
+      - name: Explain kept upstream lock
+        if: ${{ env.UPSTREAM_EVENT_NAME != 'pull_request' && env.CELLPROTOCOL_LOCK_UPDATE != 'true' }}
+        run: echo "Tested CellProtocol $CELLPROTOCOL_REF, but upstream-lock.json pins $CELLPROTOCOL_PINNED_BRANCH; the lock is kept."
+
       - name: Update upstream lock
-        if: ${{ env.UPSTREAM_EVENT_NAME != 'pull_request' }}
+        if: ${{ env.UPSTREAM_EVENT_NAME != 'pull_request' && env.CELLPROTOCOL_LOCK_UPDATE == 'true' }}
         run: >
           python scripts/update_upstream_lock.py
           --cellprotocol upstream/CellProtocol
@@ -118,7 +155,7 @@ jobs:
           --output upstream-lock.json
 
       - name: Commit upstream lock when it changed
-        if: ${{ env.UPSTREAM_EVENT_NAME != 'pull_request' }}
+        if: ${{ env.UPSTREAM_EVENT_NAME != 'pull_request' && env.CELLPROTOCOL_LOCK_UPDATE == 'true' }}
         run: |
           if [ -z "$(git status --porcelain -- upstream-lock.json)" ]; then
             echo "upstream-lock.json is already current."
