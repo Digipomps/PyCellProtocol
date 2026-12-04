@@ -459,6 +459,9 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("proposal.title.policy-amend", "Change policy"),
     _m("proposal.title.policy-amend-version", "Change policy (v{version})", "version"),
     _m("proposal.title.role-catalogue", "Change role catalogue"),
+    # A proposal to admit a member, and one to remove a member.
+    _m("proposal.title.membership-admit", "Admit member"),
+    _m("proposal.title.membership-revoke", "Remove member"),
     # A policy change that only adds owners, only removes owners, or only
     # switches the ownership agreement.
     _m("proposal.title.owner-add", "Add {names} as owner (policy v{version})", "names", "version"),
@@ -486,6 +489,10 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("recipient.not-found", "No recipient found for this reference."),
     _m("recipient.resolved", "{label} (identity …{suffix})", "label", "suffix"),
     _m("recipient.resolved-accepted", "{label} (identity …{suffix}), has accepted the invitation", "label", "suffix"),
+    # A recipient whose descriptor has no display name: by their identity
+    # suffix alone.
+    _m("recipient.resolved-unnamed", "identity …{suffix}", "suffix"),
+    _m("recipient.resolved-unnamed-accepted", "identity …{suffix}, has accepted the invitation", "suffix"),
     _m("new-role.preview", "{group} confirms that {who} is {role}, valid until {date}. The credential can be revoked.",
        "group", "who", "role", "date"),
     _m("new-role.preview-cohort",
@@ -551,6 +558,8 @@ UNWORDED_FALLS_BACK_TO: dict[str, str] = {
     "proposal.title.agreement": "proposal.title.policy-amend-version",
     "journal.genesis-one-owner": "journal.genesis",
     "recipient.resolved-accepted": "recipient.resolved",
+    "recipient.resolved-unnamed": "identity.short",
+    "recipient.resolved-unnamed-accepted": "recipient.resolved-unnamed",
 }
 DATE_FORMAT = "format.date"
 

@@ -28,6 +28,7 @@ from typing import Any, Callable, Mapping, Optional
 
 from .group import GroupRoleCatalogue, parse_date
 from .localization import is_valid_label_locale, normalized_locale, resolve_text
+from .identity_link import did_key
 from .organization import GovernancePolicy, OrganizationSummary
 
 SCHEMA = "haven.localization-catalog.v1"
@@ -100,6 +101,31 @@ class GroupSummaryText:
     def to_wire(self) -> dict[str, Any]:
         return {"code": self.code, "text": self.text, "display": self.display, "fingerprint": self.fingerprint,
                 "gaps": [gap.to_wire() for gap in self.gaps]}
+
+
+def identity_suffix(id: str) -> str:
+    """The suffix an identity is shown by: the last four characters of `id`,
+    which is its did:key wherever the group has its key."""
+    return id[-4:]
+
+
+def identity_keys(policies) -> dict[str, str]:
+    """uuid to did:key for every member of `policies` (Swift
+    `GroupLabels.identityKeys`): a summary that names people by uuid shows
+    them by the suffix of their key, as a role summary that names them by DID
+    does."""
+    keys: dict[str, str] = {}
+    for policy in policies:
+        if policy is None:
+            continue
+        for member in policy.members:
+            if member.identity.uuid in keys:
+                continue
+            try:
+                keys[member.identity.uuid] = did_key(member.identity)
+            except Exception:
+                continue
+    return keys
 
 
 def fingerprint(text: str) -> str:
@@ -266,16 +292,20 @@ class GroupLabels:
         return GroupLabel(text, GroupLabelGap("role", role_id, locale, None))
 
     def identity_name(self, id: str, names: Mapping[str, str], locale: str, gaps: list,
-                      with_suffix: bool = False) -> str:
-        """An identity as named in `names`, or by the last four characters of
-        its id. With `with_suffix`, a named identity is said with the last four
-        characters of its id too (Swift `identityName(withSuffix:)`)."""
-        name = names.get(id)
+                      with_suffix: bool = False, keys: Optional[Mapping[str, str]] = None) -> str:
+        """An identity as named in `names`, or by its suffix. With
+        `with_suffix`, a named identity is said with its suffix too (Swift
+        `identityName(withSuffix:)`). The suffix is the last four characters
+        of the identity's did:key, whichever id a summary keys it by: `keys`
+        maps a uuid to the DID of the key the group has for it."""
+        key = (keys or {}).get(id, id)
+        suffix = identity_suffix(key)
+        name = names.get(id) or names.get(key)
         if name:
             if with_suffix:
-                return self.sentence("identity.named", {"name": name, "suffix": id[-4:]}, locale, gaps)
+                return self.sentence("identity.named", {"name": name, "suffix": suffix}, locale, gaps)
             return name
-        return self.sentence("identity.short", {"suffix": id[-4:]}, locale, gaps)
+        return self.sentence("identity.short", {"suffix": suffix}, locale, gaps)
 
     def date(self, iso: str, time_zone_id: str, locale: str, gaps: list) -> str:
         moment = parse_date(iso)
@@ -302,8 +332,10 @@ class GroupLabels:
                 gaps.append(found.gap)
             return found.text
 
+        keys = identity_keys([context.policy, context.next_policy])
+
         def name(id: str) -> str:
-            return self.identity_name(id, context.names, locale, gaps, with_suffix=not context.journal)
+            return self.identity_name(id, context.names, locale, gaps, with_suffix=not context.journal, keys=keys)
 
         def say(key: str, values: Mapping[str, str]) -> None:
             parts.append(self.sentence(key, values, locale, gaps))
@@ -408,10 +440,20 @@ class GroupLabels:
                     out.append((pieces[0], [pieces[1]]))
             return out
 
-        # Who gets a role is said first, with the day the proposed policy gives
-        # it from when all of them get it from the same day, and that day as
-        # today when it is the day the summary is shown.
+        # Who gets a role is said first, with the day they get it from when all
+        # of them get it from the same day, and that day as today when it is
+        # the day the summary is shown. A member's validFrom is when the change
+        # was proposed; nobody gets a role before the vault signs it, so a day
+        # already past is said as the day the summary is shown (the later of
+        # validFrom and now).
         today = date(context.now) if context.now is not None else None
+        shown_at = parse_date(context.now) if context.now is not None else None
+
+        def since(valid_from: str) -> str:
+            at = parse_date(valid_from)
+            if shown_at is not None and at is not None and at < shown_at:
+                return date(context.now)
+            return date(valid_from)
         for role_id, ids in by_role(summary.list("granted")):
             values = {"names": separator.join(name(id) for id in ids), "role": role(role_id, after)}
             key = "summary.policy.role-granted"
@@ -420,7 +462,7 @@ class GroupLabels:
                 member = None
                 if context.next_policy is not None:
                     member = next((m for m in context.next_policy.members if m.identity.uuid == id), None)
-                days.add(date(member.valid_from) if member is not None else None)
+                days.add(since(member.valid_from) if member is not None else None)
             if not context.journal and len(days) == 1:
                 day = next(iter(days))
                 if day is not None:

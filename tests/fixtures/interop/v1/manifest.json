@@ -1256,6 +1256,12 @@
       "type" : "GroupSummaryText"
     },
     {
+      "file" : "group.summary-text.policy-amend.after.json",
+      "flow" : "group",
+      "id" : "group.summary-text.policy-amend.after",
+      "type" : "GroupSummaryText"
+    },
+    {
       "file" : "group.summary-text.policy-amend.journal.json",
       "flow" : "group",
       "id" : "group.summary-text.policy-amend.journal",
