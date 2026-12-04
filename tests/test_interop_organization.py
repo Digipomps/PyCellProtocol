@@ -493,3 +493,117 @@ def test_national_id_pseudonym_refuses_bad_input():
         org.group_national_id_pseudonym(key=bytes.fromhex(PSEUDONYMS["shortKey"]["keyHex"]),
                                         group_anchor_id="entity:a", number="01017012345")
     assert failure.value.args[0] == PSEUDONYMS["shortKey"]["error"]
+
+
+# ---------------------------------------------------------------------------
+# Iteration 6 (test.ge.role-node, test.ge.quorum-per-access): the same
+# verdicts with role ids nobody chose, and an amendment decided only under the
+# rule amendmentRuleID names
+# ---------------------------------------------------------------------------
+
+
+def _validation_variants(owner, moderator, member):
+    """Swift's `org.policy-validate.*` cases, rebuilt on the given role ids."""
+    def moderated(change=None):
+        policy = org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]],
+                                        agreement=org.ROLES_ONE_GOVERNANCE_ALL, owner_role_id=owner,
+                                        moderator_role_id=moderator, member_role_id=member,
+                                        valid_from="2026-10-01T00:00:00Z", moderators=[CAROL])
+        if change:
+            change(policy)
+        return policy
+
+    def owner_not_required(policy):
+        for rule in policy.rules:
+            if rule.rule_id == policy.amendment_rule_id:
+                rule.any_of = [org.ApprovalClause([org.RoleCount(moderator, 1)])]
+
+    def setter(name, value):
+        return lambda policy: setattr(policy, name, value)
+
+    def rule_id(index, value):
+        return lambda policy: setattr(policy.rules[index], "rule_id", value)
+
+    return {
+        "sole-proprietorship": org.sole_proprietorship(policy_id=ANCHOR, owner=PARTY["alice"], owner_role_id=owner,
+                                                       valid_from="2026-10-01T00:00:00Z"),
+        "owners-without-members": _policy_for(["alice"], owner_role=owner),
+        "moderated": moderated(),
+        "member-is-owner": moderated(setter("member_role_id", owner)),
+        "member-approves": moderated(setter("member_role_id", moderator)),
+        "owner-not-held": moderated(setter("owner_role_id", "x9k2m4p6r8tq")),
+        "owner-not-required": moderated(owner_not_required),
+        "membership-without-member-role": moderated(setter("member_role_id", None)),
+        "amendment-rule-missing": moderated(setter("amendment_rule_id", "nowhere")),
+        "role-id-non-ascii": moderated(lambda p: p.members[0].roles.append(owner[:-1] + "å")),
+        "role-id-padded": moderated(setter("member_role_id", " " + member[:-1])),
+        "rule-id-duplicate": moderated(lambda p: setattr(p.rules[2], "rule_id", p.rules[0].rule_id)),
+        "rule-id-word": moderated(rule_id(0, "roles")),
+        "rule-id-non-ascii": moderated(rule_id(0, ROLES_RULE[:-1] + "ø")),
+    }
+
+
+def test_python_builds_swifts_policy_validation_cases():
+    for name, policy in _validation_variants(OWNER_ROLE, MODERATOR_ROLE, MEMBER_ROLE).items():
+        case = CASES[f"org.policy-validate.{name}"]
+        assert policy.to_json_bytes() == _b(case["encodedBase64"]), name
+        assert policy.validation_verdict() == case["expect"]["verdict"], name
+
+
+def test_random_role_ids_give_the_same_verdicts():
+    for _ in range(5):
+        owner, moderator, member = (org.random_group_id() for _ in range(3))
+        if len({owner, moderator, member, "x9k2m4p6r8tq"}) < 4:
+            continue
+        for name, policy in _validation_variants(owner, moderator, member).items():
+            assert policy.validation_verdict() == CASES[f"org.policy-validate.{name}"]["expect"]["verdict"], name
+        for agreement, owners, approvers, action, expected in [
+            (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, f"met:{ROLES_RULE}:0"),
+            (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.POLICY_AMEND, "clauseNotSatisfied"),
+            (org.ALL_TWO, ["alice", "bob"], ["alice", "bob"], org.POLICY_AMEND, f"met:{GOVERNANCE_RULE}:0"),
+            (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["bob", "mallory"], org.ROLE_REVOKE,
+             f"met:{ROLES_RULE}:0"),
+        ]:
+            policy = _policy_for(owners, agreement, owner_role=owner)
+            bundle = _bundle(_proposal(policy, action, label=action), approvers, role=owner)
+            assert org.bundle_verdict(policy, bundle, NOW) == expected
+            # A word in place of the id grants nothing.
+            worded = _bundle(_proposal(policy, action, label=action), approvers, role="owner")
+            assert org.bundle_verdict(policy, worded, NOW) == "approverLacksRole"
+
+
+def test_an_amendment_is_decided_only_under_the_amendment_rule():
+    policy = _decode(CASES["org.policy.two-amend-rules"])
+    assert [rule.rule_id for rule in policy.rules_covering(org.POLICY_AMEND)][0] != policy.amendment_rule_id
+    for case_id in ("org.bundle.amend-two-rules.only-alice", "org.bundle.amend-two-rules.both"):
+        bundle = _decode(CASES[case_id])
+        assert org.bundle_verdict(policy, bundle, NOW) == CASES[case_id]["expect"]["verdict"]
+    # The first covering rule alone would let Alice through; decide does not.
+    only_alice = _decode(CASES["org.bundle.amend-two-rules.only-alice"])
+    assert org.evaluate(policy, only_alice, NOW).rule_id != policy.amendment_rule_id
+    nxt = _policy_for(["alice"], version=2, previous=policy)
+    with pytest.raises(org.OrganizationFailure) as refused:
+        org.verify_amendment(policy, nxt, _amend(policy, nxt, ["alice"], "two-rules"), ANCHOR)
+    assert refused.value.code == "approvalsRefused"
+    org.verify_amendment(policy, nxt, _amend(policy, nxt, ["alice", "bob"], "two-rules-both"), ANCHOR)
+
+
+def test_an_amended_policy_must_validate():
+    v1 = _policy_for(["alice"])
+    worded = _policy_for(["alice", "bob"], version=2, previous=v1)
+    worded.owner_role_id = "owner"
+    with pytest.raises(org.OrganizationFailure) as refused:
+        org.verify_amendment(v1, worded, _amend(v1, worded, ["alice"], "worded"), ANCHOR)
+    assert (refused.value.code, str(refused.value)) == ("invalidPolicy", "invalidPolicy: invalidRoleID")
+
+
+def test_amendment_summary_names_every_change_as_a_code():
+    v1, v2 = _decode(CASES["org.policy.v1"]), _decode(CASES["org.policy.v2"])
+    summary = org.OrganizationSummary.decode(org.amendment_summary(v1, v2))
+    assert summary.code == org.SUMMARY_POLICY_AMEND
+    assert summary.list("granted") == [f"{OWNER_ROLE} {PARTY['bob'].uuid}"]
+    assert (summary.text("from"), summary.text("to")) == ("1", "2")
+    moderated = _decode(CASES["org.policy.moderated"])
+    added = org.OrganizationSummary.decode(org.amendment_summary(v1, moderated))
+    assert added.text("membershipRule") == "added" and added.text("memberRoleID") == MEMBER_ROLE
+    assert added.list("rolesAdded") == sorted([MODERATOR_ROLE, MEMBER_ROLE])
