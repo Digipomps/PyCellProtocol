@@ -38,6 +38,17 @@ PARTY = {party["name"]: m.IdentityPublicKeyDescriptor.from_wire(party["descripto
 NOW = float(MANIFEST["verifyAtEpoch"])
 TYPES = {**org.ORGANIZATION_WIRE_TYPES, "VCClaim": il.VCClaim}
 
+# The role ids Swift's tests use (`TestRole`). They mean nothing: which role
+# owns the group and which one a member holds is said by the policy.
+OWNER_ROLE = "q7f2k9m4x1ta"
+MODERATOR_ROLE = "m8c3v6n2p5wb"
+MEMBER_ROLE = "h4j9s2d7l3ec"
+RESEARCHER_ROLE = "y3w7e1u9i4of"
+SUPERVISOR_ROLE = "p2a6s9d4f8gh"
+ROLES_RULE = org.OwnershipAgreement.ROLES_RULE_ID
+GOVERNANCE_RULE = org.OwnershipAgreement.GOVERNANCE_RULE_ID
+MEMBERSHIP_RULE = org.OwnershipAgreement.MEMBERSHIP_RULE_ID
+
 
 def _b(text: str) -> bytes:
     return base64.b64decode(text)
@@ -52,7 +63,7 @@ def _policy(case: dict) -> org.GovernancePolicy:
 
 
 def test_org_cases_present():
-    assert len(CASES) == 30
+    assert len(CASES) == 48
     assert {case["type"] for case in CASES.values()} == set(TYPES)
 
 
@@ -71,7 +82,9 @@ def test_wire_and_signed_bytes_match_swift(case_id):
 def _verdict(case: dict) -> str:
     model = _decode(case)
     kind = case["type"]
-    if kind in ("GovernancePolicy", "OrganizationActionProposal"):
+    if kind == "GovernancePolicy":
+        return model.validation_verdict()
+    if kind == "OrganizationActionProposal":
         return "valid"
     if kind == "OrganizationGenesisSeal":
         return org.seal_verdict(model, _policy(case))
@@ -92,7 +105,7 @@ def test_verdict_matches_swift(case_id):
 
 
 def test_derived_hashes_and_summaries_match_swift():
-    for case_id in ("org.policy.v1", "org.policy.v2", "org.policy.all-two"):
+    for case_id in ("org.policy.v1", "org.policy.v2", "org.policy.all-two", "org.policy.two-amend-rules"):
         assert _decode(CASES[case_id]).policy_hash() == _b(CASES[case_id]["related"]["policyHashBase64"])
     seal = _decode(CASES["org.genesis.valid"])
     assert seal.seal_hash() == _b(CASES["org.genesis.valid"]["related"]["sealHashBase64"])
@@ -118,7 +131,8 @@ def test_python_builds_the_same_policy_seal_and_role_as_swift():
     alice_sign, _ = v.ed25519_signer(SEEDS["alice"])
     custodian_sign, _ = v.ed25519_signer(SEEDS["custodian"])
     v1 = org.owner_group_policy(policy_id="entity:interop-gruppe", owners=[PARTY["alice"]],
-                                agreement=org.ROLES_ONE_GOVERNANCE_ALL, valid_from="2026-10-01T00:00:00Z")
+                                agreement=org.ROLES_ONE_GOVERNANCE_ALL, owner_role_id=OWNER_ROLE,
+                                valid_from="2026-10-01T00:00:00Z")
     assert v1.to_json_bytes() == _b(CASES["org.policy.v1"]["encodedBase64"])
 
     seal = org.OrganizationGenesisSeal(
@@ -131,10 +145,10 @@ def test_python_builds_the_same_policy_seal_and_role_as_swift():
 
     credential = org.unsigned_role_credential(
         organization_anchor_id="entity:interop-gruppe", credential_type="InteropGruppeRoleCredential",
-        custodian=PARTY["custodian"], subject=PARTY["bob"], role="researcher", cohort="MasterHAVEN26",
+        custodian=PARTY["custodian"], subject=PARTY["bob"], role=RESEARCHER_ROLE, cohort="MasterHAVEN26",
         valid_until="2027-06-30", policy_hash=v1.policy_hash(),
         issued_at=il.parse_iso8601("2026-10-27T11:59:45Z").timestamp(),
-        claim_uuid="0201E000-0000-4000-8000-000000000001")
+        claim_uuid="0201E000-0000-4000-8000-000000000001", member_role_id=None)
     credential.proof.signature_data = custodian_sign(credential.unsigned_bytes())
     assert credential.to_json_bytes() == _b(CASES["org.role.valid"]["encodedBase64"])
 
@@ -159,9 +173,9 @@ def _signer(name: str):
     return v.ed25519_signer(SEEDS[name])[0]
 
 
-def _policy_for(names, agreement=org.ROLES_ONE_GOVERNANCE_ALL, version=1, previous=None):
+def _policy_for(names, agreement=org.ROLES_ONE_GOVERNANCE_ALL, version=1, previous=None, owner_role=OWNER_ROLE):
     return org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY[n] for n in names], agreement=agreement,
-                                  valid_from="2026-10-01T00:00:00Z", version=version,
+                                  owner_role_id=owner_role, valid_from="2026-10-01T00:00:00Z", version=version,
                                   previous_policy_hash=previous.policy_hash() if previous else None)
 
 
@@ -172,19 +186,20 @@ def _proposal(policy, action=org.ROLE_ISSUE, proposer="alice", label="p"):
         created_at=T0, expires_at=T_END, nonce=label.encode(), proposer=PARTY[proposer])
 
 
-def _bundle(proposal, names):
-    return org.ApprovalBundle(proposal, [org.OrganizationApproval.signed(proposal, PARTY[n], _signer(n), T_APPROVE) for n in names])
+def _bundle(proposal, names, role=OWNER_ROLE):
+    return org.ApprovalBundle(proposal, [org.OrganizationApproval.signed(proposal, PARTY[n], _signer(n), T_APPROVE, role)
+                                         for n in names])
 
 
-def _amend(current, nxt, names, label):
+def _amend(current, nxt, names, label, role=OWNER_ROLE):
     proposal = org.amendment_proposal(current, nxt, organization_anchor_id=ANCHOR, proposer=PARTY["alice"],
                                       proposal_id=f"amend-{label}", created_at=T0, expires_at=T_END, nonce=label.encode())
-    return _bundle(proposal, names)
+    return _bundle(proposal, names, role)
 
 
 def test_ge_start_one_owner_gives_roles_and_outsider_cannot():
     v1 = _policy_for(["alice"])
-    assert org.evaluate(v1, _bundle(_proposal(v1), ["alice"]), NOW).rule_id == org.ROLES_RULE_ID
+    assert org.evaluate(v1, _bundle(_proposal(v1), ["alice"]), NOW).rule_id == ROLES_RULE
     with pytest.raises(org.OrganizationFailure) as refused:
         org.evaluate(v1, _bundle(_proposal(v1, proposer="mallory"), ["mallory"]), NOW)
     assert refused.value.code == "approverNotMember"
@@ -211,14 +226,14 @@ def test_ge_owner_change_is_a_new_version_needing_all_owners():
 
 
 @pytest.mark.parametrize("agreement,owners,approvers,action,expected", [
-    (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, "met:roles:0"),
+    (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, f"met:{ROLES_RULE}:0"),
     (org.ROLES_ONE_GOVERNANCE_ALL, ["alice", "bob"], ["alice"], org.POLICY_AMEND, "clauseNotSatisfied"),
     (org.ALL_TWO, ["alice", "bob"], ["alice"], org.ROLE_ISSUE, "clauseNotSatisfied"),
-    (org.ALL_TWO, ["alice", "bob"], ["alice", "bob"], org.POLICY_AMEND, "met:governance:0"),
-    (org.ONE_ALONE, ["alice", "bob"], ["bob"], org.POLICY_AMEND, "met:governance:0"),
+    (org.ALL_TWO, ["alice", "bob"], ["alice", "bob"], org.POLICY_AMEND, f"met:{GOVERNANCE_RULE}:0"),
+    (org.ONE_ALONE, ["alice", "bob"], ["bob"], org.POLICY_AMEND, f"met:{GOVERNANCE_RULE}:0"),
     (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["alice"], org.ROLE_REVOKE, "clauseNotSatisfied"),
-    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["bob", "mallory"], org.ROLE_REVOKE, "met:roles:0"),
-    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["alice", "mallory"], org.POLICY_AMEND, "met:governance:0"),
+    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["bob", "mallory"], org.ROLE_REVOKE, f"met:{ROLES_RULE}:0"),
+    (org.TWO_OF_THREE, ["alice", "bob", "mallory"], ["alice", "mallory"], org.POLICY_AMEND, f"met:{GOVERNANCE_RULE}:0"),
 ])
 def test_ge_agreement_templates(agreement, owners, approvers, action, expected):
     policy = _policy_for(owners, agreement)
@@ -254,7 +269,7 @@ def _rig():
     return credential, issuer, registry
 
 
-def _access(credential, issuer, registry, now=NOW, expected_role="researcher", trusted=True):
+def _access(credential, issuer, registry, now=NOW, expected_role=RESEARCHER_ROLE, trusted=True):
     return org.role_access(
         credential, trusted_issuers={issuer: ["informasjonssystemer.researcher"]} if trusted else {},
         context_id="informasjonssystemer.researcher", requester_did=il.did_key(PARTY["bob"]),
@@ -266,7 +281,7 @@ def test_ge_role_opens_until_revoked_and_stale_mirror_fails_closed():
     granted = _access(credential, issuer, registry)
     assert granted.decision == "trusted", granted.reasons
     assert "revocation_status_valid" in granted.reasons
-    assert _access(credential, issuer, registry, expected_role="supervisor").decision == "untrusted"
+    assert _access(credential, issuer, registry, expected_role=SUPERVISOR_ROLE).decision == "untrusted"
 
     stale = _access(credential, issuer, registry, now=NOW + org.DEFAULT_MAXIMUM_AGE + 1)
     assert stale.decision == "untrusted" and "revocation_status_unknown" in stale.reasons
@@ -293,7 +308,7 @@ def test_ge_untrusted_issuer_expired_role_and_tampered_role_are_refused():
     assert expired.decision == "untrusted" and "vc_subject_validity_expired" in expired.reasons
 
     tampered = _decode(CASES["org.role.tampered"])
-    refused = _access(tampered, issuer, registry, expected_role="supervisor")
+    refused = _access(tampered, issuer, registry, expected_role=SUPERVISOR_ROLE)
     assert refused.decision == "untrusted" and "vc_signature_invalid" in refused.reasons
 
 
@@ -301,7 +316,9 @@ def test_ge_status_list_is_deduplicated_and_sorted_like_swift():
     status = org.OrganizationRoleStatusList.make(organization_anchor_id=ANCHOR, issuer_did="did:key:z", sequence=3,
                                                  issued_at=T0, revoked_credential_ids=["b", "a", "b"])
     assert status.revoked_credential_ids == ["a", "b"]
-    assert status.summary("G", ["b", "a"]) == "G trekker tilbake 2 rolle(r): a, b. Statusliste nr. 3."
+    # What the owners approve is a code with ids, never a sentence.
+    assert status.summary("G", ["b", "a"]) == \
+        '{"args":{"count":"2","credentials":["a","b"],"group":"G","sequence":"3"},"code":"summary.role-revoke"}'
 
 
 # ---------------------------------------------------------------------------
@@ -340,81 +357,91 @@ def test_access_matrix_matches_shared_table(scenario):
 CAROL = PARTY["carol"]
 
 
+def _moderated(**changes):
+    args = dict(policy_id=ANCHOR, owners=[PARTY["alice"]], agreement=org.ROLES_ONE_GOVERNANCE_ALL,
+                owner_role_id=OWNER_ROLE, moderator_role_id=MODERATOR_ROLE, member_role_id=MEMBER_ROLE,
+                valid_from="2026-10-01T00:00:00Z", moderators=[CAROL])
+    args.update(changes)
+    return org.owner_group_policy(**args)
+
+
 def test_membership_policy_and_credentials_build_like_swift():
     custodian_sign, _ = v.ed25519_signer(SEEDS["custodian"])
-    moderated = org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]],
-                                       agreement=org.ROLES_ONE_GOVERNANCE_ALL,
-                                       valid_from="2026-10-01T00:00:00Z", moderators=[CAROL])
-    # The membership cases come from CellProtocol main at 32673b3, written
-    # before decision 4 renamed the rule ids "roller"/"styring" to
-    # "roles"/"governance"; the pinned group-entity branch does not have them
-    # yet. Compare with Swift's bytes after that rename only, until CellProtocol
-    # regenerates them on a branch that has both.
-    swift_policy = _b(CASES["org.policy.moderated"]["encodedBase64"])
-    renamed = swift_policy.replace(b'"ruleID":"roller"', b'"ruleID":"roles"') \
-        .replace(b'"ruleID":"styring"', b'"ruleID":"governance"') \
-        .replace(b'"amendmentRuleID":"styring"', b'"amendmentRuleID":"governance"')
-    assert renamed != swift_policy
-    assert moderated.to_json_bytes() == renamed
-    assert moderated.policy_hash() == hashlib.sha256(renamed).digest()
+    moderated = _moderated()
+    assert moderated.to_json_bytes() == _b(CASES["org.policy.moderated"]["encodedBase64"])
     swift_policy_hash = _b(CASES["org.policy.moderated"]["related"]["policyHashBase64"])
-    assert hashlib.sha256(swift_policy).digest() == swift_policy_hash
+    assert moderated.policy_hash() == swift_policy_hash
+    assert [rule.rule_id for rule in moderated.rules] == [ROLES_RULE, GOVERNANCE_RULE, MEMBERSHIP_RULE]
 
     for case_id, via, serial in (("org.membership.moderator", org.ADMITTED_BY_MODERATOR, "0101"),
                                  ("org.membership.national-id", org.ADMITTED_BY_NATIONAL_ID_NO, "0102")):
         credential = org.unsigned_role_credential(
             organization_anchor_id=ANCHOR, credential_type="InteropGruppeRoleCredential",
-            custodian=PARTY["custodian"], subject=PARTY["bob"], role=org.MEMBER_ROLE, cohort=None,
+            custodian=PARTY["custodian"], subject=PARTY["bob"], role=moderated.member_role_id, cohort=None,
             valid_until="2027-06-30", policy_hash=swift_policy_hash,
             issued_at=il.parse_iso8601("2026-10-27T11:59:45Z").timestamp(),
-            claim_uuid=f"0201E000-0000-4000-8000-00000000{serial}", admitted_via=via)
+            claim_uuid=f"0201E000-0000-4000-8000-00000000{serial}", member_role_id=moderated.member_role_id,
+            admitted_via=via)
         credential.proof.signature_data = custodian_sign(credential.unsigned_bytes())
         assert credential.to_json_bytes() == _b(CASES[case_id]["encodedBase64"]), case_id
         assert org.role_summary(credential, "Interop-gruppa (test)") == CASES[case_id]["related"]["summary"]
         assert org.role_payload_hash(credential) == _b(CASES[case_id]["related"]["payloadHashBase64"])
+        assert org.is_membership(credential, moderated.member_role_id)
         assert "pseudonym" not in json.dumps(credential.credential_subject)
 
 
 def test_policy_without_moderators_is_unchanged():
     plain = _policy_for(["alice"])
-    assert [rule.rule_id for rule in plain.rules] == [org.ROLES_RULE_ID, org.GOVERNANCE_RULE_ID]
+    assert [rule.rule_id for rule in plain.rules] == [ROLES_RULE, GOVERNANCE_RULE]
+    assert plain.member_role_id is None
     assert plain.to_json_bytes() == _b(CASES["org.policy.v1"]["encodedBase64"])
 
 
 def test_admitted_via_only_on_membership():
     common = dict(organization_anchor_id=ANCHOR, credential_type="X", custodian=PARTY["custodian"],
                   subject=PARTY["bob"], cohort=None, valid_until="2027-06-30", policy_hash=b"\0" * 32,
-                  issued_at=0.0, claim_uuid="c")
+                  issued_at=0.0, claim_uuid="c", member_role_id=MEMBER_ROLE)
     with pytest.raises(org.OrganizationFailure):
-        org.unsigned_role_credential(role="researcher", admitted_via=org.ADMITTED_BY_MODERATOR, **common)
+        org.unsigned_role_credential(role=RESEARCHER_ROLE, admitted_via=org.ADMITTED_BY_MODERATOR, **common)
     with pytest.raises(org.OrganizationFailure):
-        org.unsigned_role_credential(role=org.MEMBER_ROLE, **common)
+        org.unsigned_role_credential(role=MEMBER_ROLE, **common)
     with pytest.raises(org.OrganizationFailure):
-        org.unsigned_role_credential(role=org.MEMBER_ROLE, admitted_via="national-id:SE", **common)
+        org.unsigned_role_credential(role=MEMBER_ROLE, admitted_via="national-id:SE", **common)
+    # Without a member role nothing can carry admittedVia.
+    with pytest.raises(org.OrganizationFailure):
+        org.unsigned_role_credential(role=MEMBER_ROLE, admitted_via=org.ADMITTED_BY_MODERATOR,
+                                     **{**common, "member_role_id": None})
 
 
 def test_moderator_admits_members_but_gives_no_other_role():
     policy = _decode(CASES["org.policy.moderated"])
-    assert org.bundle_verdict(policy, _decode(CASES["org.bundle.membership-admit.moderator"]), NOW) == "met:medlemskap:0"
+    assert org.bundle_verdict(policy, _decode(CASES["org.bundle.membership-admit.moderator"]), NOW) == \
+        f"met:{MEMBERSHIP_RULE}:0"
     assert org.bundle_verdict(policy, _decode(CASES["org.bundle.role-issue.moderator"]), NOW) == \
         CASES["org.bundle.role-issue.moderator"]["expect"]["verdict"]
     # The owner may still admit by the roles quorum (clause 1).
     owner_admit = _bundle(_proposal(policy, action=org.MEMBERSHIP_ADMIT, label="owner-admit"), ["alice"])
-    assert org.bundle_verdict(policy, owner_admit, NOW) == "met:medlemskap:1"
+    assert org.bundle_verdict(policy, owner_admit, NOW) == f"met:{MEMBERSHIP_RULE}:1"
 
 
 def test_owner_who_is_moderator_is_one_member_with_both_roles():
-    policy = org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]], agreement=org.ROLES_ONE_GOVERNANCE_ALL,
-                                    valid_from="2026-10-01T00:00:00Z", moderators=[PARTY["alice"]])
-    assert [member.roles for member in policy.members] == [[org.OWNER, org.MODERATOR]]
+    policy = _moderated(moderators=[PARTY["alice"]])
+    assert [member.roles for member in policy.members] == [[OWNER_ROLE, MODERATOR_ROLE]]
     with pytest.raises(org.OrganizationFailure):
-        org.owner_group_policy(policy_id=ANCHOR, owners=[PARTY["alice"]], agreement=org.ROLES_ONE_GOVERNANCE_ALL,
-                               valid_from="2026-10-01T00:00:00Z", moderators=[CAROL, CAROL])
+        _moderated(moderators=[CAROL, CAROL])
+    for changes, code in (({"moderator_role_id": None}, "membershipRolesMissing"),
+                          ({"member_role_id": None}, "membershipRolesMissing"),
+                          ({"moderator_role_id": OWNER_ROLE}, "moderatorRoleIsOwnerRole"),
+                          ({"member_role_id": OWNER_ROLE}, "invalidPolicy"),
+                          ({"member_role_id": "member"}, "invalidPolicy")):
+        with pytest.raises(org.OrganizationFailure) as refused:
+            _moderated(**changes)
+        assert refused.value.code == code
 
 
 MEMBERSHIP_MATRIX = json.loads((FIXTURES / "org.membership.access-matrix.json").read_text(encoding="utf-8"))
 REQUIREMENTS = {
-    "member": (org.FIELD_ROLE, org.MEMBER_ROLE),
+    "member": (org.FIELD_ROLE, MEMBER_ROLE),
     "national-id": (org.FIELD_ADMITTED_VIA, org.ADMITTED_BY_NATIONAL_ID_NO),
 }
 

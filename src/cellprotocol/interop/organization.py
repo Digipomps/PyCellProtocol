@@ -64,10 +64,37 @@ ROLE_ACTIONS = [ROLE_ISSUE, ROLE_REVOKE, ROLE_STATUS_PUBLISH]
 MEMBERSHIP_ADMIT = "membership.admit"
 MEMBERSHIP_REVOKE = "membership.revoke"
 MEMBERSHIP_ACTIONS = [MEMBERSHIP_ADMIT, MEMBERSHIP_REVOKE]
+MEMBERSHIP_ACTION_PREFIX = "membership."
 WILDCARD_ACTION = "*"
 
-OWNER = "owner"
-MODERATOR = "moderator"
+
+# ---------------------------------------------------------------------------
+# Ids that mean nothing (GroupIdentifier.swift)
+# ---------------------------------------------------------------------------
+#
+# purpose://candidate.informasjonssystemer-gruppeentitet.role-node
+# A role, a rule or a template a group or a template makes is pointed at by an
+# id that means nothing: ASCII [a-z0-9-], exactly GROUP_ID_LENGTH characters.
+# Which role owns the group and which role a member holds is said by the
+# policy (`owner_role_id`, `member_role_id`), never by a word this code knows.
+# Checked on the string as given: nothing is trimmed, folded or normalised.
+
+GROUP_ID_LENGTH = 12
+GROUP_ID_ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789-"
+_GROUP_ID_ALLOWED = frozenset(GROUP_ID_ALPHABET)
+
+
+def is_valid_group_id(value: str) -> bool:
+    """`GroupIdentifier.isValid`: exactly GROUP_ID_LENGTH bytes, each in the alphabet."""
+    return isinstance(value, str) and len(value) == GROUP_ID_LENGTH and all(c in _GROUP_ID_ALLOWED for c in value)
+
+
+def random_group_id() -> str:
+    """`GroupIdentifier.random`: a fresh id from the letters and digits of the alphabet."""
+    import secrets
+
+    pool = GROUP_ID_ALPHABET[:-1]
+    return "".join(secrets.choice(pool) for _ in range(GROUP_ID_LENGTH))
 
 
 # ---------------------------------------------------------------------------
@@ -151,6 +178,42 @@ class OrganizationMember(WireModel):
     }
 
 
+class GovernancePolicyValidationError(OrganizationFailure):
+    """`GovernancePolicyValidationError`: `code` is the Swift case name (what
+    the `org.policy-validate.*` fixtures carry), `reason_code` its snake-case
+    reason code."""
+
+    REASON_CODES = {
+        "invalidRoleID": "invalid_role_id",
+        "ownerRoleNotHeld": "owner_role_not_held",
+        "invalidRuleID": "invalid_rule_id",
+        "duplicateRuleID": "duplicate_rule_id",
+        "amendmentRuleMissing": "amendment_rule_missing",
+        "ownerRoleNotRequiredByAmendmentRule": "owner_role_not_required_by_amendment_rule",
+        "memberRoleMissing": "member_role_missing",
+        "memberRoleIsOwnerRole": "member_role_is_owner_role",
+        "memberRoleApproves": "member_role_approves",
+    }
+
+    @property
+    def reason_code(self) -> str:
+        return self.REASON_CODES[self.code]
+
+
+def covers(rule: "SigningRule", action_class: str) -> bool:
+    """`GovernancePolicyEvaluator.covers`: the rule names the class or the
+    wildcard. The one filter for the evaluator and for surfaces."""
+    return action_class in rule.action_classes or WILDCARD_ACTION in rule.action_classes
+
+
+def _names_membership(rule: "SigningRule") -> bool:
+    return any(action.startswith(MEMBERSHIP_ACTION_PREFIX) for action in rule.action_classes)
+
+
+def _counted_roles(rules: Iterable["SigningRule"]) -> list[str]:
+    return [requirement.role for rule in rules for clause in rule.any_of for requirement in clause.requirements]
+
+
 @dataclass
 class GovernancePolicy(WireModel):
     policy_id: str
@@ -158,7 +221,9 @@ class GovernancePolicy(WireModel):
     members: list[OrganizationMember]
     rules: list[SigningRule]
     amendment_rule_id: str
+    owner_role_id: str
     valid_from: str
+    member_role_id: Optional[str] = None
     evidence: list[PolicyEvidenceReference] = field(default_factory=list)
     previous_policy_hash: Optional[bytes] = None
 
@@ -169,6 +234,8 @@ class GovernancePolicy(WireModel):
         "members": _s("members", "models", model=OrganizationMember),
         "rules": _s("rules", "models", model=SigningRule),
         "amendment_rule_id": _s("amendmentRuleID"),
+        "owner_role_id": _s("ownerRoleID"),
+        "member_role_id": _s("memberRoleID", optional=True),
         "evidence": _s("evidence", "models", model=PolicyEvidenceReference),
         "valid_from": _s("validFrom"),
     }
@@ -177,22 +244,167 @@ class GovernancePolicy(WireModel):
         return sha256(self.canonical_payload())
 
     def rule(self, rule_id: str) -> Optional[SigningRule]:
+        """The rule with this id. Ids are unique in a valid policy."""
         return next((rule for rule in self.rules if rule.rule_id == rule_id), None)
+
+    def rules_covering(self, action_class: str) -> list[SigningRule]:
+        """`rules(covering:)`: every rule covering the class, in policy order."""
+        return [rule for rule in self.rules if covers(rule, action_class)]
 
     @property
     def owners(self) -> list[IdentityPublicKeyDescriptor]:
-        return [member.identity for member in self.members if OWNER in member.roles]
+        """The members holding `owner_role_id`."""
+        return [member.identity for member in self.members if self.owner_role_id in member.roles]
+
+    @property
+    def covers_membership(self) -> bool:
+        """A rule names a `membership.*` class. A wildcard rule does not count."""
+        return any(_names_membership(rule) for rule in self.rules)
+
+    @property
+    def moderator_role_ids(self) -> list[str]:
+        """Every role other than `owner_role_id` a rule for `membership.*` requires, sorted."""
+        admitting = set(_counted_roles(rule for rule in self.rules if _names_membership(rule)))
+        admitting.discard(self.owner_role_id)
+        return sorted(admitting)
+
+    @property
+    def moderators(self) -> list[IdentityPublicKeyDescriptor]:
+        admitting = set(self.moderator_role_ids)
+        return [member.identity for member in self.members if any(role in admitting for role in member.roles)]
+
+    @property
+    def role_ids(self) -> set[str]:
+        """Every role id the policy names: held, counted, or owner or member role."""
+        ids = {role for member in self.members for role in member.roles}
+        ids.update(_counted_roles(self.rules))
+        ids.add(self.owner_role_id)
+        if self.member_role_id is not None:
+            ids.add(self.member_role_id)
+        return ids
+
+    def validate(self) -> None:
+        """`GovernancePolicy.validate`: fails closed on a policy that does not
+        say, in ids of the right format, who owns the group and which role a
+        member holds. Check for check in Swift's order."""
+        def refuse(code: str, detail: str = "") -> GovernancePolicyValidationError:
+            return GovernancePolicyValidationError(code, detail)
+
+        for role in (role for member in self.members for role in member.roles):
+            if not is_valid_group_id(role):
+                raise refuse("invalidRoleID", role)
+        counted = _counted_roles(self.rules)
+        for role in counted:
+            if not is_valid_group_id(role):
+                raise refuse("invalidRoleID", role)
+        if not is_valid_group_id(self.owner_role_id):
+            raise refuse("invalidRoleID", self.owner_role_id)
+        rule_ids: set[str] = set()
+        for rule in self.rules:
+            if not is_valid_group_id(rule.rule_id):
+                raise refuse("invalidRuleID", rule.rule_id)
+            if rule.rule_id in rule_ids:
+                raise refuse("duplicateRuleID", rule.rule_id)
+            rule_ids.add(rule.rule_id)
+        if not any(self.owner_role_id in member.roles for member in self.members):
+            raise refuse("ownerRoleNotHeld")
+        amendment_rule = self.rule(self.amendment_rule_id)
+        if amendment_rule is None:
+            raise refuse("amendmentRuleMissing")
+        if not any(requirement.role == self.owner_role_id
+                   for clause in amendment_rule.any_of for requirement in clause.requirements):
+            raise refuse("ownerRoleNotRequiredByAmendmentRule")
+        if self.member_role_id is None:
+            if self.covers_membership:
+                raise refuse("memberRoleMissing")
+            return
+        if not is_valid_group_id(self.member_role_id):
+            raise refuse("invalidRoleID", self.member_role_id)
+        if self.member_role_id == self.owner_role_id:
+            raise refuse("memberRoleIsOwnerRole")
+        if self.member_role_id in counted:
+            raise refuse("memberRoleApproves")
+
+    def validation_verdict(self) -> str:
+        """`valid`, or the Swift case name the policy is refused with."""
+        try:
+            self.validate()
+        except GovernancePolicyValidationError as error:
+            return error.code
+        return "valid"
+
+    # -- access (GovernancePolicy+Access.swift) ------------------------------
+
+    def deciding_rules(self, action_class: str) -> list[SigningRule]:
+        """The amendment rule alone for `policy.amend`, every covering rule otherwise."""
+        if action_class == POLICY_AMEND:
+            return [rule for rule in self.rules if rule.rule_id == self.amendment_rule_id]
+        return self.rules_covering(action_class)
+
+    def deciding_roles(self, action_class: str) -> set[str]:
+        return set(_counted_roles(self.deciding_rules(action_class)))
+
+    def member_acting_on(self, presented: IdentityPublicKeyDescriptor, action_class: str) -> Optional[OrganizationMember]:
+        """The member whose key `presented` has, holding a role a rule deciding
+        `action_class` requires. A display name matches nothing."""
+        roles = self.deciding_roles(action_class)
+        if not roles:
+            return None
+        return next((member for member in self.members
+                     if same_key(member.identity, presented) and any(role in roles for role in member.roles)), None)
+
+    @property
+    def membership_cell_roles(self) -> set[str]:
+        """The roles a rule naming `membership.admit` or `membership.revoke` requires."""
+        named = set(MEMBERSHIP_CELL_ACTION_CLASSES)
+        return set(_counted_roles(rule for rule in self.rules if any(a in named for a in rule.action_classes)))
+
+    def membership_cell_member(self, presented: IdentityPublicKeyDescriptor) -> Optional[OrganizationMember]:
+        """The membership cell's condition: a member holding a role a rule for
+        `membership.*` names, in a policy that names its member role."""
+        if self.member_role_id is None:
+            return None
+        roles = self.membership_cell_roles
+        if not roles:
+            return None
+        return next((member for member in self.members
+                     if same_key(member.identity, presented) and any(role in roles for role in member.roles)), None)
+
+    def owner_member(self, presented: IdentityPublicKeyDescriptor) -> Optional[OrganizationMember]:
+        """The group cell's condition in a ready group: a member holding the owner role."""
+        return next((member for member in self.members
+                     if same_key(member.identity, presented) and self.owner_role_id in member.roles), None)
+
+
+MEMBERSHIP_CELL_ACTION_CLASSES = list(MEMBERSHIP_ACTIONS)
+
+
+def same_key(a: IdentityPublicKeyDescriptor, b: IdentityPublicKeyDescriptor) -> bool:
+    """`GroupKeyMaterial.same`: uuid, key, algorithm and curve; never the label."""
+    return (a.uuid == b.uuid and bool(a.uuid) and a.public_key == b.public_key and bool(a.public_key)
+            and a.algorithm == b.algorithm and a.curve_type == b.curve_type)
+
+
+SOLE_PROPRIETORSHIP_RULE_ID = "n4tdhqbhkxc3"
+
+
+def sole_proprietorship(*, policy_id: str, owner: IdentityPublicKeyDescriptor, owner_role_id: str,
+                        valid_from: str) -> GovernancePolicy:
+    """`GovernancePolicy.soleProprietorship`: the owner alone binds the organization."""
+    policy = GovernancePolicy(
+        policy_id=policy_id, version=1,
+        members=[OrganizationMember(owner, [owner_role_id], valid_from)],
+        rules=[SigningRule(SOLE_PROPRIETORSHIP_RULE_ID, [ApprovalClause([RoleCount(owner_role_id, 1)])],
+                           [WILDCARD_ACTION])],
+        amendment_rule_id=SOLE_PROPRIETORSHIP_RULE_ID, owner_role_id=owner_role_id, valid_from=valid_from,
+    )
+    policy.validate()
+    return policy
 
 
 # ---------------------------------------------------------------------------
 # Ownership agreement
 # ---------------------------------------------------------------------------
-
-ROLES_RULE_ID = "roles"
-GOVERNANCE_RULE_ID = "governance"
-# Only in a policy that admits members: one moderator, or owners by the roles quorum.
-MEMBERSHIP_RULE_ID = "medlemskap"
-AGREEMENT_EVIDENCE_KIND = "ownershipAgreement"
 
 
 @dataclass(frozen=True)
@@ -225,33 +437,56 @@ def at_least(minimum: int) -> OwnerQuorum:
 
 @dataclass(frozen=True)
 class OwnershipAgreement:
+    """Rule and template ids mean nothing (purpose quorum-per-access). What a
+    rule requires is read from its action classes and role counts; a surface
+    names it from the action class, never from the id."""
+
     template_id: str
     roles: OwnerQuorum
     governance: OwnerQuorum
 
-    def signing_rules(self, owner_count: int, admits_members: bool = False) -> list[SigningRule]:
-        """Without `admits_members` the rules, and so the policy hash, are
-        exactly what they were before membership."""
+    # The rule for role issue and revocation (`role.*`).
+    ROLES_RULE_ID = "zjvs21ajbrx8"
+    # The rule for owners and policy amendments; the policy's `amendmentRuleID`.
+    GOVERNANCE_RULE_ID = "irp22kteeet5"
+    # Only in a policy that admits members: one moderator, or the owners by the roles quorum.
+    MEMBERSHIP_RULE_ID = "4ctzes9n47n8"
+    EVIDENCE_KIND = "ownershipAgreement"
+
+    def signing_rules(self, owner_count: int, owner_role_id: str,
+                      moderator_role_id: Optional[str] = None) -> list[SigningRule]:
+        """The rules this agreement stands for, for `owner_count` owners holding
+        `owner_role_id`. With a `moderator_role_id` a third rule lets one
+        moderator, or the owners by the roles quorum, admit and revoke members."""
         roles_required = self.roles.required(owner_count)
         if roles_required is None:
-            raise OrganizationFailure("quorumCannotBeMet", ROLES_RULE_ID)
+            raise OrganizationFailure("quorumCannotBeMet", self.ROLES_RULE_ID)
         governance_required = self.governance.required(owner_count)
         if governance_required is None:
-            raise OrganizationFailure("quorumCannotBeMet", GOVERNANCE_RULE_ID)
-        return [
-            SigningRule(ROLES_RULE_ID, [ApprovalClause([RoleCount(OWNER, roles_required)])], list(ROLE_ACTIONS)),
-            SigningRule(GOVERNANCE_RULE_ID, [ApprovalClause([RoleCount(OWNER, governance_required)])], [POLICY_AMEND]),
-        ] + ([
-            SigningRule(MEMBERSHIP_RULE_ID, [ApprovalClause([RoleCount(MODERATOR, 1)]),
-                                             ApprovalClause([RoleCount(OWNER, roles_required)])],
-                        list(MEMBERSHIP_ACTIONS)),
-        ] if admits_members else [])
+            raise OrganizationFailure("quorumCannotBeMet", self.GOVERNANCE_RULE_ID)
+        rules = [
+            SigningRule(self.ROLES_RULE_ID, [ApprovalClause([RoleCount(owner_role_id, roles_required)])],
+                        list(ROLE_ACTIONS)),
+            SigningRule(self.GOVERNANCE_RULE_ID, [ApprovalClause([RoleCount(owner_role_id, governance_required)])],
+                        [POLICY_AMEND]),
+        ]
+        if moderator_role_id is not None:
+            rules.append(SigningRule(self.MEMBERSHIP_RULE_ID,
+                                     [ApprovalClause([RoleCount(moderator_role_id, 1)]),
+                                      ApprovalClause([RoleCount(owner_role_id, roles_required)])],
+                                     list(MEMBERSHIP_ACTIONS)))
+        return rules
 
 
-ROLES_ONE_GOVERNANCE_ALL = OwnershipAgreement("roles-one-governance-all", ONE, ALL)
-ALL_TWO = OwnershipAgreement("all-two", at_least(2), at_least(2))
-ONE_ALONE = OwnershipAgreement("one-alone", ONE, ONE)
-TWO_OF_THREE = OwnershipAgreement("two-of-three", at_least(2), at_least(2))
+AGREEMENT_EVIDENCE_KIND = OwnershipAgreement.EVIDENCE_KIND
+# Roles: one owner. Governance: all owners. The starting agreement.
+ROLES_ONE_GOVERNANCE_ALL = OwnershipAgreement("t5mldasy6an7", ONE, ALL)
+# Everything needs two owners.
+ALL_TWO = OwnershipAgreement("u0g9tw6zabro", at_least(2), at_least(2))
+# Any one owner may do anything.
+ONE_ALONE = OwnershipAgreement("1h147n3qo0gx", ONE, ONE)
+# Two owners for everything; meant for three owners.
+TWO_OF_THREE = OwnershipAgreement("zvwnkzsnj4e7", at_least(2), at_least(2))
 TEMPLATES = [ROLES_ONE_GOVERNANCE_ALL, ALL_TWO, ONE_ALONE, TWO_OF_THREE]
 
 
@@ -260,7 +495,10 @@ def owner_group_policy(
     policy_id: str,
     owners: list[IdentityPublicKeyDescriptor],
     agreement: OwnershipAgreement,
+    owner_role_id: str,
     valid_from: str,
+    moderator_role_id: Optional[str] = None,
+    member_role_id: Optional[str] = None,
     version: int = 1,
     previous_policy_hash: Optional[bytes] = None,
     evidence: Iterable[PolicyEvidenceReference] = (),
@@ -268,7 +506,10 @@ def owner_group_policy(
     moderators: Iterable[IdentityPublicKeyDescriptor] = (),
     admits_members: bool = False,
 ) -> GovernancePolicy:
-    """`GovernancePolicy.ownerGroup`."""
+    """`GovernancePolicy.ownerGroup`. The role ids are the caller's (the
+    definition or the catalogue); no template knows a role by its word. A
+    group that admits members (`admits_members`, or any moderator) needs
+    `moderator_role_id` and `member_role_id`."""
     if not owners:
         raise OrganizationFailure("noOwners")
     seen: set[str] = set()
@@ -282,22 +523,38 @@ def owner_group_policy(
         if moderator.uuid in moderator_ids:
             raise OrganizationFailure("duplicateModerator", moderator.uuid)
         moderator_ids.add(moderator.uuid)
+    membership: Optional[tuple[str, str]] = None
+    if admits_members or moderators:
+        if moderator_role_id is None or member_role_id is None:
+            raise OrganizationFailure("membershipRolesMissing")
+        if moderator_role_id == owner_role_id:
+            raise OrganizationFailure("moderatorRoleIsOwnerRole")
+        membership = (moderator_role_id, member_role_id)
     starts = owner_valid_from or {}
     # An owner who is also a moderator is one member with both roles.
-    members = [OrganizationMember(owner, [OWNER, MODERATOR] if owner.uuid in moderator_ids else [OWNER],
+    members = [OrganizationMember(owner, [owner_role_id, membership[0]]
+                                  if membership and owner.uuid in moderator_ids else [owner_role_id],
                                   starts.get(owner.uuid, valid_from)) for owner in owners]
-    members += [OrganizationMember(moderator, [MODERATOR], starts.get(moderator.uuid, valid_from))
-                for moderator in moderators if moderator.uuid not in seen]
-    return GovernancePolicy(
+    if membership:
+        members += [OrganizationMember(moderator, [membership[0]], starts.get(moderator.uuid, valid_from))
+                    for moderator in moderators if moderator.uuid not in seen]
+    policy = GovernancePolicy(
         policy_id=policy_id,
         version=version,
         previous_policy_hash=previous_policy_hash,
         members=members,
-        rules=agreement.signing_rules(len(owners), admits_members or bool(moderators)),
-        amendment_rule_id=GOVERNANCE_RULE_ID,
+        rules=agreement.signing_rules(len(owners), owner_role_id, membership[0] if membership else None),
+        amendment_rule_id=OwnershipAgreement.GOVERNANCE_RULE_ID,
+        owner_role_id=owner_role_id,
+        member_role_id=membership[1] if membership else None,
         evidence=[PolicyEvidenceReference(AGREEMENT_EVIDENCE_KIND, agreement.template_id), *evidence],
         valid_from=valid_from,
     )
+    try:
+        policy.validate()
+    except GovernancePolicyValidationError as error:
+        raise OrganizationFailure("invalidPolicy", error.code) from error
+    return policy
 
 
 # ---------------------------------------------------------------------------
@@ -374,7 +631,7 @@ class OrganizationApproval(WireModel):
         approver: IdentityPublicKeyDescriptor,
         signer: Signer,
         approved_at: str,
-        role: str = OWNER,
+        role: str,
         decision: str = "approve",
     ) -> "OrganizationApproval":
         approval = cls(proposal.proposal_hash(), approver, role, decision, approved_at)
@@ -426,6 +683,27 @@ def evaluate(policy: GovernancePolicy, bundle: ApprovalBundle, now: float | date
     """`GovernancePolicyEvaluator.evaluate`: the rule and clause that bind the
     organization, or the first reason they do not. Nonce replay and fresh-auth
     evidence verification belong to the vault, not here."""
+    return _evaluate(policy, bundle, now, policy.rules)
+
+
+def evaluate_under_rule(policy: GovernancePolicy, bundle: ApprovalBundle, rule_id: str,
+                        now: float | datetime) -> GovernanceEvaluation:
+    """`evaluate(policy:bundle:underRule:now:)`: the same checks with `rule_id`
+    as the only candidate rule. Used for a policy amendment, which binds only
+    under the rule `amendmentRuleID` names (purpose quorum-per-access)."""
+    return _evaluate(policy, bundle, now, [rule for rule in policy.rules if rule.rule_id == rule_id])
+
+
+def decide(policy: GovernancePolicy, bundle: ApprovalBundle, now: float | datetime) -> GovernanceEvaluation:
+    """`GovernancePolicyEvaluator.decide`: a `policy.amend` under the policy's
+    `amendmentRuleID`, any other action under every rule covering it."""
+    if bundle.proposal.action_class == POLICY_AMEND:
+        return evaluate_under_rule(policy, bundle, policy.amendment_rule_id, now)
+    return evaluate(policy, bundle, now)
+
+
+def _evaluate(policy: GovernancePolicy, bundle: ApprovalBundle, now: float | datetime,
+              rules: list[SigningRule]) -> GovernanceEvaluation:
     moment = _moment(now)
     proposal = bundle.proposal
     if policy.policy_hash() != proposal.policy_hash:
@@ -455,10 +733,7 @@ def evaluate(policy: GovernancePolicy, bundle: ApprovalBundle, now: float | date
             raise OrganizationFailure("rejected", who)
         valid.append((member, approval))
 
-    candidates = [
-        rule for rule in policy.rules
-        if proposal.action_class in rule.action_classes or WILDCARD_ACTION in rule.action_classes
-    ]
+    candidates = [rule for rule in rules if covers(rule, proposal.action_class)]
     if not candidates:
         raise OrganizationFailure("noRuleCoversAction", proposal.action_class)
 
@@ -534,8 +809,9 @@ def _satisfiers(clause: ApprovalClause, roles_by_person: dict[str, set[str]]) ->
 
 
 def bundle_verdict(policy: GovernancePolicy, bundle: ApprovalBundle, now: float | datetime) -> str:
+    """The decision every runtime takes (`decide`), as `met:<rule>:<clause>` or the case name."""
     try:
-        return evaluate(policy, bundle, now).verdict
+        return decide(policy, bundle, now).verdict
     except OrganizationFailure as failure:
         return failure.code
 
@@ -605,6 +881,10 @@ class OrganizationGenesisSeal(WireModel):
             raise OrganizationFailure("initialPolicyHasPredecessor")
         if initial_policy.policy_hash() != self.initial_policy_hash:
             raise OrganizationFailure("policyHashMismatch")
+        try:
+            initial_policy.validate()
+        except GovernancePolicyValidationError as error:
+            raise OrganizationFailure("invalidPolicy", error.code) from error
         owners = initial_policy.owners
         for founder in self.founders:
             if founder not in owners:
@@ -633,21 +913,70 @@ def seal_verdict(seal: OrganizationGenesisSeal, initial_policy: GovernancePolicy
 
 
 def amendment_summary(current: GovernancePolicy, nxt: GovernancePolicy) -> str:
-    """`GovernancePolicyAmendment.summary`: plain Norwegian, from the policies only."""
-    before = {owner.uuid for owner in current.owners}
-    after = {owner.uuid for owner in nxt.owners}
-    added = [owner.display_name or owner.uuid for owner in nxt.owners if owner.uuid not in before]
-    removed = [owner.display_name or owner.uuid for owner in current.owners if owner.uuid not in after]
-    parts = [f"Policy v{current.version} → v{nxt.version}."]
-    if added:
-        parts.append(f"Ny eier: {', '.join(added)}.")
-    if removed:
-        parts.append(f"Fjernet eier: {', '.join(removed)}.")
+    """`GovernancePolicyAmendment.summary`: a language-neutral code
+    (`summary.policy-amend`) naming every change, built from the two policies
+    only. See the Swift doc comment for the arguments."""
+    args: dict[str, Any] = {"from": str(current.version), "to": str(nxt.version)}
+
+    def put(name: str, values: Iterable[str]) -> None:
+        values = sorted(values)
+        if values:
+            args[name] = values
+
+    def grants(policy: GovernancePolicy) -> set[str]:
+        return {f"{role} {member.identity.uuid}" for member in policy.members for role in member.roles}
+
+    before, after = grants(current), grants(nxt)
+    put("granted", after - before)
+    put("withdrawn", before - after)
+
+    current_members: dict[str, OrganizationMember] = {}
+    for member in current.members:
+        current_members.setdefault(member.identity.uuid, member)
+    changed = []
+    for member in nxt.members:
+        old = current_members.get(member.identity.uuid)
+        if old is None or set(old.roles) != set(member.roles):
+            continue
+        if old != member:
+            changed.append(member.identity.uuid)
+    put("membersChanged", changed)
+
+    membership_before = [rule for rule in current.rules if _names_membership(rule)]
+    membership_after = [rule for rule in nxt.rules if _names_membership(rule)]
+    if not membership_before and membership_after:
+        args["membershipRule"] = "added"
+    elif membership_before and not membership_after:
+        args["membershipRule"] = "removed"
+    elif membership_before != membership_after:
+        args["membershipRule"] = "changed"
+
+    rules_before: dict[str, SigningRule] = {}
+    for rule in current.rules:
+        rules_before.setdefault(rule.rule_id, rule)
+    rules_after: dict[str, SigningRule] = {}
+    for rule in nxt.rules:
+        rules_after.setdefault(rule.rule_id, rule)
+    actions: set[str] = set()
+    for rule_id in set(rules_before) | set(rules_after):
+        if rules_before.get(rule_id) != rules_after.get(rule_id):
+            actions.update(rules_before[rule_id].action_classes if rule_id in rules_before else [])
+            actions.update(rules_after[rule_id].action_classes if rule_id in rules_after else [])
+    put("actions", actions)
+
+    if nxt.amendment_rule_id != current.amendment_rule_id:
+        args["amendmentRuleID"] = nxt.amendment_rule_id
+    if nxt.owner_role_id != current.owner_role_id:
+        args["ownerRoleID"] = nxt.owner_role_id
+    if nxt.member_role_id != current.member_role_id:
+        args["memberRoleID"] = nxt.member_role_id or ""
     agreement_before = next((e.reference for e in current.evidence if e.kind == AGREEMENT_EVIDENCE_KIND), None)
     agreement_after = next((e.reference for e in nxt.evidence if e.kind == AGREEMENT_EVIDENCE_KIND), None)
     if agreement_before != agreement_after and agreement_after is not None:
-        parts.append(f"Eierskapsavtale: {agreement_after}.")
-    return " ".join(parts)
+        args["template"] = agreement_after
+    put("rolesAdded", nxt.role_ids - current.role_ids)
+    put("rolesRemoved", current.role_ids - nxt.role_ids)
+    return OrganizationSummary(SUMMARY_POLICY_AMEND, args).encoded()
 
 
 def amendment_proposal(
@@ -701,9 +1030,16 @@ def verify_amendment(current: GovernancePolicy, nxt: GovernancePolicy, bundle: A
     if proposal.payload_hash != nxt.policy_hash():
         raise OrganizationFailure("payloadIsNotTheNewPolicy")
     try:
-        evaluation = evaluate(current, bundle, _decision_time(bundle))
+        nxt.validate()
+    except GovernancePolicyValidationError as error:
+        raise OrganizationFailure("invalidPolicy", error.code) from error
+    # Only under the rule `amendmentRuleID` names: another rule that also
+    # covers `policy.amend` neither adopts a version nor hides the one that does.
+    try:
+        evaluation = evaluate_under_rule(current, bundle, current.amendment_rule_id, _decision_time(bundle))
     except OrganizationFailure as failure:
         raise OrganizationFailure("approvalsRefused", failure.code) from failure
+    # Holds by construction; kept so a change to the evaluator fails closed.
     if evaluation.rule_id != current.amendment_rule_id:
         raise OrganizationFailure("amendmentRuleNotUsed", evaluation.rule_id)
 
@@ -732,17 +1068,16 @@ FIELD_ROLE = "role"
 FIELD_COHORT = "cohort"
 FIELD_VALID_UNTIL = "validUntil"
 FIELD_POLICY_HASH = "policyHash"
-# Only on membership credentials (role `member`): how the group admitted the
-# member. An Agreement condition on it can only be met by a member. The
-# credential never carries the national-ID pseudonym.
+# Only on membership credentials (role: the policy's `member_role_id`): how
+# the group admitted the member. An Agreement condition on it can only be met
+# by a member. The credential never carries the national-ID pseudonym. The
+# member role is an id that means nothing; no code knows it by a word.
 FIELD_ADMITTED_VIA = "admittedVia"
-MEMBER_ROLE = "member"
+# Protocol codes (spm. 11): what a credential carries. A person is shown the
+# label CellBase ships for them (`admitted-via.<value>`).
 ADMITTED_BY_MODERATOR = "moderator"
 ADMITTED_BY_NATIONAL_ID_NO = "national-id:NO"
-ADMISSION_ROUTES = {
-    ADMITTED_BY_MODERATOR: "godtatt av moderator",
-    ADMITTED_BY_NATIONAL_ID_NO: "godtatt med eID (norsk nummer)",
-}
+ADMISSION_ROUTES = (ADMITTED_BY_MODERATOR, ADMITTED_BY_NATIONAL_ID_NO)
 VC_CONTEXT = ["https://www.w3.org/2018/credentials/v1", "https://www.w3.org/2018/credentials/examples/v1"]
 
 
@@ -758,12 +1093,15 @@ def unsigned_role_credential(
     policy_hash: bytes,
     issued_at: float,
     claim_uuid: str,
+    member_role_id: Optional[str],
     admitted_via: Optional[str] = None,
 ) -> VCClaim:
-    """`OrganizationRoleCredential.unsigned`: what the owners approve."""
+    """`OrganizationRoleCredential.unsigned`: what the owners approve.
+    `member_role_id` is the policy's: a credential carries `admittedVia`
+    exactly when its role is that id."""
     import base64
 
-    if (role == MEMBER_ROLE) != (admitted_via is not None):
+    if (member_role_id is not None and role == member_role_id) != (admitted_via is not None):
         raise OrganizationFailure("admittedViaOnlyOnMembership")
     if admitted_via is not None and admitted_via not in ADMISSION_ROUTES:
         raise OrganizationFailure("unknownAdmissionRoute", admitted_via)
@@ -796,21 +1134,36 @@ def role_payload_hash(claim: VCClaim) -> bytes:
 
 
 def role_summary(claim: VCClaim, display_name: str) -> str:
-    """`OrganizationRoleCredential.summary`: what the owner is shown."""
+    """`OrganizationRoleCredential.summary`: a language-neutral code with the
+    credential's ids (`summary.role-issue`). A missing field is "?"."""
     subject = claim.credential_subject
 
     def text(key: str) -> Optional[str]:
         value = subject.get(key)
         return value if isinstance(value, str) else None
 
-    out = f"{display_name} gir rollen «{text(FIELD_ROLE) or '?'}» til {text('id') or '?'}"
-    cohort = text(FIELD_COHORT)
-    if cohort is not None:
-        out += f" i kullet {cohort}"
-    via = text(FIELD_ADMITTED_VIA)
-    if via is not None:
-        out += f" ({ADMISSION_ROUTES.get(via, via)})"
-    return out + f", gyldig til {text(FIELD_VALID_UNTIL) or '?'}."
+    args: dict[str, Any] = {
+        "group": display_name,
+        "holder": text("id") or "?",
+        "role": text(FIELD_ROLE) or "?",
+        "validUntil": text(FIELD_VALID_UNTIL) or "?",
+    }
+    if text(FIELD_COHORT) is not None:
+        args["cohort"] = text(FIELD_COHORT)
+    if text(FIELD_ADMITTED_VIA) is not None:
+        args["admittedVia"] = text(FIELD_ADMITTED_VIA)
+    return OrganizationSummary(SUMMARY_ROLE_ISSUE, args).encoded()
+
+
+def credential_role(claim: VCClaim) -> Optional[str]:
+    value = claim.credential_subject.get(FIELD_ROLE)
+    return value if isinstance(value, str) else None
+
+
+def is_membership(claim: VCClaim, member_role_id: Optional[str]) -> bool:
+    """True for a credential whose role is `member_role_id`; False without one."""
+    role = credential_role(claim)
+    return member_role_id is not None and role is not None and role == member_role_id
 
 
 def _descriptor_from_did(did: str) -> Optional[IdentityPublicKeyDescriptor]:
@@ -875,8 +1228,11 @@ class OrganizationRoleStatusList(WireModel):
         return descriptor is not None and verify_signature(self.signature, self.canonical_payload(), descriptor)
 
     def summary(self, display_name: str, newly_revoked: list[str]) -> str:
-        return (f"{display_name} trekker tilbake {len(newly_revoked)} rolle(r): "
-                f"{', '.join(sorted(newly_revoked))}. Statusliste nr. {self.sequence}.")
+        """A language-neutral code with the ids it revokes (`summary.role-revoke`)."""
+        return OrganizationSummary(SUMMARY_ROLE_REVOKE, {
+            "group": display_name, "count": str(len(newly_revoked)),
+            "credentials": sorted(newly_revoked), "sequence": str(self.sequence),
+        }).encoded()
 
 
 DEFAULT_MAXIMUM_AGE = 600.0
@@ -1014,6 +1370,66 @@ def role_access(
     reasons.sort()
     trusted = not any(reason in HARD_FAILURES for reason in reasons)
     return RoleAccessDecision("trusted" if trusted else "untrusted", reasons)
+
+
+# ---------------------------------------------------------------------------
+# Language-neutral summaries (OrganizationSummaryCode.swift)
+# ---------------------------------------------------------------------------
+#
+# purpose://candidate.informasjonssystemer-gruppeentitet.localized-labels
+# What an approver signs over (`payloadSummary`) is a code with ids and
+# arguments, never a sentence: the canonical JSON of
+# {"args":{name: string | [string]},"code":code}. Names are put in only when
+# it is shown (`group_labels.GroupLabels.render`).
+
+SUMMARY_ROLE_ISSUE = "summary.role-issue"
+SUMMARY_ROLE_REVOKE = "summary.role-revoke"
+SUMMARY_STATUS_LIST_GENESIS = "summary.status-list-genesis"
+SUMMARY_POLICY_AMEND = "summary.policy-amend"
+SUMMARY_CATALOGUE = "summary.catalogue"
+SUMMARY_CATALOGUE_OPEN = "summary.catalogue-open"
+SUMMARY_CODES = (SUMMARY_ROLE_ISSUE, SUMMARY_ROLE_REVOKE, SUMMARY_STATUS_LIST_GENESIS, SUMMARY_POLICY_AMEND,
+                 SUMMARY_CATALOGUE, SUMMARY_CATALOGUE_OPEN)
+
+
+@dataclass(frozen=True)
+class OrganizationSummary:
+    code: str
+    args: dict[str, Any] = field(default_factory=dict)  # name -> str | list[str]
+
+    def encoded(self) -> str:
+        """The string a proposal carries as its `payloadSummary`."""
+        from .canonical import canonical_json
+
+        return canonical_json({"args": dict(self.args), "code": self.code}).decode("utf-8")
+
+    @classmethod
+    def decode(cls, payload_summary: str) -> Optional["OrganizationSummary"]:
+        """The summary, or None for one not of this format or not one of its codes."""
+        import json
+
+        try:
+            obj = json.loads(payload_summary)
+        except ValueError:
+            return None
+        if not isinstance(obj, dict) or not isinstance(obj.get("code"), str) or obj["code"] not in SUMMARY_CODES:
+            return None
+        args = obj.get("args")
+        if not isinstance(args, dict):
+            return None
+        for value in args.values():
+            if not (isinstance(value, str) or (isinstance(value, list) and all(isinstance(v, str) for v in value))):
+                return None
+        summary = cls(obj["code"], args)
+        return summary if summary.encoded() == payload_summary else None
+
+    def text(self, name: str) -> Optional[str]:
+        value = self.args.get(name)
+        return value if isinstance(value, str) else None
+
+    def list(self, name: str) -> list[str]:
+        value = self.args.get(name)
+        return list(value) if isinstance(value, list) else []
 
 
 ORGANIZATION_WIRE_TYPES: dict[str, type[WireModel]] = {

@@ -61,13 +61,14 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from .canonical import canonical_json, canonical_payload
 from .identity_link import did_key, iso8601, parse_iso8601
 from .models import IdentityPublicKeyDescriptor, WireDecodeError, WireModel, _s
+from .localization import is_valid_label_locale
 from .organization import (
-    GOVERNANCE_RULE_ID,
-    ROLES_RULE_ID,
+    GROUP_ID_LENGTH,
     TEMPLATES,
     GovernancePolicy,
     OrganizationFailure,
     OrganizationGenesisSeal,
+    is_valid_group_id,
     owner_group_policy,
 )
 from .verify import Signer, verify_signature
@@ -414,21 +415,18 @@ _O, _N = SURFACE_OWNER, SURFACE_NEW_ROLE
 # In Swift's declaration order (`GroupMessageCode.allCases`).
 MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("key.note.software", "Test key: the group key is held in software on this node."),
-    _m("agreement.template.roles-one-governance-all", "Roles: one owner · Governance: all owners"),
-    _m("agreement.template.all-two", "Everything needs two owners"),
-    _m("agreement.template.one-alone", "One owner alone for everything"),
-    _m("agreement.template.two-of-three", "Two of three owners for everything"),
     _m("requires.one", "one owner"),
     _m("requires.two", "two owners"),
     _m("requires.three", "three owners"),
     _m("requires.count", "{count} owners", "count"),
     _m("requires.all", "all owners"),
     _m("requires.unknown", "unknown"),
+    _m("requires.moderator-one", "one moderator"),
+    _m("requires.moderator-count", "{count} moderators", "count"),
+    _m("requires.both", "{first} and {second}", "first", "second"),
+    _m("requires.either", "{first}, or {second}", "first", "second"),
     _m("policy.label", "Policy v{version} · since {date}", "version", "date"),
     _m("owner.since", "owner since {date}", "date"),
-    _m("action.role", "Give or revoke a role"),
-    _m("action.owner", "Add or remove an owner"),
-    _m("action.agreement", "Change the ownership agreement"),
     _m("role.valid-until", "valid until {date}", "date"),
     _m("role.given-by", "given by {names}", "names"),
     _m("identity.short", "identity …{suffix}", "suffix"),
@@ -444,11 +442,9 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("proposal.title.policy-amend-version", "Change policy (v{version})", "version"),
     _m("proposal.title.role-catalogue", "Change role catalogue"),
     _m("proposal.expires", "Expires {date}.", "date"),
-    _m("proposal.rule", 'Rule "{rule}" needs {requires}. {approved} approved.', "rule", "requires", "approved"),
-    _m("rule.roles", "roles"),
-    _m("rule.governance", "governance"),
-    _m("catalogue.summary", "Role catalogue: {roles}", "roles"),
-    _m("catalogue.summary-open", "Role catalogue: any role"),
+    # {rule} is the name of the proposal's action class, from the labels
+    # CellBase ships; a rule id is never shown.
+    _m("proposal.rule", "{rule}: needs {requires}. {approved} approved.", "rule", "requires", "approved"),
     _m("journal.created", "Proposal: {summary}", "summary"),
     _m("journal.approved", "Approved by {actor}: {summary}", "actor", "summary"),
     _m("journal.rejected", "Rejected by {actor}: {summary}", "actor", "summary"),
@@ -461,7 +457,7 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("new-role.preview-cohort",
        "{group} confirms that {who} is {role} in the cohort {cohort}, valid until {date}. The credential can be revoked.",
        "group", "who", "role", "cohort", "date"),
-    _m("new-role.rule", 'Rule "{rule}" needs {requires}. You approve with a passkey, and the vault signs.',
+    _m("new-role.rule", "{rule}: needs {requires}. You approve with a passkey, and the vault signs.",
        "rule", "requires"),
     _m("format.date", "yyyy-MM-dd"),
     _m("format.day-month", "MM-dd"),
@@ -620,10 +616,6 @@ class GroupMessageTable:
             out.append(values.get(value, "") if kind == "placeholder" else value)
         return "".join(out)
 
-    def rule_name(self, rule_id: str) -> str:
-        code = {ROLES_RULE_ID: "rule.roles", GOVERNANCE_RULE_ID: "rule.governance"}.get(rule_id)
-        return self.sentence(code) if code else rule_id
-
     def to_wire(self) -> dict[str, str]:
         return dict(self.sentences)
 
@@ -631,18 +623,15 @@ class GroupMessageTable:
 NEUTRAL_ENGLISH = GroupMessageTable()
 
 
-def template_message_code(template_id: str) -> Optional[str]:
-    code = "agreement.template." + template_id
-    return code if code in MESSAGE_CODE_BY_NAME else None
-
-
 # ---------------------------------------------------------------------------
 # Role catalogue
 # ---------------------------------------------------------------------------
 
 MAXIMUM_ROLES = 64
-MAXIMUM_ROLE_ID_LENGTH = 64
+MAXIMUM_ROLE_ID_LENGTH = GROUP_ID_LENGTH
 MAXIMUM_ROLE_LABEL_LENGTH = 120
+# Languages one role may be labelled in.
+MAXIMUM_LABELS_PER_ROLE = 16
 
 
 class GroupDefinitionError(ValueError):
@@ -655,22 +644,28 @@ class GroupDefinitionError(ValueError):
 
 
 def is_valid_role_id(role_id: str) -> bool:
-    return (bool(role_id) and text_length(role_id) <= MAXIMUM_ROLE_ID_LENGTH
-            and role_id == trim(role_id) and not has_unprintable(role_id))
+    """A role id is a group identifier, checked as given: nothing is trimmed."""
+    return is_valid_group_id(role_id)
 
 
 @dataclass(frozen=True)
 class GroupRole:
-    id: str
-    label: str
+    """One role a group gives. The id means nothing; the labels, one per
+    language, are only for recognising it (iteration 6, localized-labels)."""
 
-    def to_wire(self) -> dict[str, str]:
-        return {"id": self.id, "label": self.label}
+    id: str
+    labels: Mapping[str, str]
+
+    def __hash__(self) -> int:
+        return hash((self.id, tuple(sorted(self.labels.items()))))
+
+    def to_wire(self) -> dict[str, Any]:
+        return {"id": self.id, "labels": dict(self.labels)}
 
 
 @dataclass(frozen=True)
 class GroupRoleCatalogue:
-    """`{"mode":"closed","roles":[..]}` or `{"mode":"open"}`."""
+    """`{"mode":"closed","roles":[{"id":..,"labels":{..}}]}` or `{"mode":"open"}`."""
 
     roles: Optional[tuple[GroupRole, ...]] = None  # None is open
 
@@ -683,18 +678,37 @@ class GroupRoleCatalogue:
             return is_valid_role_id(role_id)
         return any(role.id == role_id for role in self.roles)
 
+    def role(self, role_id: str) -> Optional[GroupRole]:
+        """The role with this id, when the catalogue is closed and lists it."""
+        if self.roles is None:
+            return None
+        return next((role for role in self.roles if role.id == role_id), None)
+
     def validate(self) -> None:
+        """Every id well formed and used once; every role labelled at least
+        once, each under a language tag and showable; no two roles with the
+        same label in one language, compared as display names are."""
         if self.roles is None:
             return
         if len(self.roles) > MAXIMUM_ROLES:
             raise GroupDefinitionError("invalid_role_catalogue")
         seen: set[str] = set()
+        labels_seen: dict[str, set[str]] = {}
         for role in self.roles:
-            if (not is_valid_role_id(role.id) or role.id in seen or not trim(role.label)
-                    or text_length(role.label) > MAXIMUM_ROLE_LABEL_LENGTH
-                    or has_unprintable_in_display_text(role.label)):
+            if (not is_valid_role_id(role.id) or role.id in seen or not role.labels
+                    or len(role.labels) > MAXIMUM_LABELS_PER_ROLE):
                 raise GroupDefinitionError("invalid_role_catalogue")
             seen.add(role.id)
+            for locale, label in role.labels.items():
+                folded = fold_display_name(label)
+                if (not is_valid_label_locale(locale) or label != trim(label) or not label
+                        or text_length(label) > MAXIMUM_ROLE_LABEL_LENGTH
+                        or has_unprintable_in_display_text(label) or not folded):
+                    raise GroupDefinitionError("invalid_role_catalogue")
+                seen_here = labels_seen.setdefault(locale, set())
+                if folded in seen_here:
+                    raise GroupDefinitionError("duplicate_role_label")
+                seen_here.add(folded)
 
     def to_wire(self) -> dict[str, Any]:
         if self.roles is None:
@@ -715,7 +729,7 @@ class GroupRoleCatalogue:
         try:
             catalogue.validate()
         except GroupDefinitionError as error:
-            raise WireDecodeError("invalid_role_catalogue") from error
+            raise WireDecodeError(error.reason_code) from error
         return catalogue
 
 
@@ -727,9 +741,11 @@ def _roles(value: Any) -> tuple[GroupRole, ...]:
         raise WireDecodeError("roles: expected list")
     roles = []
     for item in value:
-        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not isinstance(item.get("label"), str):
-            raise WireDecodeError("role: expected id and label")
-        roles.append(GroupRole(item["id"], item["label"]))
+        labels = item.get("labels") if isinstance(item, dict) else None
+        if (not isinstance(item, dict) or not isinstance(item.get("id"), str) or not isinstance(labels, dict)
+                or not all(isinstance(text, str) for text in labels.values())):
+            raise WireDecodeError("role: expected id and labels")
+        roles.append(GroupRole(item["id"], dict(labels)))
     return tuple(roles)
 
 
@@ -752,13 +768,16 @@ TRUST_NODE_LEDGER = "nodeLedger"
 
 _FILE_KEYS = frozenset({
     "anchorID", "names", "displayName", "credentialType", "founders", "custodianKey", "cellOwnerKey",
-    "ownershipTemplateID", "sealedAt", "timeZoneID", "initialRoles", "purposePrefix", "keyCustody",
-    "messages", "genesisOpenUntil",
+    "ownershipTemplateID", "ownerRoleID", "sealedAt", "timeZoneID", "initialRoles", "purposePrefix",
+    "keyCustody", "messages", "locale", "genesisOpenUntil",
 })
 _DESCRIPTOR_KEYS = frozenset({"uuid", "displayName", "publicKey", "algorithm", "curveType"})
 _NAMES_KEYS = frozenset({"group", "vault"})
 _CATALOGUE_KEYS = frozenset({"mode", "roles"})
-_ROLE_KEYS = frozenset({"id", "label"})
+_ROLE_KEYS = frozenset({"id", "labels"})
+# The language CellBase's own table is written in, and what a group that names
+# no language is shown in.
+NEUTRAL_LOCALE = "en-US"
 
 
 def parse_date(text: str) -> Optional[datetime]:
@@ -822,6 +841,7 @@ class GroupDefinition:
     display_name: str
     credential_type: str
     ownership_template_id: str
+    owner_role_id: str
     sealed_at: str
     time_zone_id: str
     initial_roles: GroupRoleCatalogue
@@ -831,8 +851,14 @@ class GroupDefinition:
     cell_owner_key: IdentityPublicKeyDescriptor
     key_custody: str
     messages: GroupMessageTable = NEUTRAL_ENGLISH
+    locale: Optional[str] = None
     trust: str = TRUST_PINNED
     genesis_open_until: Optional[str] = None
+
+    @property
+    def display_locale(self) -> str:
+        """The language labels are shown in: `locale`, or en-US."""
+        return self.locale if self.locale is not None else NEUTRAL_LOCALE
 
     @classmethod
     def validating(
@@ -842,6 +868,7 @@ class GroupDefinition:
         display_name: str,
         credential_type: str,
         ownership_template_id: str,
+        owner_role_id: str,
         sealed_at: str,
         time_zone_id: str,
         initial_roles: GroupRoleCatalogue,
@@ -852,6 +879,7 @@ class GroupDefinition:
         key_custody: str,
         names: Optional[GroupNames] = None,
         messages: GroupMessageTable = NEUTRAL_ENGLISH,
+        locale: Optional[str] = None,
         trust: str = TRUST_PINNED,
         genesis_open_until: Optional[str] = None,
     ) -> "GroupDefinition":
@@ -873,6 +901,10 @@ class GroupDefinition:
                 or not _is_token(purpose_prefix, MAXIMUM_PURPOSE_PREFIX_LENGTH)):
             raise GroupDefinitionError("invalid_purpose_prefix")
         initial_roles.validate()
+        if locale is not None and not is_valid_label_locale(locale):
+            raise GroupDefinitionError("invalid_locale")
+        if not is_valid_group_id(owner_role_id):
+            raise GroupDefinitionError("invalid_owner_role_id")
         agreement = _template(ownership_template_id)
         if agreement is None:
             raise GroupDefinitionError("unknown_ownership_template", ownership_template_id)
@@ -899,15 +931,16 @@ class GroupDefinition:
                 raise GroupDefinitionError("founder_is_group_identity", group_key.uuid)
         if founders:
             try:
-                agreement.signing_rules(len(founders))
+                agreement.signing_rules(len(founders), owner_role_id)
             except OrganizationFailure as error:
                 raise GroupDefinitionError("ownership_template_unmet") from error
         return cls(
             anchor=anchor, names=names or GroupNames.derived_from(anchor), display_name=display_name,
-            credential_type=credential_type, ownership_template_id=ownership_template_id, sealed_at=sealed_at,
+            credential_type=credential_type, ownership_template_id=ownership_template_id,
+            owner_role_id=owner_role_id, sealed_at=sealed_at,
             time_zone_id=time_zone_id, initial_roles=initial_roles, purpose_prefix=purpose_prefix,
             founders=founders, custodian_key=custodian_key, cell_owner_key=cell_owner_key,
-            key_custody=key_custody, messages=messages, trust=trust,
+            key_custody=key_custody, messages=messages, locale=locale, trust=trust,
             genesis_open_until=genesis_open_until if trust == TRUST_PINNED else None,
         )
 
@@ -918,10 +951,10 @@ class GroupDefinition:
         return dict(
             anchor=self.anchor, names=self.names, display_name=self.display_name,
             credential_type=self.credential_type, ownership_template_id=self.ownership_template_id,
-            sealed_at=self.sealed_at, time_zone_id=self.time_zone_id, initial_roles=self.initial_roles,
+            owner_role_id=self.owner_role_id, sealed_at=self.sealed_at, time_zone_id=self.time_zone_id, initial_roles=self.initial_roles,
             purpose_prefix=self.purpose_prefix, founders=self.founders, custodian_key=self.custodian_key,
             cell_owner_key=self.cell_owner_key, key_custody=self.key_custody, messages=self.messages,
-            trust=self.trust, genesis_open_until=self.genesis_open_until,
+            locale=self.locale, trust=self.trust, genesis_open_until=self.genesis_open_until,
         )
 
     # -- file format --------------------------------------------------------
@@ -946,6 +979,7 @@ class GroupDefinition:
             "custodianKey": self.custodian_key.to_wire(),
             "cellOwnerKey": self.cell_owner_key.to_wire(),
             "ownershipTemplateID": self.ownership_template_id,
+            "ownerRoleID": self.owner_role_id,
             "sealedAt": self.sealed_at,
             "timeZoneID": self.time_zone_id,
             "initialRoles": self.initial_roles.to_wire(),
@@ -953,6 +987,8 @@ class GroupDefinition:
             "keyCustody": self.key_custody,
             "messages": self.messages.to_wire(),
         }
+        if self.locale is not None:
+            obj["locale"] = self.locale
         if self.trust == TRUST_PINNED and self.genesis_open_until is not None:
             obj["genesisOpenUntil"] = self.genesis_open_until
         return obj
@@ -969,7 +1005,7 @@ class GroupDefinition:
         if agreement is None:
             raise GroupDefinitionError("unknown_ownership_template", self.ownership_template_id)
         return owner_group_policy(policy_id=self.anchor.id, owners=list(self.founders), agreement=agreement,
-                                  valid_from=self.sealed_at)
+                                  owner_role_id=self.owner_role_id, valid_from=self.sealed_at)
 
     def unsigned_seal(self) -> OrganizationGenesisSeal:
         return OrganizationGenesisSeal(
@@ -991,6 +1027,7 @@ class GroupDefinition:
             "custodianKey": self.custodian_key.to_wire(),
             "cellOwnerKey": self.cell_owner_key.to_wire(),
             "ownershipTemplateID": self.ownership_template_id,
+            "ownerRoleID": self.owner_role_id,
             "sealedAt": self.sealed_at,
             "timeZoneID": self.time_zone_id,
             "purposePrefix": self.purpose_prefix,
@@ -1135,6 +1172,7 @@ def _decode_definition(data: bytes, recorded: bool) -> GroupDefinition:
     custodian_key = _descriptor(top.get("custodianKey"), "custodianKey")
     cell_owner_key = _descriptor(top.get("cellOwnerKey"), "cellOwnerKey")
     ownership_template_id = _string(top, "ownershipTemplateID")
+    owner_role_id = _string(top, "ownerRoleID")
     sealed_at = _string(top, "sealedAt")
     time_zone_id = _string(top, "timeZoneID")
     raw_catalogue = top.get("initialRoles")
@@ -1152,6 +1190,7 @@ def _decode_definition(data: bytes, recorded: bool) -> GroupDefinition:
     if raw_messages is not None and not (isinstance(raw_messages, dict)
                                          and all(isinstance(v, str) for v in raw_messages.values())):
         raise GroupDefinitionError("undecodable", "messages")
+    locale = _string(top, "locale", optional=True)
     genesis_open_until = _string(top, "genesisOpenUntil", optional=True)
 
     if not GroupAnchor.is_valid(anchor_id):
@@ -1178,7 +1217,8 @@ def _decode_definition(data: bytes, recorded: bool) -> GroupDefinition:
         raise GroupDefinitionError("invalid_messages", error.reason_code) from error
     return GroupDefinition.validating(
         anchor=anchor, names=names, display_name=display_name, credential_type=credential_type,  # type: ignore[arg-type]
-        ownership_template_id=ownership_template_id, sealed_at=sealed_at, time_zone_id=time_zone_id,  # type: ignore[arg-type]
+        ownership_template_id=ownership_template_id, owner_role_id=owner_role_id,  # type: ignore[arg-type]
+        sealed_at=sealed_at, time_zone_id=time_zone_id, locale=locale,  # type: ignore[arg-type]
         initial_roles=catalogue, purpose_prefix=purpose_prefix, founders=founders,  # type: ignore[arg-type]
         custodian_key=custodian_key, cell_owner_key=cell_owner_key, key_custody=key_custody,  # type: ignore[arg-type]
         messages=messages, trust=TRUST_NODE_LEDGER if recorded else TRUST_PINNED,
@@ -1990,8 +2030,8 @@ def receipt_verdict(receipt: GroupFoundingReceipt, records: list[GroupLedgerReco
 # ---------------------------------------------------------------------------
 
 GROUP_ROLE_CONDITION_TYPE = "groupRole"
-ROLE_CONDITION_FAULTS = ("invalid_anchor", "issuer_not_did_key", "role_missing", "keypath_not_requesters",
-                         "trust_context_missing")
+ROLE_CONDITION_FAULTS = ("invalid_anchor", "issuer_not_did_key", "role_missing", "role_invalid",
+                         "keypath_not_requesters", "trust_context_missing")
 _DID_KEY_PREFIX = "did:key:"
 _IDENTITY_PREFIX = "identity."
 
@@ -2068,8 +2108,11 @@ class GroupRoleCondition(WireModel):
         if (not _has_character_prefix(self.issuer_did, _DID_KEY_PREFIX)
                 or len(self.issuer_did) <= len(_DID_KEY_PREFIX)):
             return "issuer_not_did_key"
-        if not trim(self.role):
+        if not self.role:
             return "role_missing"
+        # The id as given, not trimmed: a role is a group identifier.
+        if not is_valid_group_id(self.role):
+            return "role_invalid"
         if self.credential_path is None:
             return "keypath_not_requesters"
         if not trim(self.trust_context_id):
@@ -2351,6 +2394,59 @@ def group_contract(table_sha256_hex: Optional[str] = None) -> dict[str, Any]:
         "ledger": ledger_contract(),
         "directory": directory_contract(),
     }
+
+
+# ---------------------------------------------------------------------------
+# The membership cell (iteration 6, access-in-agreement; GroupMembershipContract)
+# ---------------------------------------------------------------------------
+#
+# Moderators admit and remove members through a cell of their own, with its
+# own Agreement template. Its one condition: a member of the policy in force
+# holding a role a rule naming membership.admit or membership.revoke requires,
+# matched on uuid, key, algorithm and curve, in a policy that names its member
+# role (`GovernancePolicy.membership_cell_member`). The group cell is still for
+# owners only (`GovernancePolicy.owner_member`); its contract is unchanged.
+
+MEMBERSHIP_CELL_LABEL = "membership"
+MEMBERSHIP_ADMISSION_KEY = "admission.admitted"
+MEMBERSHIP_OPEN_KEYS = (MEMBERSHIP_ADMISSION_KEY,)
+MEMBERSHIP_READ_KEYS = ("proposals.mine",)
+MEMBERSHIP_WRITE_KEYS = ("admit.propose", "revoke.propose", "proposal.challenge", "proposal.approve",
+                         "proposal.reject")
+MEMBERSHIP_PURPOSE_NAMES = ("access-in-agreement",)
+MEMBERSHIP_CELL_NAME_SUFFIX = "-membership"
+ADMISSION_CONDITION_KEYPATH = "target.admission.admitted"
+
+
+def membership_contract() -> dict[str, Any]:
+    """The `membership` and `group` parts of `group.membership-contract`."""
+    from .organization import MEMBERSHIP_CELL_ACTION_CLASSES
+
+    condition = [{"keypath": ADMISSION_CONDITION_KEYPATH, "expectedValue": True}]
+    return {
+        "membership": {
+            "label": MEMBERSHIP_CELL_LABEL,
+            "open": list(MEMBERSHIP_OPEN_KEYS),
+            "read": list(MEMBERSHIP_READ_KEYS),
+            "write": list(MEMBERSHIP_WRITE_KEYS),
+            "readPermission": "r---",
+            "writePermission": "-w--",
+            "purposeNames": list(MEMBERSHIP_PURPOSE_NAMES),
+            "actionClasses": list(MEMBERSHIP_CELL_ACTION_CLASSES),
+            "cellNameSuffix": MEMBERSHIP_CELL_NAME_SUFFIX,
+            "template": {"admission": "automaticWhenConditionsMet", "conditions": condition},
+        },
+        "group": {"label": GROUP_CELL_LABEL, "conditions": condition},
+    }
+
+
+def membership_cell_admits(policy: GovernancePolicy, presented: IdentityPublicKeyDescriptor) -> bool:
+    return policy.membership_cell_member(presented) is not None
+
+
+def group_cell_admits(policy: GovernancePolicy, presented: IdentityPublicKeyDescriptor) -> bool:
+    """The group cell's condition in a ready group: a member holding the owner role."""
+    return policy.owner_member(presented) is not None
 
 
 __all__ = [name for name in dir() if not name.startswith("_")]
