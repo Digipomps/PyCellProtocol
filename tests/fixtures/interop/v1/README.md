@@ -213,6 +213,12 @@ Rules another implementation must match:
   `textRules.limits.keyNoteLetters` alphabetic scalars. A date pattern holds
   only `dMy.-/` and space (with `Hm:` for `format.day-month-time`); a
   separator is 1 to 8 scalars and may be white space.
+- A code the group does not word is said in `neutralEnglish`, except
+  `new-role.valid-until.placeholder` (`unwordedIsLowercased`: the group's
+  date pattern in lower case) and a code with `unwordedFallsBackTo`, which,
+  when the group words that other code, is said with the group's pattern for
+  it (`requires.all-only-you` → `requires.all`,
+  `proposal.rule.none-approved` → `proposal.rule`, with `{approved}` 0).
 - The approval challenge binds the nonce the group cell issued. A nonce is
   32 random bytes, used once, valid at most 120 seconds and kept in memory
   only. One approver holds at most 16 at a time; asking for one more drops

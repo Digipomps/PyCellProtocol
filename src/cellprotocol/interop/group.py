@@ -391,7 +391,17 @@ class MessageCode:
     def required_placeholders(self) -> frozenset[str]:
         if self.code in ("new-role.preview", "new-role.preview-cohort", "owner.title", "new-role.title"):
             return self.placeholders - {"group"}
+        # The action class's name may be left off a proposal's rule line: the
+        # proposal's title stands over it.
+        if self.code in ("proposal.rule", "proposal.rule.none-approved"):
+            return self.placeholders - {"rule"}
         return self.placeholders
+
+    @property
+    def unworded_falls_back_to(self) -> Optional[str]:
+        """The code whose words a group's table uses for this one when it
+        words that and not this (Swift `unwordedFallsBackTo`)."""
+        return UNWORDED_FALLS_BACK_TO.get(self.code)
 
     @property
     def is_date_pattern(self) -> bool:
@@ -420,6 +430,9 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("requires.three", "three owners"),
     _m("requires.count", "{count} owners", "count"),
     _m("requires.all", "all owners"),
+    # requires.all on a proposal's rule line when the group has one owner and
+    # that owner is the reader.
+    _m("requires.all-only-you", "all owners, which is only you now"),
     _m("requires.unknown", "unknown"),
     _m("requires.moderator-one", "one moderator"),
     _m("requires.moderator-count", "{count} moderators", "count"),
@@ -445,6 +458,7 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     # {rule} is the name of the proposal's action class, from the labels
     # CellBase ships; a rule id is never shown.
     _m("proposal.rule", "{rule}: needs {requires}. {approved} approved.", "rule", "requires", "approved"),
+    _m("proposal.rule.none-approved", "{rule}: needs {requires}. Nobody has approved yet.", "rule", "requires"),
     _m("journal.created", "Proposal: {summary}", "summary"),
     _m("journal.approved", "Approved by {actor}: {summary}", "actor", "summary"),
     _m("journal.rejected", "Rejected by {actor}: {summary}", "actor", "summary"),
@@ -496,6 +510,10 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
 )
 MESSAGE_CODE_BY_NAME = {code.code: code for code in MESSAGE_CODES}
 NEW_ROLE_VALID_UNTIL_PLACEHOLDER = "new-role.valid-until.placeholder"
+UNWORDED_FALLS_BACK_TO: dict[str, str] = {
+    "requires.all-only-you": "requires.all",
+    "proposal.rule.none-approved": "proposal.rule",
+}
 DATE_FORMAT = "format.date"
 
 MAXIMUM_SENTENCE_LENGTH = 400
@@ -607,6 +625,9 @@ class GroupMessageTable:
             return self.sentences[code]
         if code == NEW_ROLE_VALID_UNTIL_PLACEHOLDER:
             return self.pattern(DATE_FORMAT).lower()
+        wider = UNWORDED_FALLS_BACK_TO.get(code)
+        if wider is not None and wider in self.sentences:
+            return self.pattern(wider)
         return MESSAGE_CODE_BY_NAME[code].neutral_english
 
     def sentence(self, code: str, values: Optional[Mapping[str, str]] = None) -> str:
@@ -2355,6 +2376,8 @@ def group_contract(table_sha256_hex: Optional[str] = None) -> dict[str, Any]:
             entry["surface"] = code.surface
         if code.code == NEW_ROLE_VALID_UNTIL_PLACEHOLDER:
             entry["unwordedIsLowercased"] = DATE_FORMAT
+        if code.unworded_falls_back_to is not None:
+            entry["unwordedFallsBackTo"] = code.unworded_falls_back_to
         message_codes[code.code] = entry
     return {
         "group": {

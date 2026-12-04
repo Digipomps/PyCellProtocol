@@ -406,6 +406,37 @@ def test_a_recorded_definition_has_no_genesis_window():
     assert refused.value.reason_code == "genesis_window_not_allowed"
 
 
+def test_the_proposal_rule_line_of_the_approved_v2_image():
+    # gruppe-forslag-*-v2.png: «Krever alle eiere, det er bare deg nå. Ingen har godkjent ennå.»
+    worded = g.GroupMessageTable.validating({
+        "requires.all": "alle eiere",
+        "requires.all-only-you": "alle eiere, det er bare deg nå",
+        "proposal.rule": "Krever {requires}. {approved} har godkjent.",
+        "proposal.rule.none-approved": "Krever {requires}. Ingen har godkjent ennå.",
+    })
+    assert worded.sentence("proposal.rule.none-approved", {"requires": worded.sentence("requires.all-only-you")}) == \
+        "Krever alle eiere, det er bare deg nå. Ingen har godkjent ennå."
+    assert worded.sentence("proposal.rule", {"requires": "alle eiere", "approved": "1"}) == "Krever alle eiere. 1 har godkjent."
+    # A group worded before the two codes keeps its own words for them.
+    older = g.GroupMessageTable.validating({
+        "requires.all": "alle eiere",
+        "proposal.rule": "{rule}: krever {requires}. {approved} har godkjent.",
+    })
+    assert older.sentence("requires.all-only-you") == "alle eiere"
+    assert older.sentence("proposal.rule.none-approved", {"rule": "R", "requires": "én eier", "approved": "0"}) == \
+        "R: krever én eier. 0 har godkjent."
+    assert g.NEUTRAL_ENGLISH.sentence("proposal.rule.none-approved", {
+        "rule": "Change policy or owners", "requires": g.NEUTRAL_ENGLISH.sentence("requires.all-only-you")}) == \
+        "Change policy or owners: needs all owners, which is only you now. Nobody has approved yet."
+    for sentences, reason in (({"proposal.rule": "{rule}: {approved} approved."}, "missing_placeholder"),
+                              ({"proposal.rule.none-approved": "{rule}: nobody yet."}, "missing_placeholder"),
+                              ({"proposal.rule.none-approved": "Needs {requires}. {approved}."}, "unknown_placeholder")):
+        with pytest.raises(g.GroupMessageTableError) as refused:
+            g.GroupMessageTable.validating(sentences)
+        assert refused.value.reason_code == reason
+    g.GroupMessageTable.validating({"proposal.rule": "Needs {requires}. {approved} approved."})
+
+
 def test_message_table_renders_like_swift():
     table = _swift_definition().messages
     # {rule} is the action class's name from the labels CellBase ships, never a rule id.
