@@ -197,6 +197,24 @@
         }
       }
     },
+    "identity.named": {
+      "arguments": {
+        "name": "string",
+        "suffix": "string"
+      },
+      "context": "An identity the group has a name for, where an approver must know which identity it is: the name and the last four characters of its id.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{name} (identity …{suffix})"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{name} (identitet …{suffix})"
+        }
+      }
+    },
     "identity.short": {
       "arguments": {
         "suffix": "string"
@@ -376,6 +394,21 @@
         "nb-NO": {
           "state": "approved",
           "value": "«{role}» for {holder}"
+        }
+      }
+    },
+    "summary.intro": {
+      "arguments": {},
+      "context": "Said before a summary the vault made when it is shown for approval, in the language it is shown in.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "The summary the vault made, shown in English:"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Sammendraget hvelvet har laget, vist på norsk:"
         }
       }
     },
@@ -586,6 +619,43 @@
         }
       }
     },
+    "summary.policy.role-granted-from": {
+      "arguments": {
+        "date": "string",
+        "names": "string",
+        "role": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown. Covers owners and moderators; the date is when the proposed policy says they have the role from.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{names} gets the role “{role}” from {date}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{names} får rollen «{role}» fra {date}."
+        }
+      }
+    },
+    "summary.policy.role-granted-today": {
+      "arguments": {
+        "names": "string",
+        "role": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown. Covers owners and moderators, when the proposed policy says they have the role from the day it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{names} gets the role “{role}” from today."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{names} får rollen «{role}» fra i dag."
+        }
+      }
+    },
     "summary.policy.role-withdrawn": {
       "arguments": {
         "names": "string",
@@ -737,16 +807,35 @@
         "group": "string",
         "sequence": "string"
       },
-      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown. More than one credential.",
       "format": "icu-mf1",
       "translations": {
         "en-US": {
           "state": "approved",
-          "value": "{group} revokes {count} role(s): {credentials}. Status list no. {sequence}."
+          "value": "{group} revokes {count} roles: {credentials}. Status list no. {sequence}."
         },
         "nb-NO": {
           "state": "approved",
-          "value": "{group} trekker tilbake {count} rolle(r): {credentials}. Statusliste nr. {sequence}."
+          "value": "{group} trekker tilbake {count} roller: {credentials}. Statusliste nr. {sequence}."
+        }
+      }
+    },
+    "summary.role-revoke-one": {
+      "arguments": {
+        "credentials": "string",
+        "group": "string",
+        "sequence": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown. Exactly one credential.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{group} revokes the role {credentials}. Status list no. {sequence}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{group} trekker tilbake rollen {credentials}. Statusliste nr. {sequence}."
         }
       }
     },

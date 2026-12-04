@@ -1244,6 +1244,24 @@
       "type" : "GroupSummaryText"
     },
     {
+      "file" : "group.summary-text.role-revoke.one.json",
+      "flow" : "group",
+      "id" : "group.summary-text.role-revoke.one",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.policy-amend.today.json",
+      "flow" : "group",
+      "id" : "group.summary-text.policy-amend.today",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.policy-amend.journal.json",
+      "flow" : "group",
+      "id" : "group.summary-text.policy-amend.journal",
+      "type" : "GroupSummaryText"
+    },
+    {
       "file" : "group.summary-text.catalogue-relabel.json",
       "flow" : "group",
       "id" : "group.summary-text.catalogue-relabel",

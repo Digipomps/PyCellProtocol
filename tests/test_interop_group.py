@@ -209,6 +209,8 @@ def _summary_context(obj) -> gl.GroupSummaryContext:
         time_zone_id=obj["timeZoneID"],
         previous_catalogue=(g.GroupRoleCatalogue.from_wire(obj["previousCatalogue"])
                             if "previousCatalogue" in obj else None),
+        now=obj.get("now"),
+        journal=bool(obj.get("journal", False)),
     )
 
 

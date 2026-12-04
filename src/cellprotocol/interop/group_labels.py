@@ -80,6 +80,13 @@ class GroupSummaryContext:
     # For a catalogue proposal: the catalogue in force, so that a role that
     # keeps its id and changes its label is said to change.
     previous_catalogue: Optional[GroupRoleCatalogue] = None
+    # When it is shown (ISO 8601), so that a date that is today is said as
+    # today. None: every date is said as a date.
+    now: Optional[str] = None
+    # For a line in the group's journal rather than for an approver: names
+    # without their identity suffix, no dates on what an amendment grants,
+    # and no line saying which version becomes which.
+    journal: bool = False
 
 
 @dataclass(frozen=True)
@@ -258,9 +265,15 @@ class GroupLabels:
         text = self.placeholder("role.unknown", role_id, locale, [])
         return GroupLabel(text, GroupLabelGap("role", role_id, locale, None))
 
-    def identity_name(self, id: str, names: Mapping[str, str], locale: str, gaps: list) -> str:
+    def identity_name(self, id: str, names: Mapping[str, str], locale: str, gaps: list,
+                      with_suffix: bool = False) -> str:
+        """An identity as named in `names`, or by the last four characters of
+        its id. With `with_suffix`, a named identity is said with the last four
+        characters of its id too (Swift `identityName(withSuffix:)`)."""
         name = names.get(id)
         if name:
+            if with_suffix:
+                return self.sentence("identity.named", {"name": name, "suffix": id[-4:]}, locale, gaps)
             return name
         return self.sentence("identity.short", {"suffix": id[-4:]}, locale, gaps)
 
@@ -290,7 +303,7 @@ class GroupLabels:
             return found.text
 
         def name(id: str) -> str:
-            return self.identity_name(id, context.names, locale, gaps)
+            return self.identity_name(id, context.names, locale, gaps, with_suffix=not context.journal)
 
         def say(key: str, values: Mapping[str, str]) -> None:
             parts.append(self.sentence(key, values, locale, gaps))
@@ -325,7 +338,8 @@ class GroupLabels:
                                                      locale, gaps))
                 else:
                     credentials.append(self.sentence("credential.short", {"suffix": id[-4:]}, locale, gaps))
-            say("summary.role-revoke", {
+            # One credential is said as the role it was; more as a count.
+            say("summary.role-revoke-one" if summary.text("count") == "1" else "summary.role-revoke", {
                 "group": summary.text("group") or "?",
                 "count": summary.text("count") or "?",
                 "credentials": separator.join(credentials),
@@ -334,7 +348,10 @@ class GroupLabels:
         elif code == "summary.status-list-genesis":
             say("summary.status-list-genesis", {})
         elif code == "summary.policy-amend":
-            self._render_amendment(summary, context, separator, role, name, say, gaps.append)
+            def date(iso: str) -> str:
+                return self.date(iso, context.time_zone_id, locale, gaps)
+
+            self._render_amendment(summary, context, separator, role, name, date, say, gaps.append)
         elif code == "summary.catalogue":
             version = summary.text("version") or "?"
             roles = separator.join(role(id, context.policy) for id in summary.list("roles"))
@@ -371,11 +388,11 @@ class GroupLabels:
 
     def _render_amendment(self, summary: OrganizationSummary, context: GroupSummaryContext, separator: str,
                           role: Callable[[str, Optional[GovernancePolicy]], str], name: Callable[[str], str],
+                          date: Callable[[str], str],
                           say: Callable[[str, Mapping[str, str]], None],
                           note: Callable[[GroupLabelGap], None]) -> None:
         locale = context.locale
         after = context.next_policy if context.next_policy is not None else context.policy
-        say("summary.policy-amend", {"from": summary.text("from") or "?", "to": summary.text("to") or "?"})
 
         def by_role(pairs: list[str]) -> list[tuple[str, list[str]]]:
             out: list[tuple[str, list[str]]] = []
@@ -391,12 +408,33 @@ class GroupLabels:
                     out.append((pieces[0], [pieces[1]]))
             return out
 
+        # Who gets a role is said first, with the day the proposed policy gives
+        # it from when all of them get it from the same day, and that day as
+        # today when it is the day the summary is shown.
+        today = date(context.now) if context.now is not None else None
         for role_id, ids in by_role(summary.list("granted")):
-            names = separator.join(name(id) for id in ids)
-            say("summary.policy.role-granted", {"names": names, "role": role(role_id, after)})
+            values = {"names": separator.join(name(id) for id in ids), "role": role(role_id, after)}
+            key = "summary.policy.role-granted"
+            days = set()
+            for id in ids:
+                member = None
+                if context.next_policy is not None:
+                    member = next((m for m in context.next_policy.members if m.identity.uuid == id), None)
+                days.add(date(member.valid_from) if member is not None else None)
+            if not context.journal and len(days) == 1:
+                day = next(iter(days))
+                if day is not None:
+                    if day == today:
+                        key = "summary.policy.role-granted-today"
+                    else:
+                        key = "summary.policy.role-granted-from"
+                        values["date"] = day
+            say(key, values)
         for role_id, ids in by_role(summary.list("withdrawn")):
             names = separator.join(name(id) for id in ids)
             say("summary.policy.role-withdrawn", {"names": names, "role": role(role_id, context.policy)})
+        if not context.journal:
+            say("summary.policy-amend", {"from": summary.text("from") or "?", "to": summary.text("to") or "?"})
         changed = summary.list("membersChanged")
         if changed:
             say("summary.policy.members-changed", {"names": separator.join(name(id) for id in changed)})
