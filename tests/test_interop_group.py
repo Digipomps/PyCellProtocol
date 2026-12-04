@@ -18,6 +18,9 @@ from pathlib import Path
 import pytest
 
 from cellprotocol.interop import group as g
+from cellprotocol.interop import group_labels as gl
+from cellprotocol.interop import localization as loc
+from cellprotocol.interop import organization as org
 from cellprotocol.interop import verify as v
 from cellprotocol.interop.canonical import canonical_json
 from cellprotocol.interop.identity_link import parse_iso8601
@@ -29,6 +32,14 @@ GROUP_ENTRIES = [entry for entry in MANIFEST["cases"] if entry["flow"] == "group
 CASES = {entry["id"]: json.loads((FIXTURES / entry["file"]).read_text(encoding="utf-8")) for entry in GROUP_ENTRIES}
 PARTY = {p["name"]: IdentityPublicKeyDescriptor.from_wire(p["descriptor"]) for p in MANIFEST["parties"]}
 SEEDS = {p["name"]: bytes.fromhex(p["seedHex"]) for p in MANIFEST["parties"]}
+
+# The role ids Swift's tests use (`TestRole`). They mean nothing: which role
+# owns the group and which one a member holds is said by the policy.
+OWNER_ROLE = "q7f2k9m4x1ta"
+MODERATOR_ROLE = "m8c3v6n2p5wb"
+MEMBER_ROLE = "h4j9s2d7l3ec"
+STUDENT_ROLE = "t6g1b8z5r2nd"
+RESEARCHER_ROLE = "y3w7e1u9i4of"
 
 
 def _b(text: str) -> bytes:
@@ -99,8 +110,8 @@ def _names_refused(case, encoded):
 def _catalogue(case, encoded):
     catalogue = g.GroupRoleCatalogue.from_wire(json.loads(encoded))
     return canonical_json(catalogue.to_wire()), "valid", {
-        "allowsStudent": str(catalogue.allows("student")).lower(),
-        "allowsModerator": str(catalogue.allows("moderator")).lower(),
+        "allowsStudent": str(catalogue.allows(STUDENT_ROLE)).lower(),
+        "allowsModerator": str(catalogue.allows(MODERATOR_ROLE)).lower(),
     }
 
 
@@ -186,6 +197,67 @@ def _receipt_verdict(case, encoded):
     return canonical, g.receipt_verdict(receipt, records, head, node_key), {}
 
 
+def _summary_context(obj) -> gl.GroupSummaryContext:
+    return gl.GroupSummaryContext(
+        locale=obj["locale"],
+        catalogue=g.GroupRoleCatalogue.from_wire(obj["catalogue"]),
+        policy=org.GovernancePolicy.from_wire(obj["policy"]) if "policy" in obj else None,
+        next_policy=org.GovernancePolicy.from_wire(obj["nextPolicy"]) if "nextPolicy" in obj else None,
+        names=obj.get("names", {}),
+        credentials={id: gl.GroupSummaryCredential(value.get("roleID", ""), value.get("holder", ""))
+                     for id, value in obj.get("credentials", {}).items()},
+        time_zone_id=obj["timeZoneID"],
+    )
+
+
+def _summary_text(case, encoded):
+    obj = json.loads(encoded)
+    shown = gl.SHIPPED.render(obj["payloadSummary"], _summary_context(obj))
+    return canonical_json(shown.to_wire()), "valid", {"fingerprint": gl.fingerprint(obj["payloadSummary"])}
+
+
+def _membership_contract(case, encoded):
+    """The keys, template and condition verdicts of the membership cell, built
+    in Python: the policies by the Python template builder, the verdicts by the
+    Python conditions. Nothing is copied from the file but the inputs' names."""
+    obj = json.loads(encoded)
+    since, anchor = "2026-10-01T00:00:00Z", "entity:interop-membership"
+    alice, carol, bob, mallory = PARTY["alice"], PARTY["carol"], PARTY["bob"], PARTY["mallory"]
+    common = dict(policy_id=anchor, owners=[alice], agreement=org.ROLES_ONE_GOVERNANCE_ALL,
+                  owner_role_id=OWNER_ROLE, valid_from=since)
+    owners_only = org.owner_group_policy(**common)
+    moderated = org.owner_group_policy(**common, moderator_role_id=MODERATOR_ROLE, member_role_id=MEMBER_ROLE,
+                                       moderators=[carol])
+    no_moderators = org.owner_group_policy(**common, moderator_role_id=MODERATOR_ROLE,
+                                           member_role_id=MEMBER_ROLE, admits_members=True)
+    wildcard = org.GovernancePolicy.from_wire(owners_only.to_wire())
+    for rule in wildcard.rules:
+        rule.action_classes = [org.WILDCARD_ACTION]
+    policies = {"owners-only": owners_only, "moderated": moderated, "no-moderators": no_moderators,
+                "wildcard": wildcard}
+
+    def variant(uuid=None, label=None, key=None):
+        return IdentityPublicKeyDescriptor(uuid=uuid or carol.uuid, display_name=label or carol.display_name,
+                                           public_key=(key or carol).public_key, algorithm=(key or carol).algorithm,
+                                           curve_type=(key or carol).curve_type)
+
+    presented = {"owner": alice, "moderator": carol, "stranger": mallory,
+                 "moderator-other-uuid": variant(uuid=bob.uuid), "moderator-other-key": variant(key=mallory),
+                 "moderator-relabelled": variant(label="Carol the Moderator")}
+    verdicts = [{"policy": row["policy"], "presented": row["presented"],
+                 "membershipAdmitted": g.membership_cell_admits(policies[row["policy"]], presented[row["presented"]]),
+                 "groupAdmitted": g.group_cell_admits(policies[row["policy"]], presented[row["presented"]])}
+                for row in obj["verdicts"]]
+    built = {
+        **g.membership_contract(),
+        "policies": {name: {"policy": json.loads(policy.canonical_payload()),
+                            "policyHashBase64": _b64(policy.policy_hash())} for name, policy in policies.items()},
+        "presented": {name: descriptor.to_wire() for name, descriptor in presented.items()},
+        "verdicts": verdicts,
+    }
+    return canonical_json(built), "valid", {}
+
+
 HANDLERS = {
     "GroupDefinition": _definition,
     "GroupDefinitionRefused": _definition_refused,
@@ -203,6 +275,8 @@ HANDLERS = {
     "GroupLedgerHead": _ledger_head,
     "GroupLedgerVerdictInput": _ledger_verdict,
     "GroupReceiptVerdictInput": _receipt_verdict,
+    "GroupSummaryText": _summary_text,
+    "GroupMembershipContract": _membership_contract,
     # GroupContract has its own handler below: it needs the table digest.
 }
 # Types whose canonicalSHA256Hex is a value with a meaning, and the related
@@ -274,11 +348,13 @@ def _python_definition() -> g.GroupDefinition:
         names=g.GroupNames("InteropGroup", "InteropVault"),
         display_name="Interop Group (test)",
         credential_type="InteropRoleCredential",
-        ownership_template_id="roles-one-governance-all",
+        ownership_template_id=org.ROLES_ONE_GOVERNANCE_ALL.template_id,
+        owner_role_id=OWNER_ROLE,
         sealed_at="2026-10-01T00:00:00Z",
         time_zone_id="Europe/Oslo",
-        initial_roles=g.GroupRoleCatalogue((g.GroupRole("student", "Student"),
-                                            g.GroupRole("researcher", "Forsker (researcher)"))),
+        initial_roles=g.GroupRoleCatalogue((
+            g.GroupRole(STUDENT_ROLE, {"en-US": "Student", "nb-NO": "Student"}),
+            g.GroupRole(RESEARCHER_ROLE, {"en-US": "Researcher", "nb-NO": "Forsker"}))),
         purpose_prefix="purpose://test.interop-group.",
         founders=[PARTY["alice"], PARTY["bob"]],
         custodian_key=PARTY["custodian"],
@@ -286,8 +362,9 @@ def _python_definition() -> g.GroupDefinition:
         key_custody="softwareTestKeyAllowed",
         messages=g.GroupMessageTable.validating({
             "requires.all": "alle eiere",
-            "proposal.rule": "Regel «{rule}» krever {requires}. {approved} har godkjent.",
+            "proposal.rule": "«{rule}» krever {requires}. {approved} har godkjent.",
         }),
+        locale="nb-NO",
         genesis_open_until="2026-10-08T00:00:00Z",
     )
 
@@ -329,10 +406,15 @@ def test_a_recorded_definition_has_no_genesis_window():
 
 def test_message_table_renders_like_swift():
     table = _swift_definition().messages
-    assert table.sentence("proposal.rule", {"rule": table.rule_name(g.ROLES_RULE_ID), "requires": "alle eiere",
-                                            "approved": "Alice"}) == \
-        "Regel «roles» krever alle eiere. Alice har godkjent."
-    assert table.rule_name("custom") == "custom"
+    # {rule} is the action class's name from the labels CellBase ships, never a rule id.
+    rule = gl.SHIPPED.action_name(org.ROLE_ISSUE, _swift_definition().display_locale).text
+    assert table.sentence("proposal.rule", {"rule": rule, "requires": "alle eiere", "approved": "Alice"}) == \
+        "«Gi eller trekke rolle» krever alle eiere. Alice har godkjent."
+    # The operator's table cannot name a rule or a template any more.
+    for code in ("rule.roles", "rule.governance", "agreement.template." + org.ROLES_ONE_GOVERNANCE_ALL.template_id):
+        with pytest.raises(g.GroupMessageTableError) as refused:
+            g.GroupMessageTable.validating({code: "Regel A"})
+        assert refused.value.reason_code == "unknown_message_code"
     assert table.pattern(g.NEW_ROLE_VALID_UNTIL_PLACEHOLDER) == "yyyy-mm-dd"
     worded = g.GroupMessageTable.validating({"format.date": "dd.MM.yyyy"})
     assert worded.pattern(g.NEW_ROLE_VALID_UNTIL_PLACEHOLDER) == "dd.mm.yyyy"
@@ -454,7 +536,8 @@ def _ledger_definition(slug, number, display_name, founder):
     cell_owner, _ = _party_key(f"{slug}-cell-owner", f"0D9A0000-0000-4000-8000-0000000C0{number}11")
     return g.GroupDefinition.validating(
         anchor=g.GroupAnchor.from_slug(slug), display_name=display_name,
-        credential_type="InteropLedgerRoleCredential", ownership_template_id="one-alone",
+        credential_type="InteropLedgerRoleCredential", ownership_template_id=org.ONE_ALONE.template_id,
+        owner_role_id=OWNER_ROLE,
         sealed_at="2026-10-01T00:00:00Z", time_zone_id="UTC", initial_roles=g.OPEN_CATALOGUE,
         purpose_prefix=f"purpose://test.{slug}.", founders=[PARTY[founder]], custodian_key=custodian,
         cell_owner_key=cell_owner, key_custody="softwareTestKeyAllowed", trust=g.TRUST_NODE_LEDGER)
@@ -525,3 +608,83 @@ def test_python_appends_the_ledger_swift_wrote():
     receipt = g.GroupFoundingReceipt.from_wire(receipt_case["receipt"])
     assert receipt.record == founded.records[2]
     assert view.receipt_verdict(receipt) == "valid"
+
+
+# ---------------------------------------------------------------------------
+# Iteration 6: ids before genesis, labels, the membership cell (Python column)
+# ---------------------------------------------------------------------------
+
+
+def test_shipped_labels_are_the_fixture_byte_for_byte():
+    assert gl.shipped_json() == (FIXTURES / "group-labels.v1.json").read_bytes()
+    assert set(gl.SHIPPED.messages) == set(json.loads(gl.shipped_json())["messages"])
+
+
+def test_resolve_text_reads_keys_in_sorted_order():
+    # Two keys that normalize to the same language: the first in sorted order wins, whatever the insertion order.
+    for values in ({"nb-NO": "b", " nb-NO": "a"}, {" nb-NO": "a", "nb-NO": "b"}):
+        assert loc.resolve_text(values, "nb-NO").value == "a"
+    assert loc.resolve_text({"en-US": "x"}, "de-DE").resolved_locale == "en-US"
+    assert loc.resolve_text({"sv": "x", "da": "y"}, "de-DE").value == "y"
+    assert loc.resolve_text({}, "nb-NO") is None
+
+
+def test_label_locale_is_checked_as_given():
+    for tag in ("nb-NO", "en-US", "nb", "zh-Hant-TW"):
+        assert loc.is_valid_label_locale(tag)
+    for tag in ("", "n", "norsk", "nb_NO", " nb-NO", "nb-", "nb-NO-", "nø-NO", "nb-NOOOOOOOO"):
+        assert not loc.is_valid_label_locale(tag), tag
+
+
+def test_a_role_word_is_never_an_id():
+    definition = _swift_definition()
+    for word in ("owner", "moderator", "member", "student", " q7f2k9m4x1t", "q7f2k9m4x1tå", "Q7F2K9M4X1TA"):
+        with pytest.raises(g.GroupDefinitionError) as refused:
+            g.GroupDefinition.validating(**{**definition._draft(), "owner_role_id": word})
+        assert refused.value.reason_code == "invalid_owner_role_id"
+        assert not g.GroupRoleCatalogue(None).allows(word)
+
+
+def test_a_new_label_changes_no_hash():
+    definition = _swift_definition()
+    relabelled = g.GroupDefinition.validating(**{**definition._draft(), "initial_roles": g.GroupRoleCatalogue((
+        g.GroupRole(STUDENT_ROLE, {"nb-NO": "Elev", "en-US": "Pupil", "se": "Oahppi"}),
+        g.GroupRole(RESEARCHER_ROLE, {"nb-NO": "Forskar"}))), "locale": "en-US"})
+    assert relabelled.definition_hash() == definition.definition_hash()
+    assert relabelled.expected_seal_hash() == definition.expected_seal_hash()
+    assert relabelled.initial_policy().policy_hash() == definition.initial_policy().policy_hash()
+
+
+def test_random_role_ids_give_the_verdicts_swift_gave():
+    """Templates built with fresh random ids for owner, moderator and member
+    give the same verdicts and structure as Swift's fixtures with TestRole ids."""
+    for _ in range(5):
+        owner, moderator, member = (org.random_group_id() for _ in range(3))
+        assert len({owner, moderator, member}) == 3 and all(map(org.is_valid_group_id, (owner, moderator, member)))
+        definition = _swift_definition()
+        policy = g.GroupDefinition.validating(**{**definition._draft(), "owner_role_id": owner}).initial_policy()
+        assert policy.owners == definition.initial_policy().owners
+        assert policy.validation_verdict() == "valid"
+        moderated = org.owner_group_policy(policy_id="entity:interop-membership", owners=[PARTY["alice"]],
+                                           agreement=org.ROLES_ONE_GOVERNANCE_ALL, owner_role_id=owner,
+                                           moderator_role_id=moderator, member_role_id=member,
+                                           valid_from="2026-10-01T00:00:00Z", moderators=[PARTY["carol"]])
+        swift = json.loads(_b(CASES["group.membership-contract"]["encodedBase64"]))
+        for row in swift["verdicts"]:
+            if row["policy"] != "moderated" or row["presented"] not in ("owner", "moderator", "stranger"):
+                continue
+            presented = {"owner": PARTY["alice"], "moderator": PARTY["carol"], "stranger": PARTY["mallory"]}
+            assert g.membership_cell_admits(moderated, presented[row["presented"]]) is row["membershipAdmitted"]
+            assert g.group_cell_admits(moderated, presented[row["presented"]]) is row["groupAdmitted"]
+
+
+def test_summary_text_is_language_neutral_until_shown():
+    """The same signed summary in two languages: the same fingerprint, and the
+    operator's message table takes no part in it."""
+    case = json.loads(_b(CASES["group.summary-text.role-issue.nb"]["encodedBase64"]))
+    nb = gl.SHIPPED.render(case["payloadSummary"], _summary_context(case))
+    en = gl.SHIPPED.render(case["payloadSummary"], _summary_context({**case, "locale": "en-US"}))
+    assert nb.fingerprint == en.fingerprint and nb.text != en.text
+    assert org.OrganizationSummary.decode(case["payloadSummary"]).code == org.SUMMARY_ROLE_ISSUE
+    assert org.OrganizationSummary.decode("Gruppa gir rollen «student» til Alice.") is None
+    assert RESEARCHER_ROLE not in nb.text and RESEARCHER_ROLE not in en.text
