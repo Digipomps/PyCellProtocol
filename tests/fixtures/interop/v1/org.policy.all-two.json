@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJnb3Zlcm5hbmNlIiwiZXZpZGVuY2UiOlt7ImtpbmQiOiJvd25lcnNoaXBBZ3JlZW1lbnQiLCJyZWZlcmVuY2UiOiJhbGwtdHdvIn1dLCJtZW1iZXJzIjpbeyJpZGVudGl0eSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImFsaWNlIiwicHVibGljS2V5IjoiMUtxbnpEbGprTmhpalkwRVhoK0Y3eWVtM3lTOXNIM01NZm5vOUtEYjRRWT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMTFDIn0sInJvbGVzIjpbIm93bmVyIl0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIn0seyJpZGVudGl0eSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImJvYiIsInB1YmxpY0tleSI6IlBTaG41SmJhYUtUMGxwekhIRmdjNGZxOElCREc0V3lPa2RaTDBVZWZ1ekU9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiJ9LCJyb2xlcyI6WyJvd25lciJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwicG9saWN5SUQiOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJydWxlcyI6W3siYWN0aW9uQ2xhc3NlcyI6WyJyb2xlLmlzc3VlIiwicm9sZS5yZXZva2UiLCJyb2xlLnN0YXR1cy5wdWJsaXNoIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6Miwicm9sZSI6Im93bmVyIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoicm9sZXMifSx7ImFjdGlvbkNsYXNzZXMiOlsicG9saWN5LmFtZW5kIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6Miwicm9sZSI6Im93bmVyIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoiZ292ZXJuYW5jZSJ9XSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoiLCJ2ZXJzaW9uIjoxfQ==",
-  "canonicalSHA256Hex" : "9b57526ba759c3508d326513a7723b1e2a38dee19ded1cc01dba0d5fdd5e8da8",
+  "canonicalBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJpcnAyMmt0ZWVldDUiLCJldmlkZW5jZSI6W3sia2luZCI6Im93bmVyc2hpcEFncmVlbWVudCIsInJlZmVyZW5jZSI6InUwZzl0dzZ6YWJybyJ9XSwibWVtYmVycyI6W3siaWRlbnRpdHkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9LCJyb2xlcyI6WyJxN2YyazltNHgxdGEiXSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoifSx7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn0sInJvbGVzIjpbInE3ZjJrOW00eDF0YSJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInJ1bGVzIjpbeyJhY3Rpb25DbGFzc2VzIjpbInJvbGUuaXNzdWUiLCJyb2xlLnJldm9rZSIsInJvbGUuc3RhdHVzLnB1Ymxpc2giXSwiYW55T2YiOlt7ImRpc3RpbmN0UGVyc29ucyI6dHJ1ZSwicmVxdWlyZW1lbnRzIjpbeyJtaW5pbXVtIjoyLCJyb2xlIjoicTdmMms5bTR4MXRhIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoiemp2czIxYWpicng4In0seyJhY3Rpb25DbGFzc2VzIjpbInBvbGljeS5hbWVuZCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjIsInJvbGUiOiJxN2YyazltNHgxdGEifV19XSwiZXhjbHVkZWRBY3Rpb25zIjpbXSwicmVxdWlyZXNGcmVzaEF1dGgiOmZhbHNlLCJydWxlSUQiOiJpcnAyMmt0ZWVldDUifV0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidmVyc2lvbiI6MX0=",
+  "canonicalSHA256Hex" : "b42a856033878f9581b90558da33795cac642456d868222e418055d5031f3921",
   "description" : "Eierskapsavtalen all-two: to eiere for alt.",
-  "encodedBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJnb3Zlcm5hbmNlIiwiZXZpZGVuY2UiOlt7ImtpbmQiOiJvd25lcnNoaXBBZ3JlZW1lbnQiLCJyZWZlcmVuY2UiOiJhbGwtdHdvIn1dLCJtZW1iZXJzIjpbeyJpZGVudGl0eSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImFsaWNlIiwicHVibGljS2V5IjoiMUtxbnpEbGprTmhpalkwRVhoK0Y3eWVtM3lTOXNIM01NZm5vOUtEYjRRWT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMTFDIn0sInJvbGVzIjpbIm93bmVyIl0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIn0seyJpZGVudGl0eSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImJvYiIsInB1YmxpY0tleSI6IlBTaG41SmJhYUtUMGxwekhIRmdjNGZxOElCREc0V3lPa2RaTDBVZWZ1ekU9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiJ9LCJyb2xlcyI6WyJvd25lciJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwicG9saWN5SUQiOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJydWxlcyI6W3siYWN0aW9uQ2xhc3NlcyI6WyJyb2xlLmlzc3VlIiwicm9sZS5yZXZva2UiLCJyb2xlLnN0YXR1cy5wdWJsaXNoIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6Miwicm9sZSI6Im93bmVyIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoicm9sZXMifSx7ImFjdGlvbkNsYXNzZXMiOlsicG9saWN5LmFtZW5kIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6Miwicm9sZSI6Im93bmVyIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoiZ292ZXJuYW5jZSJ9XSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoiLCJ2ZXJzaW9uIjoxfQ==",
+  "encodedBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJpcnAyMmt0ZWVldDUiLCJldmlkZW5jZSI6W3sia2luZCI6Im93bmVyc2hpcEFncmVlbWVudCIsInJlZmVyZW5jZSI6InUwZzl0dzZ6YWJybyJ9XSwibWVtYmVycyI6W3siaWRlbnRpdHkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9LCJyb2xlcyI6WyJxN2YyazltNHgxdGEiXSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoifSx7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn0sInJvbGVzIjpbInE3ZjJrOW00eDF0YSJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInJ1bGVzIjpbeyJhY3Rpb25DbGFzc2VzIjpbInJvbGUuaXNzdWUiLCJyb2xlLnJldm9rZSIsInJvbGUuc3RhdHVzLnB1Ymxpc2giXSwiYW55T2YiOlt7ImRpc3RpbmN0UGVyc29ucyI6dHJ1ZSwicmVxdWlyZW1lbnRzIjpbeyJtaW5pbXVtIjoyLCJyb2xlIjoicTdmMms5bTR4MXRhIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoiemp2czIxYWpicng4In0seyJhY3Rpb25DbGFzc2VzIjpbInBvbGljeS5hbWVuZCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjIsInJvbGUiOiJxN2YyazltNHgxdGEifV19XSwiZXhjbHVkZWRBY3Rpb25zIjpbXSwicmVxdWlyZXNGcmVzaEF1dGgiOmZhbHNlLCJydWxlSUQiOiJpcnAyMmt0ZWVldDUifV0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidmVyc2lvbiI6MX0=",
   "excludedTopLevelKeys" : [
 
   ],
@@ -13,11 +13,11 @@
   "flow" : "org",
   "id" : "org.policy.all-two",
   "object" : {
-    "amendmentRuleID" : "governance",
+    "amendmentRuleID" : "irp22kteeet5",
     "evidence" : [
       {
         "kind" : "ownershipAgreement",
-        "reference" : "all-two"
+        "reference" : "u0g9tw6zabro"
       }
     ],
     "members" : [
@@ -30,7 +30,7 @@
           "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
         },
         "roles" : [
-          "owner"
+          "q7f2k9m4x1ta"
         ],
         "validFrom" : "2026-10-01T00:00:00Z"
       },
@@ -43,11 +43,12 @@
           "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
         },
         "roles" : [
-          "owner"
+          "q7f2k9m4x1ta"
         ],
         "validFrom" : "2026-10-01T00:00:00Z"
       }
     ],
+    "ownerRoleID" : "q7f2k9m4x1ta",
     "policyID" : "entity:interop-gruppe",
     "rules" : [
       {
@@ -62,7 +63,7 @@
             "requirements" : [
               {
                 "minimum" : 2,
-                "role" : "owner"
+                "role" : "q7f2k9m4x1ta"
               }
             ]
           }
@@ -71,7 +72,7 @@
 
         ],
         "requiresFreshAuth" : false,
-        "ruleID" : "roles"
+        "ruleID" : "zjvs21ajbrx8"
       },
       {
         "actionClasses" : [
@@ -83,7 +84,7 @@
             "requirements" : [
               {
                 "minimum" : 2,
-                "role" : "owner"
+                "role" : "q7f2k9m4x1ta"
               }
             ]
           }
@@ -92,14 +93,14 @@
 
         ],
         "requiresFreshAuth" : false,
-        "ruleID" : "governance"
+        "ruleID" : "irp22kteeet5"
       }
     ],
     "validFrom" : "2026-10-01T00:00:00Z",
     "version" : 1
   },
   "related" : {
-    "policyHashBase64" : "m1dSa6dZw1CNMmUTp3I7Hio43uGd7RzAHboNX91ejag="
+    "policyHashBase64" : "tCqFYDOHj5WBuQVY2jN5XKxkJFbYaCIuQYBV1QMfOSE="
   },
   "type" : "GovernancePolicy"
 }

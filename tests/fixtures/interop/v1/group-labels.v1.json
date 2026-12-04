@@ -1,0 +1,844 @@
+{
+  "messages": {
+    "action.*": {
+      "arguments": {},
+      "context": "A rule that covers every action class.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Everything"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Alt"
+        }
+      }
+    },
+    "action.membership.admit": {
+      "arguments": {},
+      "context": "The name of an action class, looked up by the class. A surface says what decides it with this name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Admit or remove members"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Ta opp eller fjerne medlemmer"
+        }
+      }
+    },
+    "action.membership.revoke": {
+      "arguments": {},
+      "context": "The name of an action class, looked up by the class. A surface says what decides it with this name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Admit or remove members"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Ta opp eller fjerne medlemmer"
+        }
+      }
+    },
+    "action.policy.amend": {
+      "arguments": {},
+      "context": "The name of an action class, looked up by the class. A surface says what decides it with this name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Change policy or owners"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Endre policy eller eiere"
+        }
+      }
+    },
+    "action.role.issue": {
+      "arguments": {},
+      "context": "The name of an action class, looked up by the class. A surface says what decides it with this name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Give or revoke a role"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Gi eller trekke rolle"
+        }
+      }
+    },
+    "action.role.revoke": {
+      "arguments": {},
+      "context": "The name of an action class, looked up by the class. A surface says what decides it with this name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Give or revoke a role"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Gi eller trekke rolle"
+        }
+      }
+    },
+    "action.role.status.publish": {
+      "arguments": {},
+      "context": "The name of an action class, looked up by the class. A surface says what decides it with this name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Publish the status list"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Publisere statuslisten"
+        }
+      }
+    },
+    "action.unknown": {
+      "arguments": {},
+      "context": "Shown, with a fingerprint, for an action class this version has no name for.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Unknown action"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Ukjent handling"
+        }
+      }
+    },
+    "admitted-via.moderator": {
+      "arguments": {},
+      "context": "How a member was admitted: the credential's admittedVia.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "admitted by a moderator"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "godtatt av moderator"
+        }
+      }
+    },
+    "admitted-via.national-id:NO": {
+      "arguments": {},
+      "context": "How a member was admitted: the credential's admittedVia.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "admitted with eID (Norwegian number)"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "godtatt med eID (norsk nummer)"
+        }
+      }
+    },
+    "admitted-via.unknown": {
+      "arguments": {},
+      "context": "An admittedVia value this version has no name for.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "admitted another way"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "godtatt på annen måte"
+        }
+      }
+    },
+    "credential.short": {
+      "arguments": {
+        "suffix": "string"
+      },
+      "context": "A credential the reader does not know: the last four characters of its id.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "credential …{suffix}"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "bevis …{suffix}"
+        }
+      }
+    },
+    "format.date": {
+      "arguments": {},
+      "context": "A date pattern, not a sentence: day, month and year.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "yyyy-MM-dd"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "dd.MM.yyyy"
+        }
+      }
+    },
+    "identity.short": {
+      "arguments": {
+        "suffix": "string"
+      },
+      "context": "An identity with no name: the last four characters of its id.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "identity …{suffix}"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "identitet …{suffix}"
+        }
+      }
+    },
+    "label.placeholder": {
+      "arguments": {
+        "fingerprint": "string",
+        "name": "string"
+      },
+      "context": "A missing label: the neutral name and a short fingerprint of the id.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{name} ({fingerprint})"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{name} ({fingerprint})"
+        }
+      }
+    },
+    "role.member": {
+      "arguments": {},
+      "context": "The name of a role by its place in the policy, when the group's catalogue has no label for it. The policy's memberRoleID.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Member"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Medlem"
+        }
+      }
+    },
+    "role.moderator": {
+      "arguments": {},
+      "context": "The name of a role by its place in the policy, when the group's catalogue has no label for it. A role the membership rule requires.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Moderator"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Moderator"
+        }
+      }
+    },
+    "role.owner": {
+      "arguments": {},
+      "context": "The name of a role by its place in the policy, when the group's catalogue has no label for it. The policy's ownerRoleID.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Owner"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Eier"
+        }
+      }
+    },
+    "role.unknown": {
+      "arguments": {},
+      "context": "Shown, with a fingerprint of the id, for a role no label names. The id is never shown as a name.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Unknown role"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Ukjent rolle"
+        }
+      }
+    },
+    "separator.list": {
+      "arguments": {},
+      "context": "Between the items of a list.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": ", "
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": ", "
+        }
+      }
+    },
+    "summary.catalogue": {
+      "arguments": {
+        "roles": "string",
+        "version": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Role catalogue v{version}: {roles}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Rollekatalog v{version}: {roles}."
+        }
+      }
+    },
+    "summary.catalogue-open": {
+      "arguments": {
+        "version": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Role catalogue v{version}: any role."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Rollekatalog v{version}: alle roller."
+        }
+      }
+    },
+    "summary.credential": {
+      "arguments": {
+        "holder": "string",
+        "role": "string"
+      },
+      "context": "One revoked credential in a revocation summary.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "“{role}” for {holder}"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "«{role}» for {holder}"
+        }
+      }
+    },
+    "summary.member-admit": {
+      "arguments": {
+        "admittedVia": "string",
+        "group": "string",
+        "holder": "string",
+        "role": "string",
+        "validUntil": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{group} admits {holder} as “{role}” ({admittedVia}), valid until {validUntil}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{group} tar opp {holder} som «{role}» ({admittedVia}), gyldig til {validUntil}."
+        }
+      }
+    },
+    "summary.member-admit-cohort": {
+      "arguments": {
+        "admittedVia": "string",
+        "cohort": "string",
+        "group": "string",
+        "holder": "string",
+        "role": "string",
+        "validUntil": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{group} admits {holder} as “{role}” in the cohort {cohort} ({admittedVia}), valid until {validUntil}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{group} tar opp {holder} som «{role}» i kullet {cohort} ({admittedVia}), gyldig til {validUntil}."
+        }
+      }
+    },
+    "summary.policy-amend": {
+      "arguments": {
+        "from": "string",
+        "to": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Policy v{from} becomes v{to}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Policy v{from} blir v{to}."
+        }
+      }
+    },
+    "summary.policy.amendment-rule": {
+      "arguments": {
+        "fingerprint": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Changes which rule decides policy changes ({fingerprint})."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Endrer hvilken regel som avgjør policyendringer ({fingerprint})."
+        }
+      }
+    },
+    "summary.policy.member-role": {
+      "arguments": {
+        "role": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "The member role becomes “{role}”."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Medlemsrollen blir «{role}»."
+        }
+      }
+    },
+    "summary.policy.member-role-removed": {
+      "arguments": {},
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "The group no longer has a member role."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Gruppa har ikke lenger en medlemsrolle."
+        }
+      }
+    },
+    "summary.policy.members-changed": {
+      "arguments": {
+        "names": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "The membership terms of {names} change."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Vilkårene for {names} endres."
+        }
+      }
+    },
+    "summary.policy.membership-rule-added": {
+      "arguments": {},
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Adds a rule for admitting members."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Legger til en regel for å ta opp medlemmer."
+        }
+      }
+    },
+    "summary.policy.membership-rule-changed": {
+      "arguments": {},
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Changes the rule for admitting members."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Endrer regelen for å ta opp medlemmer."
+        }
+      }
+    },
+    "summary.policy.membership-rule-removed": {
+      "arguments": {},
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Removes the rule for admitting members."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Fjerner regelen for å ta opp medlemmer."
+        }
+      }
+    },
+    "summary.policy.owner-role": {
+      "arguments": {
+        "role": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "The owner role becomes “{role}”."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Eierrollen blir «{role}»."
+        }
+      }
+    },
+    "summary.policy.role-granted": {
+      "arguments": {
+        "names": "string",
+        "role": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown. Covers owners and moderators.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{names} gets the role “{role}”."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{names} får rollen «{role}»."
+        }
+      }
+    },
+    "summary.policy.role-withdrawn": {
+      "arguments": {
+        "names": "string",
+        "role": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown. Covers owners and moderators.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{names} loses the role “{role}”."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{names} mister rollen «{role}»."
+        }
+      }
+    },
+    "summary.policy.roles-added": {
+      "arguments": {
+        "roles": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "New roles in the policy: {roles}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Nye roller i policyen: {roles}."
+        }
+      }
+    },
+    "summary.policy.roles-removed": {
+      "arguments": {
+        "roles": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Roles no longer in the policy: {roles}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Roller som ikke lenger er i policyen: {roles}."
+        }
+      }
+    },
+    "summary.policy.rules-changed": {
+      "arguments": {
+        "actions": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Changes who decides: {actions}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Endrer hvem som bestemmer: {actions}."
+        }
+      }
+    },
+    "summary.policy.template": {
+      "arguments": {
+        "template": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Ownership agreement: {template}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Eierskapsavtale: {template}."
+        }
+      }
+    },
+    "summary.reference": {
+      "arguments": {
+        "fingerprint": "string"
+      },
+      "context": "The short fingerprint of the signed summary, shown after it.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Ref. {fingerprint}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Ref. {fingerprint}."
+        }
+      }
+    },
+    "summary.role-issue": {
+      "arguments": {
+        "group": "string",
+        "holder": "string",
+        "role": "string",
+        "validUntil": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{group} gives the role “{role}” to {holder}, valid until {validUntil}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{group} gir rollen «{role}» til {holder}, gyldig til {validUntil}."
+        }
+      }
+    },
+    "summary.role-issue-cohort": {
+      "arguments": {
+        "cohort": "string",
+        "group": "string",
+        "holder": "string",
+        "role": "string",
+        "validUntil": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{group} gives the role “{role}” to {holder} in the cohort {cohort}, valid until {validUntil}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{group} gir rollen «{role}» til {holder} i kullet {cohort}, gyldig til {validUntil}."
+        }
+      }
+    },
+    "summary.role-revoke": {
+      "arguments": {
+        "count": "string",
+        "credentials": "string",
+        "group": "string",
+        "sequence": "string"
+      },
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "{group} revokes {count} role(s): {credentials}. Status list no. {sequence}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "{group} trekker tilbake {count} rolle(r): {credentials}. Statusliste nr. {sequence}."
+        }
+      }
+    },
+    "summary.status-list-genesis": {
+      "arguments": {},
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Empty status list at creation."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Tom statusliste ved opprettelsen."
+        }
+      }
+    },
+    "summary.unknown": {
+      "arguments": {},
+      "context": "What an approver is shown for a summary the vault made. The signed summary is a code with ids; this sentence is put in only when it is shown.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "A summary this version cannot read."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Et sammendrag denne versjonen ikke kan lese."
+        }
+      }
+    },
+    "template.1h147n3qo0gx": {
+      "arguments": {},
+      "context": "The name of an ownership agreement template, looked up by its id. The id means nothing.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "One owner alone for everything"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Én eier alene for alt"
+        }
+      }
+    },
+    "template.t5mldasy6an7": {
+      "arguments": {},
+      "context": "The name of an ownership agreement template, looked up by its id. The id means nothing.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "One owner gives roles, all change policy"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Én eier gir roller, alle endrer policy"
+        }
+      }
+    },
+    "template.u0g9tw6zabro": {
+      "arguments": {},
+      "context": "The name of an ownership agreement template, looked up by its id. The id means nothing.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Everything needs two owners"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Alt krever to eiere"
+        }
+      }
+    },
+    "template.unknown": {
+      "arguments": {},
+      "context": "Shown, with a fingerprint, for a template id this version has no name for.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Unknown agreement"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Ukjent eierskapsavtale"
+        }
+      }
+    },
+    "template.zvwnkzsnj4e7": {
+      "arguments": {},
+      "context": "The name of an ownership agreement template, looked up by its id. The id means nothing.",
+      "format": "literal",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Two of three owners for everything"
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "To av tre eiere for alt"
+        }
+      }
+    }
+  },
+  "namespace": "haven.group-labels",
+  "revision": "1",
+  "schema": "haven.localization-catalog.v1",
+  "source_locale": "en-US"
+}

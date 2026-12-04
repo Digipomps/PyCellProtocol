@@ -7,43 +7,43 @@
     {
       "id" : "valid",
       "description" : "Riktig rolle fra en godkjent utsteder, frisk statusliste uten tilbaketrekking.",
-      "credential" : "valid", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "researcher",
+      "credential" : "valid", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "y3w7e1u9i4of",
       "decision" : "met", "reason" : "revocation_status_valid"
     },
     {
       "id" : "wrong-role",
-      "description" : "Vilkåret ber om supervisor; credentialet sier researcher.",
-      "credential" : "valid", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "supervisor",
+      "description" : "Vilkåret ber om veilederrollen (p2a6s9d4f8gh); credentialet har forskerrollen (y3w7e1u9i4of).",
+      "credential" : "valid", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "p2a6s9d4f8gh",
       "decision" : "unresolved", "reason" : "claim_predicate_not_met"
     },
     {
       "id" : "revoked",
       "description" : "Statuslisten trekker tilbake credentialet.",
-      "credential" : "valid", "issuerTrusted" : true, "status" : "revoked", "expectedRole" : "researcher",
+      "credential" : "valid", "issuerTrusted" : true, "status" : "revoked", "expectedRole" : "y3w7e1u9i4of",
       "decision" : "unresolved", "reason" : "revocation_check_failed"
     },
     {
       "id" : "expired",
       "description" : "validUntil i credentialSubject er passert.",
-      "credential" : "expired", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "researcher",
+      "credential" : "expired", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "y3w7e1u9i4of",
       "decision" : "unresolved", "reason" : "vc_subject_validity_expired"
     },
     {
       "id" : "tampered",
       "description" : "Rollen er endret etter signering.",
-      "credential" : "tampered", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "supervisor",
+      "credential" : "tampered", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "p2a6s9d4f8gh",
       "decision" : "unresolved", "reason" : "vc_signature_invalid"
     },
     {
       "id" : "issuer-not-trusted",
       "description" : "Noden har ikke registrert gruppa som utsteder.",
-      "credential" : "valid", "issuerTrusted" : false, "status" : "fresh", "expectedRole" : "researcher",
+      "credential" : "valid", "issuerTrusted" : false, "status" : "fresh", "expectedRole" : "y3w7e1u9i4of",
       "decision" : "unresolved", "reason" : "issuer_not_registered_or_inactive"
     },
     {
       "id" : "status-unknown",
       "description" : "Speilet av statuslisten er eldre enn 600 sekunder. Ukjent stenger.",
-      "credential" : "valid", "issuerTrusted" : true, "status" : "stale", "expectedRole" : "researcher",
+      "credential" : "valid", "issuerTrusted" : true, "status" : "stale", "expectedRole" : "y3w7e1u9i4of",
       "decision" : "unresolved", "reason" : "revocation_status_unknown"
     }
   ]

@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLWhlYWQudjEKeyJoZWFkSGFzaCI6ImhnUFJ4SVZDTmhSVWhDd0lmbjZ4SDNMOWF2YVh6TTd4THRFXC9hRzd0a0xFPSIsIm5vZGVLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sInNlcXVlbmNlIjo5fQ==",
-  "canonicalSHA256Hex" : "acb0fd5f099de3802f33db956ac5ea5834b243b879619cc9f75597d5514de719",
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLWhlYWQudjEKeyJoZWFkSGFzaCI6IkRhVkRtVkJIUTJKOEllTUxEdHZ5T080MEdlRGZxOHFGK0k5QnpoNm5LU1E9Iiwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwic2VxdWVuY2UiOjl9",
+  "canonicalSHA256Hex" : "687881309d359f1481dbb482e2b7f462fafbfd618eb4ce50e6d5a637c98e748f",
   "description" : "The head over nine records. The signed bytes are the tag and the canonical head without its signature.",
-  "encodedBase64" : "eyJoZWFkSGFzaCI6ImhnUFJ4SVZDTmhSVWhDd0lmbjZ4SDNMOWF2YVh6TTd4THRFXC9hRzd0a0xFPSIsIm5vZGVLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sInNlcXVlbmNlIjo5LCJzaWduYXR1cmUiOiJvSktrd21pMk80XC82QnF4MUs2alJDbGtYVlwvd3g5Z01CMTk3MjA5cVFuNXpxb2JzMXBjMTlNR2prZUU0K1VCaXd5dSs1ek1MXC9zaFk0d1pBNkc3SElEQT09In0=",
+  "encodedBase64" : "eyJoZWFkSGFzaCI6IkRhVkRtVkJIUTJKOEllTUxEdHZ5T080MEdlRGZxOHFGK0k5QnpoNm5LU1E9Iiwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwic2VxdWVuY2UiOjksInNpZ25hdHVyZSI6IjJZY0tCWHZEcWx2WG9TenhQTkZTWWsrYUNob3NpU05CS1ZKVTk2SkxJRllJd2NNcFBtc21kd0RDZG5rMkc5MDQ2MXhzRllTYnZmWlwvdEg2VUxCK3pDdz09In0=",
   "excludedTopLevelKeys" : [
     "signature"
   ],
@@ -13,7 +13,7 @@
   "flow" : "group",
   "id" : "group.ledger-head.nine-records",
   "object" : {
-    "headHash" : "hgPRxIVCNhRUhCwIfn6xH3L9avaXzM7xLtE\/aG7tkLE=",
+    "headHash" : "DaVDmVBHQ2J8IeMLDtvyOO40GeDfq8qF+I9Bzh6nKSQ=",
     "nodeKey" : {
       "algorithm" : "EdDSA",
       "curveType" : "Curve25519",
@@ -22,12 +22,12 @@
       "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
     },
     "sequence" : 9,
-    "signature" : "oJKkwmi2O4\/6Bqx1K6jRClkXV\/wx9gMB197209qQn5zqobs1pc19MGjkeE4+UBiwyu+5zML\/shY4wZA6G7HIDA=="
+    "signature" : "2YcKBXvDqlvXoSzxPNFSYk+aChosiSNBKVJU96JLIFYIwcMpPmsmdwDCdnk2G90461xsFYSbvfZ\/tH6ULB+zCw=="
   },
   "related" : {
     "sequence" : "9"
   },
-  "signatureBase64" : "oJKkwmi2O4\/6Bqx1K6jRClkXV\/wx9gMB197209qQn5zqobs1pc19MGjkeE4+UBiwyu+5zML\/shY4wZA6G7HIDA==",
+  "signatureBase64" : "2YcKBXvDqlvXoSzxPNFSYk+aChosiSNBKVJU96JLIFYIwcMpPmsmdwDCdnk2G90461xsFYSbvfZ\/tH6ULB+zCw==",
   "signer" : {
     "algorithm" : "EdDSA",
     "curveType" : "Curve25519",

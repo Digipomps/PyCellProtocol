@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLWhlYWQudjEKeyJoZWFkSGFzaCI6ImhnUFJ4SVZDTmhSVWhDd0lmbjZ4SDNMOWF2YVh6TTd4THRFXC9hRzd0a0xFPSIsIm5vZGVLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sInNlcXVlbmNlIjo5fQ==",
-  "canonicalSHA256Hex" : "acb0fd5f099de3802f33db956ac5ea5834b243b879619cc9f75597d5514de719",
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLWhlYWQudjEKeyJoZWFkSGFzaCI6IkRhVkRtVkJIUTJKOEllTUxEdHZ5T080MEdlRGZxOHFGK0k5QnpoNm5LU1E9Iiwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwic2VxdWVuY2UiOjl9",
+  "canonicalSHA256Hex" : "687881309d359f1481dbb482e2b7f462fafbfd618eb4ce50e6d5a637c98e748f",
   "description" : "The same head signed by Mallory while it names the node owner's key.",
-  "encodedBase64" : "eyJoZWFkSGFzaCI6ImhnUFJ4SVZDTmhSVWhDd0lmbjZ4SDNMOWF2YVh6TTd4THRFXC9hRzd0a0xFPSIsIm5vZGVLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJncm91cC1ub2RlLW93bmVyIiwicHVibGljS2V5IjoiRWd5UXpNMnJMMCtFQUJrNVlLNXJZSTl5b0NkakE1cXlZTmliVmQra1Vyaz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMERFIn0sInNlcXVlbmNlIjo5LCJzaWduYXR1cmUiOiJZZ1dWY3NCZGh1NXpRZlFPajBuaEE0NVFxUVVsQ1VCZEQwSittNUpmc1ZcL1hGS1ErZW8zNmhoRHhjOGlzV1VRem9oM2p6cXBxQ3JyOVZkSjB3UGlQREE9PSJ9",
+  "encodedBase64" : "eyJoZWFkSGFzaCI6IkRhVkRtVkJIUTJKOEllTUxEdHZ5T080MEdlRGZxOHFGK0k5QnpoNm5LU1E9Iiwibm9kZUtleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwic2VxdWVuY2UiOjksInNpZ25hdHVyZSI6IlZKTXc3V0I5WVM0eGw0YXlOekFCb1pPdTU4SjJBNVB5SXZYSEI0dE1lUm51N3RwZE9BWjY1XC9LZmZpTHgwbExQTnFuRmh2bkZ1UGJ3TktJWmdZZlBEZz09In0=",
   "excludedTopLevelKeys" : [
     "signature"
   ],
@@ -13,7 +13,7 @@
   "flow" : "group",
   "id" : "group.ledger-head.forged",
   "object" : {
-    "headHash" : "hgPRxIVCNhRUhCwIfn6xH3L9avaXzM7xLtE\/aG7tkLE=",
+    "headHash" : "DaVDmVBHQ2J8IeMLDtvyOO40GeDfq8qF+I9Bzh6nKSQ=",
     "nodeKey" : {
       "algorithm" : "EdDSA",
       "curveType" : "Curve25519",
@@ -22,12 +22,12 @@
       "uuid" : "0D9A0000-0000-4000-8000-00000000A0DE"
     },
     "sequence" : 9,
-    "signature" : "YgWVcsBdhu5zQfQOj0nhA45QqQUlCUBdD0J+m5JfsV\/XFKQ+eo36hhDxc8isWUQzoh3jzqpqCrr9VdJ0wPiPDA=="
+    "signature" : "VJMw7WB9YS4xl4ayNzABoZOu58J2A5PyIvXHB4tMeRnu7tpdOAZ65\/KffiLx0lLPNqnFhvnFuPbwNKIZgYfPDg=="
   },
   "related" : {
     "sequence" : "9"
   },
-  "signatureBase64" : "YgWVcsBdhu5zQfQOj0nhA45QqQUlCUBdD0J+m5JfsV\/XFKQ+eo36hhDxc8isWUQzoh3jzqpqCrr9VdJ0wPiPDA==",
+  "signatureBase64" : "VJMw7WB9YS4xl4ayNzABoZOu58J2A5PyIvXHB4tMeRnu7tpdOAZ65\/KffiLx0lLPNqnFhvnFuPbwNKIZgYfPDg==",
   "signer" : {
     "algorithm" : "EdDSA",
     "curveType" : "Curve25519",

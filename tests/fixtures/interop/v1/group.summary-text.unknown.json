@@ -1,0 +1,54 @@
+{
+  "canonicalBase64" : "eyJjb2RlIjpudWxsLCJkaXNwbGF5IjoiRXQgc2FtbWVuZHJhZyBkZW5uZSB2ZXJzam9uZW4gaWtrZSBrYW4gbGVzZS4gUmVmLiAxYjVkwrcxNi4iLCJmaW5nZXJwcmludCI6IjFiNWTCtzE2IiwiZ2FwcyI6W3siaWQiOiJzdW1tYXJ5Iiwia2luZCI6Im1lc3NhZ2UiLCJsb2NhbGUiOiJuYi1OTyIsInNob3duTG9jYWxlIjpudWxsfV0sInRleHQiOiJFdCBzYW1tZW5kcmFnIGRlbm5lIHZlcnNqb25lbiBpa2tlIGthbiBsZXNlLiJ9",
+  "canonicalSHA256Hex" : "2eb0563de5d4df069af6e9929d63d4198b48b5092f0da89d328c9a24c2d63e38",
+  "description" : "A summary that is a sentence, not a code: never shown as given.",
+  "encodedBase64" : "eyJjYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwiY3JlZGVudGlhbHMiOnsidXJuOnV1aWQ6MDAwMC1hMSI6eyJob2xkZXIiOiJkaWQ6a2V5Ono2TWt0bVJRVnU1dllrWEViemVOQm9rTVlub3F4UXE5Yjl2djZGSm90aEE4elVIYiIsInJvbGVJRCI6InQ2ZzFiOHo1cjJuZCJ9fSwibG9jYWxlIjoibmItTk8iLCJuYW1lcyI6eyI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMiOiJBbGljZSIsIjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiI6IkJvYiIsImRpZDprZXk6ejZNa3RtUlFWdTV2WWtYRWJ6ZU5Cb2tNWW5vcXhRcTliOXZ2NkZKb3RoQTh6VUhiIjoiQWxpY2UifSwicGF5bG9hZFN1bW1hcnkiOiJHcnVwcGEgZ2lyIHJvbGxlbiDCq3N0dWRlbnTCuyB0aWwgQWxpY2UuIiwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.summary-text.unknown",
+  "object" : {
+    "catalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        }
+      ]
+    },
+    "credentials" : {
+      "urn:uuid:0000-a1" : {
+        "holder" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "roleID" : "t6g1b8z5r2nd"
+      }
+    },
+    "locale" : "nb-NO",
+    "names" : {
+      "6F1C2B0A-0000-4000-8000-00000000A11C" : "Alice",
+      "6F1C2B0A-0000-4000-8000-000000000B0B" : "Bob",
+      "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb" : "Alice"
+    },
+    "payloadSummary" : "Gruppa gir rollen «student» til Alice.",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "fingerprint" : "1b5d·16"
+  },
+  "type" : "GroupSummaryText"
+}

@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1zZWNvbmQiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjA3OjQwWiIsImtpbmQiOiJhYmFuZG9uZWQiLCJwcmV2aW91c1JlY29yZEhhc2giOiJmR0EwbkR1SkRSaHoxZU90VDBkSGZKQXBZS3VkcVN5V0pQRXRXcjRyVzVrPSIsInNlcXVlbmNlIjo5fQ==",
-  "canonicalSHA256Hex" : "8603d1c48542361454842c087e7eb11f72fd6af697cccef12ed13f686eed90b1",
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1zZWNvbmQiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjA3OjQwWiIsImtpbmQiOiJhYmFuZG9uZWQiLCJwcmV2aW91c1JlY29yZEhhc2giOiI0dDcreklCSERsVGt1aXc1TnFMVkV4eVRUdDQySW9cL2g0b3UyemRZamY2ND0iLCJzZXF1ZW5jZSI6OX0=",
+  "canonicalSHA256Hex" : "0da54399504743627c21e30b0edbf238ee3419e0dfabca85f88f41ce1ea72924",
   "description" : "A creation that did not finish. The anchor is never used again.",
-  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3Atc2Vjb25kIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowNzo0MFoiLCJraW5kIjoiYWJhbmRvbmVkIiwicHJldmlvdXNSZWNvcmRIYXNoIjoiZkdBMG5EdUpEUmh6MWVPdFQwZEhmSkFwWUt1ZHFTeVdKUEV0V3I0clc1az0iLCJzZXF1ZW5jZSI6OX0=",
+  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3Atc2Vjb25kIiwiY3JlYXRlZEF0IjoiMjAyNi0xMC0wMlQwOTowNzo0MFoiLCJraW5kIjoiYWJhbmRvbmVkIiwicHJldmlvdXNSZWNvcmRIYXNoIjoiNHQ3K3pJQkhEbFRrdWl3NU5xTFZFeHlUVHQ0MklvXC9oNG91MnpkWWpmNjQ9Iiwic2VxdWVuY2UiOjl9",
   "excludedTopLevelKeys" : [
 
   ],
@@ -23,11 +23,11 @@
     "anchor" : "entity:interop-second",
     "createdAt" : "2026-10-02T09:07:40Z",
     "kind" : "abandoned",
-    "previousRecordHash" : "fGA0nDuJDRhz1eOtT0dHfJApYKudqSyWJPEtWr4rW5k=",
+    "previousRecordHash" : "4t7+zIBHDlTkuiw5NqLVExyTTt42Io\/h4ou2zdYjf64=",
     "sequence" : 9
   },
   "related" : {
-    "recordHashBase64" : "hgPRxIVCNhRUhCwIfn6xH3L9avaXzM7xLtE\/aG7tkLE=",
+    "recordHashBase64" : "DaVDmVBHQ2J8IeMLDtvyOO40GeDfq8qF+I9Bzh6nKSQ=",
     "sequence" : "9"
   },
   "type" : "GroupLedgerRecord"

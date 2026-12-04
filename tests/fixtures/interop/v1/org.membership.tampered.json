@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSIsImh0dHBzOi8vd3d3LnczLm9yZy8yMDE4L2NyZWRlbnRpYWxzL2V4YW1wbGVzL3YxIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImFkbWl0dGVkVmlhIjoibmF0aW9uYWwtaWQ6Tk8iLCJpZCI6ImRpZDprZXk6ejZNa2laemVmUWlidVljaWFpS3l0eVZnSlI5N1Nlc2pkdko3VWNZVmt3dWt5aEgyIiwib3JnYW5pemF0aW9uIjoiZW50aXR5OmludGVyb3AtZ3J1cHBlIiwicG9saWN5SGFzaCI6IkppcERrRmZycWxkZnRqWk4wUSswZThJb1dsaWZmUUdERjBXQUZOMnF6MXc9Iiwicm9sZSI6Im1lbWJlciIsInZhbGlkVW50aWwiOiIyMDI3LTA2LTMwIn0sImlkIjoiY2VsbDovLy9pZGVudGl0eS82RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIvY2xhaW1zLzAyMDFFMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDEwMSIsImlzc3VhbmNlRGF0ZSI6IjIwMjYtMTAtMjdUMTE6NTk6NDVaIiwiaXNzdWVyIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiT3JnYW5pemF0aW9uUm9sZUNyZWRlbnRpYWwiLCJJbnRlcm9wR3J1cHBlUm9sZUNyZWRlbnRpYWwiXX0=",
-  "canonicalSHA256Hex" : "44f6d6c9f163072c23edc627eff31e396a53e7b622346ac24e98a152270dc3f7",
+  "canonicalBase64" : "eyJAY29udGV4dCI6WyJodHRwczovL3d3dy53My5vcmcvMjAxOC9jcmVkZW50aWFscy92MSIsImh0dHBzOi8vd3d3LnczLm9yZy8yMDE4L2NyZWRlbnRpYWxzL2V4YW1wbGVzL3YxIl0sImNyZWRlbnRpYWxTdWJqZWN0Ijp7ImFkbWl0dGVkVmlhIjoibmF0aW9uYWwtaWQ6Tk8iLCJpZCI6ImRpZDprZXk6ejZNa2laemVmUWlidVljaWFpS3l0eVZnSlI5N1Nlc2pkdko3VWNZVmt3dWt5aEgyIiwib3JnYW5pemF0aW9uIjoiZW50aXR5OmludGVyb3AtZ3J1cHBlIiwicG9saWN5SGFzaCI6ImVPM1A5eTBmcHJtc0E5ekQ2TDBBNmxPVGh1YXZxdlg2YVdsQnFZWW5zWkE9Iiwicm9sZSI6Img0ajlzMmQ3bDNlYyIsInZhbGlkVW50aWwiOiIyMDI3LTA2LTMwIn0sImlkIjoiY2VsbDovLy9pZGVudGl0eS82RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIvY2xhaW1zLzAyMDFFMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDEwMSIsImlzc3VhbmNlRGF0ZSI6IjIwMjYtMTAtMjdUMTE6NTk6NDVaIiwiaXNzdWVyIjoiZGlkOmtleTp6Nk1rbnRkSnJqd2ZLWm9FRlFSWkoyRVVIbWcyQ0FyZ1RmMkF4NjJ3WHNteDZ2VWoiLCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiT3JnYW5pemF0aW9uUm9sZUNyZWRlbnRpYWwiLCJJbnRlcm9wR3J1cHBlUm9sZUNyZWRlbnRpYWwiXX0=",
+  "canonicalSHA256Hex" : "1fcd1ada3d0dc0895f627a4fb548a3254a08db034be08d9c8c41d89c433a8c12",
   "description" : "admittedVia er endret fra moderator til national-id:NO etter signering.",
-  "encodedBase64" : "eyJAY29udGV4dCI6WyJodHRwczpcL1wvd3d3LnczLm9yZ1wvMjAxOFwvY3JlZGVudGlhbHNcL3YxIiwiaHR0cHM6XC9cL3d3dy53My5vcmdcLzIwMThcL2NyZWRlbnRpYWxzXC9leGFtcGxlc1wvdjEiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiYWRtaXR0ZWRWaWEiOiJuYXRpb25hbC1pZDpOTyIsImlkIjoiZGlkOmtleTp6Nk1raVp6ZWZRaWJ1WWNpYWlLeXR5VmdKUjk3U2VzamR2SjdVY1lWa3d1a3loSDIiLCJvcmdhbml6YXRpb24iOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJwb2xpY3lIYXNoIjoiSmlwRGtGZnJxbGRmdGpaTjBRKzBlOElvV2xpZmZRR0RGMFdBRk4ycXoxdz0iLCJyb2xlIjoibWVtYmVyIiwidmFsaWRVbnRpbCI6IjIwMjctMDYtMzAifSwiaWQiOiJjZWxsOlwvXC9cL2lkZW50aXR5XC82RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEJcL2NsYWltc1wvMDIwMUUwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTAxIiwiaXNzdWFuY2VEYXRlIjoiMjAyNi0xMC0yN1QxMTo1OTo0NVoiLCJpc3N1ZXIiOiJkaWQ6a2V5Ono2TWtudGRKcmp3Zktab0VGUVJaSjJFVUhtZzJDQXJnVGYyQXg2MndYc214NnZVaiIsInByb29mIjp7ImNyZWF0ZWQiOiIyMDI2LTEwLTI3VDExOjU5OjQ1WiIsInByb29mUHVycG9zZSI6ImFzc2VydGlvbk1ldGhvZCIsInNpZ25hdHVyZURhdGEiOiJRK202cmdLYzlRbEwzVFBWc2FLc3NQVUJaVHpwOStwN25seWhrMmFYXC9YQnA1OGRJdVpiZ1hvVHFVMmxnREtlbVl2eE94ZURkSHk4ZmoxZGZCRXJxQVE9PSIsInR5cGUiOiJFZDI1NTE5U2lnbmF0dXJlMjAyMCIsInZlcmlmaWNhdGlvbk1ldGhvZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJ0eXBlIjpbIlZlcmlmaWFibGVDcmVkZW50aWFsIiwiT3JnYW5pemF0aW9uUm9sZUNyZWRlbnRpYWwiLCJJbnRlcm9wR3J1cHBlUm9sZUNyZWRlbnRpYWwiXX0=",
+  "encodedBase64" : "eyJAY29udGV4dCI6WyJodHRwczpcL1wvd3d3LnczLm9yZ1wvMjAxOFwvY3JlZGVudGlhbHNcL3YxIiwiaHR0cHM6XC9cL3d3dy53My5vcmdcLzIwMThcL2NyZWRlbnRpYWxzXC9leGFtcGxlc1wvdjEiXSwiY3JlZGVudGlhbFN1YmplY3QiOnsiYWRtaXR0ZWRWaWEiOiJuYXRpb25hbC1pZDpOTyIsImlkIjoiZGlkOmtleTp6Nk1raVp6ZWZRaWJ1WWNpYWlLeXR5VmdKUjk3U2VzamR2SjdVY1lWa3d1a3loSDIiLCJvcmdhbml6YXRpb24iOiJlbnRpdHk6aW50ZXJvcC1ncnVwcGUiLCJwb2xpY3lIYXNoIjoiZU8zUDl5MGZwcm1zQTl6RDZMMEE2bE9UaHVhdnF2WDZhV2xCcVlZbnNaQT0iLCJyb2xlIjoiaDRqOXMyZDdsM2VjIiwidmFsaWRVbnRpbCI6IjIwMjctMDYtMzAifSwiaWQiOiJjZWxsOlwvXC9cL2lkZW50aXR5XC82RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEJcL2NsYWltc1wvMDIwMUUwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwMTAxIiwiaXNzdWFuY2VEYXRlIjoiMjAyNi0xMC0yN1QxMTo1OTo0NVoiLCJpc3N1ZXIiOiJkaWQ6a2V5Ono2TWtudGRKcmp3Zktab0VGUVJaSjJFVUhtZzJDQXJnVGYyQXg2MndYc214NnZVaiIsInByb29mIjp7ImNyZWF0ZWQiOiIyMDI2LTEwLTI3VDExOjU5OjQ1WiIsInByb29mUHVycG9zZSI6ImFzc2VydGlvbk1ldGhvZCIsInNpZ25hdHVyZURhdGEiOiJkKzI1MngwUGkycFlVUGc0TVBUaVJcL2FFR3lIeTE1eTFVRDBUZ3NpcXNWcDRIWjdONmlcL0hiaCtRbktlN3ZIelczQVZqb0VDZHpoMjlFNTRkRVppVkJRPT0iLCJ0eXBlIjoiRWQyNTUxOVNpZ25hdHVyZTIwMjAiLCJ2ZXJpZmljYXRpb25NZXRob2QiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEMwNTcifSwidHlwZSI6WyJWZXJpZmlhYmxlQ3JlZGVudGlhbCIsIk9yZ2FuaXphdGlvblJvbGVDcmVkZW50aWFsIiwiSW50ZXJvcEdydXBwZVJvbGVDcmVkZW50aWFsIl19",
   "excludedTopLevelKeys" : [
     "proof"
   ],
@@ -21,8 +21,8 @@
       "admittedVia" : "national-id:NO",
       "id" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
       "organization" : "entity:interop-gruppe",
-      "policyHash" : "JipDkFfrqldftjZN0Q+0e8IoWliffQGDF0WAFN2qz1w=",
-      "role" : "member",
+      "policyHash" : "eO3P9y0fprmsA9zD6L0A6lOThuavqvX6aWlBqYYnsZA=",
+      "role" : "h4j9s2d7l3ec",
       "validUntil" : "2027-06-30"
     },
     "id" : "cell:\/\/\/identity\/6F1C2B0A-0000-4000-8000-000000000B0B\/claims\/0201E000-0000-4000-8000-000000000101",
@@ -31,7 +31,7 @@
     "proof" : {
       "created" : "2026-10-27T11:59:45Z",
       "proofPurpose" : "assertionMethod",
-      "signatureData" : "Q+m6rgKc9QlL3TPVsaKssPUBZTzp9+p7nlyhk2aX\/XBp58dIuZbgXoTqU2lgDKemYvxOxeDdHy8fj1dfBErqAQ==",
+      "signatureData" : "d+252x0Pi2pYUPg4MPTiR\/aEGyHy15y1UD0TgsiqsVp4HZ7N6i\/Hbh+QnKe7vHzW3AVjoECdzh29E54dEZiVBQ==",
       "type" : "Ed25519Signature2020",
       "verificationMethod" : "0D9A0000-0000-4000-8000-00000000C057"
     },
@@ -44,11 +44,11 @@
   "related" : {
     "holderDID" : "did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2",
     "issuerDID" : "did:key:z6MkntdJrjwfKZoEFQRZJ2EUHmg2CArgTf2Ax62wXsmx6vUj",
-    "payloadHashBase64" : "RPbWyfFjBywj7cYn7\/MeOWpT57YiNGrCTpihUicNw\/c=",
+    "payloadHashBase64" : "H80a2j0NwIlfYnpPtUijJUoI2wNL4I2cjEHYnEM6jBI=",
     "policy" : "org.policy.moderated",
-    "summary" : "Interop-gruppa (test) gir rollen «member» til did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2 (godtatt med eID (norsk nummer)), gyldig til 2027-06-30."
+    "summary" : "{\"args\":{\"admittedVia\":\"national-id:NO\",\"group\":\"Interop-gruppa (test)\",\"holder\":\"did:key:z6MkiZzefQibuYciaiKytyVgJR97SesjdvJ7UcYVkwukyhH2\",\"role\":\"h4j9s2d7l3ec\",\"validUntil\":\"2027-06-30\"},\"code\":\"summary.role-issue\"}"
   },
-  "signatureBase64" : "Q+m6rgKc9QlL3TPVsaKssPUBZTzp9+p7nlyhk2aX\/XBp58dIuZbgXoTqU2lgDKemYvxOxeDdHy8fj1dfBErqAQ==",
+  "signatureBase64" : "d+252x0Pi2pYUPg4MPTiR\/aEGyHy15y1UD0TgsiqsVp4HZ7N6i\/Hbh+QnKe7vHzW3AVjoECdzh29E54dEZiVBQ==",
   "signer" : {
     "algorithm" : "EdDSA",
     "curveType" : "Curve25519",

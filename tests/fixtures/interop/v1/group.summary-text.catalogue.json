@@ -1,0 +1,54 @@
+{
+  "canonicalBase64" : "eyJjb2RlIjoic3VtbWFyeS5jYXRhbG9ndWUiLCJkaXNwbGF5IjoiUm9sbGVrYXRhbG9nIHYyOiBTdHVkZW50LCBGb3Jza2VyLCBVa2plbnQgcm9sbGUgKDg2OGHCtzE4KS4gUmVmLiBkNWFlwrcyNy4iLCJmaW5nZXJwcmludCI6ImQ1YWXCtzI3IiwiZ2FwcyI6W3siaWQiOiJjNXg4cjF0NHk3dWkiLCJraW5kIjoicm9sZSIsImxvY2FsZSI6Im5iLU5PIiwic2hvd25Mb2NhbGUiOm51bGx9XSwidGV4dCI6IlJvbGxla2F0YWxvZyB2MjogU3R1ZGVudCwgRm9yc2tlciwgVWtqZW50IHJvbGxlICg4NjhhwrcxOCkuIn0=",
+  "canonicalSHA256Hex" : "7350bcd0275a2b61f6726942a79f2b939aec7de71842d6e111b14763e3b6cce2",
+  "description" : "A catalogue proposal, named from the proposed catalogue; a role it does not label gets a placeholder.",
+  "encodedBase64" : "eyJjYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwiY3JlZGVudGlhbHMiOnsidXJuOnV1aWQ6MDAwMC1hMSI6eyJob2xkZXIiOiJkaWQ6a2V5Ono2TWt0bVJRVnU1dllrWEViemVOQm9rTVlub3F4UXE5Yjl2djZGSm90aEE4elVIYiIsInJvbGVJRCI6InQ2ZzFiOHo1cjJuZCJ9fSwibG9jYWxlIjoibmItTk8iLCJuYW1lcyI6eyI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMiOiJBbGljZSIsIjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiI6IkJvYiIsImRpZDprZXk6ejZNa3RtUlFWdTV2WWtYRWJ6ZU5Cb2tNWW5vcXhRcTliOXZ2NkZKb3RoQTh6VUhiIjoiQWxpY2UifSwicGF5bG9hZFN1bW1hcnkiOiJ7XCJhcmdzXCI6e1wicm9sZXNcIjpbXCJ0NmcxYjh6NXIybmRcIixcInkzdzdlMXU5aTRvZlwiLFwiYzV4OHIxdDR5N3VpXCJdLFwidmVyc2lvblwiOlwiMlwifSxcImNvZGVcIjpcInN1bW1hcnkuY2F0YWxvZ3VlXCJ9IiwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.summary-text.catalogue",
+  "object" : {
+    "catalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        }
+      ]
+    },
+    "credentials" : {
+      "urn:uuid:0000-a1" : {
+        "holder" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "roleID" : "t6g1b8z5r2nd"
+      }
+    },
+    "locale" : "nb-NO",
+    "names" : {
+      "6F1C2B0A-0000-4000-8000-00000000A11C" : "Alice",
+      "6F1C2B0A-0000-4000-8000-000000000B0B" : "Bob",
+      "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb" : "Alice"
+    },
+    "payloadSummary" : "{\"args\":{\"roles\":[\"t6g1b8z5r2nd\",\"y3w7e1u9i4of\",\"c5x8r1t4y7ui\"],\"version\":\"2\"},\"code\":\"summary.catalogue\"}",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "fingerprint" : "d5ae·27"
+  },
+  "type" : "GroupSummaryText"
+}

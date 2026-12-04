@@ -1,0 +1,54 @@
+{
+  "canonicalBase64" : "eyJjb2RlIjoic3VtbWFyeS5zdGF0dXMtbGlzdC1nZW5lc2lzIiwiZGlzcGxheSI6IlRvbSBzdGF0dXNsaXN0ZSB2ZWQgb3BwcmV0dGVsc2VuLiBSZWYuIGE2MjHCtzk2LiIsImZpbmdlcnByaW50IjoiYTYyMcK3OTYiLCJnYXBzIjpbXSwidGV4dCI6IlRvbSBzdGF0dXNsaXN0ZSB2ZWQgb3BwcmV0dGVsc2VuLiJ9",
+  "canonicalSHA256Hex" : "38f62c1423f12b27714f7b8704ecdaf57bf898b8fa704e8f6eca8f6b11ed378d",
+  "description" : "The empty status list at genesis.",
+  "encodedBase64" : "eyJjYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwiY3JlZGVudGlhbHMiOnsidXJuOnV1aWQ6MDAwMC1hMSI6eyJob2xkZXIiOiJkaWQ6a2V5Ono2TWt0bVJRVnU1dllrWEViemVOQm9rTVlub3F4UXE5Yjl2djZGSm90aEE4elVIYiIsInJvbGVJRCI6InQ2ZzFiOHo1cjJuZCJ9fSwibG9jYWxlIjoibmItTk8iLCJuYW1lcyI6eyI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMiOiJBbGljZSIsIjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiI6IkJvYiIsImRpZDprZXk6ejZNa3RtUlFWdTV2WWtYRWJ6ZU5Cb2tNWW5vcXhRcTliOXZ2NkZKb3RoQTh6VUhiIjoiQWxpY2UifSwicGF5bG9hZFN1bW1hcnkiOiJ7XCJhcmdzXCI6e30sXCJjb2RlXCI6XCJzdW1tYXJ5LnN0YXR1cy1saXN0LWdlbmVzaXNcIn0iLCJ0aW1lWm9uZUlEIjoiRXVyb3BlXC9Pc2xvIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.summary-text.status-list-genesis",
+  "object" : {
+    "catalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        }
+      ]
+    },
+    "credentials" : {
+      "urn:uuid:0000-a1" : {
+        "holder" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "roleID" : "t6g1b8z5r2nd"
+      }
+    },
+    "locale" : "nb-NO",
+    "names" : {
+      "6F1C2B0A-0000-4000-8000-00000000A11C" : "Alice",
+      "6F1C2B0A-0000-4000-8000-000000000B0B" : "Bob",
+      "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb" : "Alice"
+    },
+    "payloadSummary" : "{\"args\":{},\"code\":\"summary.status-list-genesis\"}",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "fingerprint" : "a621·96"
+  },
+  "type" : "GroupSummaryText"
+}

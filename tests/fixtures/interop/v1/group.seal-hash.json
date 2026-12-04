@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY3VzdG9kaWFuS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiY3VzdG9kaWFuIiwicHVibGljS2V5IjoiZlYwTzNBWStkRkZzbGRLdHRpOGtBQnFBcjBya21vc0k2RmxHQjhGU1p2UT0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBDMDU3In0sImRpc3BsYXlOYW1lIjoiSW50ZXJvcCBHcm91cCAodGVzdCkiLCJmb3VuZGVycyI6W3siYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9LHsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJib2IiLCJwdWJsaWNLZXkiOiJQU2huNUpiYWFLVDBscHpISEZnYzRmcThJQkRHNFd5T2tkWkwwVWVmdXpFPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIifV0sImluaXRpYWxQb2xpY3lIYXNoIjoiaUh0NFpZOE9CcXZkd2VVUkR5eDEzOXRRdnc4NEZcL2VBSlZYZEc4UDVzZ3c9Iiwia2luZCI6Im9yZ2FuaXphdGlvbiIsInNlYWxlZEF0IjoiMjAyNi0xMC0wMVQwMDowMDowMFoiLCJ2ZXJzaW9uIjoxfQ==",
-  "canonicalSHA256Hex" : "70ba96e858363cef8326c088b9170d1f5e380efeb7c6c2234401c09909c642f9",
+  "canonicalBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY3VzdG9kaWFuS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiY3VzdG9kaWFuIiwicHVibGljS2V5IjoiZlYwTzNBWStkRkZzbGRLdHRpOGtBQnFBcjBya21vc0k2RmxHQjhGU1p2UT0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBDMDU3In0sImRpc3BsYXlOYW1lIjoiSW50ZXJvcCBHcm91cCAodGVzdCkiLCJmb3VuZGVycyI6W3siYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9LHsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJib2IiLCJwdWJsaWNLZXkiOiJQU2huNUpiYWFLVDBscHpISEZnYzRmcThJQkRHNFd5T2tkWkwwVWVmdXpFPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMDBCMEIifV0sImluaXRpYWxQb2xpY3lIYXNoIjoibGkydVwvWEJDMDVOclBHeUY5d3ozUEFoeVpGN2VrNVZXa0k5U0t0MTc1TVU9Iiwia2luZCI6Im9yZ2FuaXphdGlvbiIsInNlYWxlZEF0IjoiMjAyNi0xMC0wMVQwMDowMDowMFoiLCJ2ZXJzaW9uIjoxfQ==",
+  "canonicalSHA256Hex" : "33f6a26b0b92f87129abc2012ae07e989a615a1941451e2f000725465614d5bf",
   "description" : "The genesis seal the definition gives, before any founder has signed. canonicalSHA256Hex is the seal hash a stored vault must match.",
-  "encodedBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY2VsbE93bmVyS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtY2VsbC1vd25lciIsInB1YmxpY0tleSI6Ikxwa2J5K2lkekt4NXV4UGlXMkd1aVFHeGQzelZQa2JLa1lPYkszVGVpem89IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEUxMSJ9LCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImN1c3RvZGlhbiIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIiwiZm91bmRlcnMiOlt7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSx7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn1dLCJnZW5lc2lzT3BlblVudGlsIjoiMjAyNi0xMC0wOFQwMDowMDowMFoiLCJpbml0aWFsUm9sZXMiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InN0dWRlbnQiLCJsYWJlbCI6IlN0dWRlbnQifSx7ImlkIjoicmVzZWFyY2hlciIsImxhYmVsIjoiRm9yc2tlciAocmVzZWFyY2hlcikifV19LCJrZXlDdXN0b2R5Ijoic29mdHdhcmVUZXN0S2V5QWxsb3dlZCIsIm1lc3NhZ2VzIjp7InByb3Bvc2FsLnJ1bGUiOiJSZWdlbCDCq3tydWxlfcK7IGtyZXZlciB7cmVxdWlyZXN9LiB7YXBwcm92ZWR9IGhhciBnb2RramVudC4iLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIn0sIm5hbWVzIjp7Imdyb3VwIjoiSW50ZXJvcEdyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifSwib3duZXJzaGlwVGVtcGxhdGVJRCI6InJvbGVzLW9uZS1nb3Zlcm5hbmNlLWFsbCIsInB1cnBvc2VQcmVmaXgiOiJwdXJwb3NlOlwvXC90ZXN0LmludGVyb3AtZ3JvdXAuIiwic2VhbGVkQXQiOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiIsInRpbWVab25lSUQiOiJFdXJvcGVcL09zbG8ifQ==",
+  "encodedBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY2VsbE93bmVyS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtY2VsbC1vd25lciIsInB1YmxpY0tleSI6Ikxwa2J5K2lkekt4NXV4UGlXMkd1aVFHeGQzelZQa2JLa1lPYkszVGVpem89IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEUxMSJ9LCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImN1c3RvZGlhbiIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIiwiZm91bmRlcnMiOlt7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSx7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn1dLCJnZW5lc2lzT3BlblVudGlsIjoiMjAyNi0xMC0wOFQwMDowMDowMFoiLCJpbml0aWFsUm9sZXMiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwia2V5Q3VzdG9keSI6InNvZnR3YXJlVGVzdEtleUFsbG93ZWQiLCJsb2NhbGUiOiJuYi1OTyIsIm1lc3NhZ2VzIjp7InByb3Bvc2FsLnJ1bGUiOiLCq3tydWxlfcK7IGtyZXZlciB7cmVxdWlyZXN9LiB7YXBwcm92ZWR9IGhhciBnb2RramVudC4iLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIn0sIm5hbWVzIjp7Imdyb3VwIjoiSW50ZXJvcEdyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJvd25lcnNoaXBUZW1wbGF0ZUlEIjoidDVtbGRhc3k2YW43IiwicHVycG9zZVByZWZpeCI6InB1cnBvc2U6XC9cL3Rlc3QuaW50ZXJvcC1ncm91cC4iLCJzZWFsZWRBdCI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
   "excludedTopLevelKeys" : [
 
   ],
@@ -51,32 +51,40 @@
       "mode" : "closed",
       "roles" : [
         {
-          "id" : "student",
-          "label" : "Student"
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
         },
         {
-          "id" : "researcher",
-          "label" : "Forsker (researcher)"
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
         }
       ]
     },
     "keyCustody" : "softwareTestKeyAllowed",
+    "locale" : "nb-NO",
     "messages" : {
-      "proposal.rule" : "Regel «{rule}» krever {requires}. {approved} har godkjent.",
+      "proposal.rule" : "«{rule}» krever {requires}. {approved} har godkjent.",
       "requires.all" : "alle eiere"
     },
     "names" : {
       "group" : "InteropGroup",
       "vault" : "InteropVault"
     },
-    "ownershipTemplateID" : "roles-one-governance-all",
+    "ownerRoleID" : "q7f2k9m4x1ta",
+    "ownershipTemplateID" : "t5mldasy6an7",
     "purposePrefix" : "purpose:\/\/test.interop-group.",
     "sealedAt" : "2026-10-01T00:00:00Z",
     "timeZoneID" : "Europe\/Oslo"
   },
   "related" : {
-    "expectedSealHashBase64" : "cLqW6Fg2PO+DJsCIuRcNH144Dv63xsIjRAHAmQnGQvk=",
-    "initialPolicyHashBase64" : "iHt4ZY8OBqvdweURDyx139tQvw84F\/eAJVXdG8P5sgw="
+    "expectedSealHashBase64" : "M\/aiawuS+HEpq8IBKuB+mJphWhlBRR4vAAclRlYU1b8=",
+    "initialPolicyHashBase64" : "li2u\/XBC05NrPGyF9wz3PAhyZF7ek5VWkI9SKt175MU="
   },
   "type" : "GroupDefinitionSeal"
 }

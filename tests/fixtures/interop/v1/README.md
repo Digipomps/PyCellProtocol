@@ -81,11 +81,11 @@ The `org.*` cases come from `Tests/CellBaseTests/InteropFixturesV1OrganizationCa
 
 | Type | Excluded | Verdict |
 |---|---|---|
-| `GovernancePolicy` | nothing, unsigned | `valid`; `related.policyHashBase64` is SHA-256 of the canonical bytes |
+| `GovernancePolicy` | nothing, unsigned | `valid`, or for `org.policy-validate.*` the `GovernancePolicyValidationError` case name (`memberRoleMissing`, …); `related.policyHashBase64` is SHA-256 of the canonical bytes |
 | `OrganizationGenesisSeal` | `signatures` | `OrganizationGenesisSeal.verify(initialPolicy:)` against `related.policy`: `valid` or the error case name (`founderSignatureInvalid`, `unexpectedSigner`, ...) |
 | `OrganizationActionProposal` | nothing, unsigned | `valid`; `related.proposalHashBase64` is what approvals sign |
 | `OrganizationApproval` | `signature` | `valid` or `bad_signature` |
-| `ApprovalBundle` | nothing, unsigned | `GovernancePolicyEvaluator.evaluate` against `related.policy` at `verifyAt`: `met:<ruleID>:<clauseIndex>` or the `GovernanceEvaluationError` case name |
+| `ApprovalBundle` | nothing, unsigned | `GovernancePolicyEvaluator.decide` against `related.policy` at `verifyAt`: `met:<ruleID>:<clauseIndex>` or the `GovernanceEvaluationError` case name. A `policy.amend` proposal is evaluated under the rule `amendmentRuleID` names only; any other action class under every rule covering it |
 | `VCClaim` (role) | `proof` | `valid` or `invalid`. Signed by `custodian`; `related.payloadHashBase64` is the hash the owners approve |
 | `OrganizationRoleStatusList` | `signature` | `valid` or `bad_signature`, verified with the key inside `issuerDID` (did:key) |
 
@@ -95,6 +95,28 @@ The evaluator rules a port must copy exactly:
 - A person who approves twice counts once.
 - A clause's role counts are filled with distinct people, trying people in sorted uuid order.
 - When no candidate rule holds, the error is the first gate failure (exclusion, limit, fresh auth) if any rule had one, otherwise the first `clauseNotSatisfied`.
+- The candidate rules are the rules whose `actionClasses` hold the proposal's action class or `*`, in policy order; for `policy.amend` only the rule `amendmentRuleID` names (`noRuleCoversAction` when it does not cover `policy.amend`). `org.bundle.amend-two-rules.*` has a first rule that also covers `policy.amend` with one owner: one owner is refused, both are `met:<amendmentRuleID>:0`.
+
+A policy says itself which role owns the group (`ownerRoleID`) and which role a
+membership credential carries (`memberRoleID`); no code knows a role by a
+word. Genesis and every amendment refuse a policy, in this order, when: a role
+of a member or of a role count, `ownerRoleID` or `memberRoleID` is not a role
+id (`invalidRoleID`); a rule id is not an id of the same format
+(`invalidRuleID`) or is used by two rules (`duplicateRuleID`), checked in
+rule order; no member holds `ownerRoleID` (`ownerRoleNotHeld`);
+`amendmentRuleID` names no rule (`amendmentRuleMissing`); no role count of
+that rule requires `ownerRoleID` (`ownerRoleNotRequiredByAmendmentRule`); a
+rule names a `membership.*` action class and `memberRoleID` is absent
+(`memberRoleMissing`); `memberRoleID` equals `ownerRoleID`
+(`memberRoleIsOwnerRole`) or is required by any role count
+(`memberRoleApproves`). A wildcard rule (`*`) does not count as covering
+`membership.*`. A role, rule or template id is 12 bytes of ASCII `a-z0-9-`,
+checked as written, and means nothing: the template ids and rule ids the
+ownership templates use are fixed constants (`OwnershipAgreement`), copied
+as they are.
+The vault signs a credential under `membership.admit` only when its role is
+the policy's `memberRoleID`, and under `role.issue` only when it is not; a
+credential carries `admittedVia` exactly when its role is `memberRoleID`.
 
 `org.access-matrix.json` is not a signed case but a shared table: seven
 scenarios (valid, wrong role, revoked, expired, tampered, issuer not trusted,
@@ -125,8 +147,10 @@ What `canonicalBase64` holds, and what its SHA-256 is, depends on `type`:
 | `GroupProposalEvent` | one event of a group's own log | `"haven.group.proposal-event.v1\n"` + the canonical event | the event hash |
 | `GroupDisplayName` | `{"displayName":..}` | the folded name as UTF-8 | not used |
 | `GroupContract` | keys, grants, refusal codes, sentence codes and placeholders of the two cells, and the node directory's keys and template | the same | not used |
+| `GroupMembershipContract` | the membership cell's keys, its template's one condition, the group cell's condition, policies, presented descriptors and verdicts | the same | not used; `expect.verdict` is `valid` |
 | `GroupRoleAgreementTemplate` | an Agreement template whose one condition is `{"type":"groupRole","condition":{..}}` | the template decoded and encoded again, sorted keys | not used; `expect.verdict` is `valid` |
 | `GroupRoleAgreementTemplateRefused` | the same template with one field of the condition changed | the input, unchanged | not used; `expect.verdict` is a fault code or `undecodable` |
+| `GroupSummaryText` | a signed summary with what it is shown with: `payloadSummary`, `locale`, `catalogue`, `policy` and `nextPolicy` (optional), `names` (identity to name), `credentials` (id to `roleID` and `holder`), `timeZoneID` | `{"code","display","fingerprint","gaps","text"}`, sorted keys; `code` is null for a summary that is not a code; each gap is `{"id","kind","locale","shownLocale"}`, `shownLocale` null when a placeholder was shown | not used; `related.fingerprint` is the summary's fingerprint |
 
 Rules another implementation must match:
 
@@ -138,6 +162,22 @@ Rules another implementation must match:
 - JSON `null` is never read as a key left out: a definition that holds a
   `null` anywhere is refused with `null_value`, as a file and as a record.
   A writer leaves the key out.
+- A role of a closed catalogue is `{"id":..,"labels":{<language tag>:<label>}}`
+  (iteration 6). A role has 1 to 16 labels. A language tag is 2 or 3 ASCII
+  letters, then any number of `-` and 1 to 8 ASCII letters or digits, at most
+  35 bytes, checked as written. A label is not empty, has no white space at
+  either end, and follows the text rules for text a person reads. Two roles
+  may not have the same label in one language, compared folded as display
+  names are (`duplicate_role_label`). A role with `label` (one string) is
+  refused as an unknown key. The definition may name its language
+  (`locale`, a language tag, `invalid_locale` otherwise); it is outside the
+  definition hash, like the catalogue and the sentences, and is written in
+  the canonical bytes only when present.
+- A role id (of the catalogue, and the definition's required `ownerRoleID`)
+  is exactly 12 bytes of ASCII `a-z0-9-`, checked as written: nothing is
+  trimmed or normalised first (`invalid_role_catalogue`,
+  `invalid_owner_role_id`). It means nothing; the label is what a person
+  reads. `ownerRoleID` is in the definition hash and in policy version 1.
 - An anchor is `entity:<slug>`, the slug 3 to 48 of `a-z0-9-`, starting and
   ending with a letter or digit. A cell name is 3 to 64 ASCII characters, a
   letter first, then letters, digits, `-` or `_`; the two names differ when
@@ -177,6 +217,61 @@ Rules another implementation must match:
   32 random bytes, used once, valid at most 120 seconds and kept in memory
   only. One approver holds at most 16 at a time; asking for one more drops
   that approver's oldest.
+
+### Labels and signed summaries
+
+`group-labels.v1.json` is not a case: it is the labels CellBase ships, in the
+`haven.localization-catalog.v1` envelope (namespace `haven.group-labels`),
+keyed by message key, with `nb-NO` and `en-US` for every key. Swift carries
+it as a string literal (`GroupLabelsData.swift`, generated by
+`Scripts/generate-group-labels.py`; a test checks the bytes are the same).
+Python and Go copy the file. Keys: `action.<action class>` (and `action.*`),
+`template.<template id>`, `role.owner`, `role.moderator`, `role.member`,
+`role.unknown`, `admitted-via.<value>`, `label.placeholder`,
+`identity.short`, `credential.short`, `separator.list`, `format.date` and
+`summary.*`. The operator's message table has no code for any of these:
+`rule.*`, `agreement.template.*`, `action.*` and `catalogue.summary*` are
+unknown codes there.
+
+A proposal's `payloadSummary` is language neutral: the canonical JSON of
+`{"args":{..},"code":..}`, each argument a string or a list of strings.
+Codes: `summary.role-issue` (`group`, `holder`, `role`, `validUntil`, and
+`cohort`, `admittedVia` when the credential has them),
+`summary.role-revoke` (`group`, `count`, `credentials` sorted, `sequence`),
+`summary.status-list-genesis` (no arguments), `summary.policy-amend` and
+`summary.catalogue` / `summary.catalogue-open` (`version`, and `roles` in
+catalogue order). For `summary.policy-amend` every argument but `from` and
+`to` is present only when something changed: `granted`, `withdrawn`
+(`"<roleID> <uuid>"`, sorted), `membersChanged` (uuids of members whose
+entry changed while their roles did not), `membershipRule` (`added`,
+`removed`, `changed`, over the rules naming a `membership.*` class),
+`actions` (the action classes of every rule added, removed or changed under
+its id, sorted), `amendmentRuleID`, `ownerRoleID`, `memberRoleID` (`""`
+when removed), `template`, `rolesAdded`, `rolesRemoved` (sorted).
+
+Showing a summary (`GroupSummaryText`):
+
+- A label is looked up as `LocalizationDefaults.resolveText`: the language
+  asked for, its base language, then `nb-NO`, `nb`, `en-US`, `en`, then the
+  first language in sorted order. Keys are read in sorted order. A label
+  shown from another language than the one asked for is a gap.
+- A role is named by its catalogue labels; when the catalogue has none, by
+  its place in the policy (`policy` for what it was, `nextPolicy` for what an
+  amendment makes it): `ownerRoleID` is `role.owner`, a role the membership
+  rule requires other than the owner role is `role.moderator`, `memberRoleID`
+  is `role.member`. Otherwise `label.placeholder` with `role.unknown` and the
+  fingerprint of the id, and a gap with `shownLocale` null. An id is never
+  shown.
+- The fingerprint of a text is the first three bytes of its SHA-256 in lower
+  case hex, the first four characters, `·` (U+00B7), the last two.
+- An identity is its name in `names`, or `identity.short` with the last four
+  characters of its id. A credential not in `credentials` is
+  `credential.short`. Dates are `format.date` (`dd`, `MM`, `yyyy`) in
+  `timeZoneID`.
+- The summary's sentences are joined with one space; `display` is `text`, a
+  space and `summary.reference`. A `{name}` is replaced once; a value is
+  never read as a pattern.
+- Gaps are listed once each, in the order they were found.
 
 ### The node ledger
 
@@ -268,8 +363,10 @@ out), `credentialKeypath` and `trustContextID`; every one but
 (`undecodable`). It is checkable only when, in this order: the anchor is an
 anchor (`invalid_anchor`); the issuer starts with `did:key:` and has at least
 one character after it, untrimmed (`issuer_not_did_key`: `did:key:` alone is
-refused); the role is not empty after trimming white space (`role_missing`:
-a role of white space only is refused); the keypath, after trimming white
+refused); the role is not empty (`role_missing`), and is a role id as
+written, untrimmed: exactly 12 characters of ASCII `[a-z0-9-]`
+(`role_invalid`: a role of white space only, a word such as `Student`, or
+an id with white space at an end is refused); the keypath, after trimming white
 space at both ends, starts with `identity.` and has at least one character
 after it (`keypath_not_requesters`: ` identity.claims.x` is checkable,
 `identity.` alone is not); and the trust context is not empty after trimming
@@ -281,6 +378,34 @@ The verdict is the first fault, else `valid`. A runtime that evaluates the
 condition meets it only when the presented role is good on the group's
 mirrored status list and the node's TrustedIssuers trusts the issuer for
 `trustContextID`.
+
+### The membership cell (`group.membership-contract`)
+
+Iteration 6, `access-in-agreement`. A group's moderators admit and remove
+members through a cell of their own (label `membership`, cell name the group
+cell's name followed by `-membership`). Its template grants `proposals.mine`
+(`r---`) and `admit.propose`, `revoke.propose`, `proposal.challenge`,
+`proposal.approve` and `proposal.reject` (`-w--`), and nothing else; its one
+condition is a `lookup` on `target.admission.admitted`, as the group cell's.
+The group cell's keys and template are unchanged (`group.contract`).
+
+What the membership cell's `admission.admitted` answers is a function of the
+policy in force and the presented descriptor only. Under `verdicts`, for
+each `policy` (under `policies`, the policy object and its hash) and each
+`presented` descriptor (under `presented`):
+
+- `membershipAdmitted` is true exactly when the policy names a
+  `memberRoleID`, and a member whose descriptor has the same `uuid`,
+  `publicKey`, `algorithm` and `curveType` as the presented one (the display
+  name plays no part) holds a role that a requirement of a clause of a rule
+  requires, where the rule's `actionClasses` names `membership.admit` or
+  `membership.revoke` itself. A wildcard (`*`) rule names neither.
+- `groupAdmitted` is the group cell's condition in a ready group: a member
+  with the same key holding `ownerRoleID`.
+
+A runtime that serves the cells asks the condition again at every call. The
+signing rule in the vault decides whether the group acts; the condition only
+decides who reaches the cell's keys.
 
 ## Regenerating
 

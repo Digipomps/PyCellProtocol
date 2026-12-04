@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "eyJtb2RlIjoiY2xvc2VkIiwicm9sZXMiOlt7ImlkIjoic3R1ZGVudCIsImxhYmVsIjoiU3R1ZGVudCJ9LHsiaWQiOiJyZXNlYXJjaGVyIiwibGFiZWwiOiJGb3Jza2VyIChyZXNlYXJjaGVyKSJ9XX0=",
-  "canonicalSHA256Hex" : "3abd1a5cf3282e64269eef96f91bcf9f10a732c655dcad00b8a88a8f0bf577d7",
+  "canonicalBase64" : "eyJtb2RlIjoiY2xvc2VkIiwicm9sZXMiOlt7ImlkIjoidDZnMWI4ejVyMm5kIiwibGFiZWxzIjp7ImVuLVVTIjoiU3R1ZGVudCIsIm5iLU5PIjoiU3R1ZGVudCJ9fSx7ImlkIjoieTN3N2UxdTlpNG9mIiwibGFiZWxzIjp7ImVuLVVTIjoiUmVzZWFyY2hlciIsIm5iLU5PIjoiRm9yc2tlciJ9fV19",
+  "canonicalSHA256Hex" : "1e1863b4757083957c05f6917bb3cca5353bbc52910438b238f2a2e8346a181c",
   "description" : "A closed catalogue lists its roles in order.",
-  "encodedBase64" : "eyJtb2RlIjoiY2xvc2VkIiwicm9sZXMiOlt7ImlkIjoic3R1ZGVudCIsImxhYmVsIjoiU3R1ZGVudCJ9LHsiaWQiOiJyZXNlYXJjaGVyIiwibGFiZWwiOiJGb3Jza2VyIChyZXNlYXJjaGVyKSJ9XX0=",
+  "encodedBase64" : "eyJtb2RlIjoiY2xvc2VkIiwicm9sZXMiOlt7ImlkIjoidDZnMWI4ejVyMm5kIiwibGFiZWxzIjp7ImVuLVVTIjoiU3R1ZGVudCIsIm5iLU5PIjoiU3R1ZGVudCJ9fSx7ImlkIjoieTN3N2UxdTlpNG9mIiwibGFiZWxzIjp7ImVuLVVTIjoiUmVzZWFyY2hlciIsIm5iLU5PIjoiRm9yc2tlciJ9fV19",
   "excludedTopLevelKeys" : [
 
   ],
@@ -16,12 +16,18 @@
     "mode" : "closed",
     "roles" : [
       {
-        "id" : "student",
-        "label" : "Student"
+        "id" : "t6g1b8z5r2nd",
+        "labels" : {
+          "en-US" : "Student",
+          "nb-NO" : "Student"
+        }
       },
       {
-        "id" : "researcher",
-        "label" : "Forsker (researcher)"
+        "id" : "y3w7e1u9i4of",
+        "labels" : {
+          "en-US" : "Researcher",
+          "nb-NO" : "Forsker"
+        }
       }
     ]
   },

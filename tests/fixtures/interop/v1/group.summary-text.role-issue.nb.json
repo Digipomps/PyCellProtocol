@@ -1,0 +1,160 @@
+{
+  "canonicalBase64" : "eyJjb2RlIjoic3VtbWFyeS5yb2xlLWlzc3VlIiwiZGlzcGxheSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIGdpciByb2xsZW4gwqtGb3Jza2VywrsgdGlsIEFsaWNlIGkga3VsbGV0IEgyMDI2LCBneWxkaWcgdGlsIDMwLjA2LjIwMjcuIFJlZi4gMTNmNMK3ZWUuIiwiZmluZ2VycHJpbnQiOiIxM2Y0wrdlZSIsImdhcHMiOltdLCJ0ZXh0IjoiSW50ZXJvcCBHcm91cCAodGVzdCkgZ2lyIHJvbGxlbiDCq0ZvcnNrZXLCuyB0aWwgQWxpY2UgaSBrdWxsZXQgSDIwMjYsIGd5bGRpZyB0aWwgMzAuMDYuMjAyNy4ifQ==",
+  "canonicalSHA256Hex" : "08e300ea73f274f1556f035a4a006683f41bfd82e40ae0c8ac665e7771e1f1d1",
+  "description" : "A role with a cohort, in the group's language.",
+  "encodedBase64" : "eyJjYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwiY3JlZGVudGlhbHMiOnsidXJuOnV1aWQ6MDAwMC1hMSI6eyJob2xkZXIiOiJkaWQ6a2V5Ono2TWt0bVJRVnU1dllrWEViemVOQm9rTVlub3F4UXE5Yjl2djZGSm90aEE4elVIYiIsInJvbGVJRCI6InQ2ZzFiOHo1cjJuZCJ9fSwibG9jYWxlIjoibmItTk8iLCJuYW1lcyI6eyI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMiOiJBbGljZSIsIjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiI6IkJvYiIsImRpZDprZXk6ejZNa3RtUlFWdTV2WWtYRWJ6ZU5Cb2tNWW5vcXhRcTliOXZ2NkZKb3RoQTh6VUhiIjoiQWxpY2UifSwicGF5bG9hZFN1bW1hcnkiOiJ7XCJhcmdzXCI6e1wiY29ob3J0XCI6XCJIMjAyNlwiLFwiZ3JvdXBcIjpcIkludGVyb3AgR3JvdXAgKHRlc3QpXCIsXCJob2xkZXJcIjpcImRpZDprZXk6ejZNa3RtUlFWdTV2WWtYRWJ6ZU5Cb2tNWW5vcXhRcTliOXZ2NkZKb3RoQTh6VUhiXCIsXCJyb2xlXCI6XCJ5M3c3ZTF1OWk0b2ZcIixcInZhbGlkVW50aWxcIjpcIjIwMjctMDYtMzBUMjE6NTk6NTlaXCJ9LFwiY29kZVwiOlwic3VtbWFyeS5yb2xlLWlzc3VlXCJ9IiwicG9saWN5Ijp7ImFtZW5kbWVudFJ1bGVJRCI6ImlycDIya3RlZWV0NSIsImV2aWRlbmNlIjpbeyJraW5kIjoib3duZXJzaGlwQWdyZWVtZW50IiwicmVmZXJlbmNlIjoidDVtbGRhc3k2YW43In1dLCJtZW1iZXJSb2xlSUQiOiJoNGo5czJkN2wzZWMiLCJtZW1iZXJzIjpbeyJpZGVudGl0eSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImFsaWNlIiwicHVibGljS2V5IjoiMUtxbnpEbGprTmhpalkwRVhoK0Y3eWVtM3lTOXNIM01NZm5vOUtEYjRRWT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBBMTFDIn0sInJvbGVzIjpbInE3ZjJrOW00eDF0YSJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwicnVsZXMiOlt7ImFjdGlvbkNsYXNzZXMiOlsicm9sZS5pc3N1ZSIsInJvbGUucmV2b2tlIiwicm9sZS5zdGF0dXMucHVibGlzaCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjEsInJvbGUiOiJxN2YyazltNHgxdGEifV19XSwiZXhjbHVkZWRBY3Rpb25zIjpbXSwicmVxdWlyZXNGcmVzaEF1dGgiOmZhbHNlLCJydWxlSUQiOiJ6anZzMjFhamJyeDgifSx7ImFjdGlvbkNsYXNzZXMiOlsicG9saWN5LmFtZW5kIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6MSwicm9sZSI6InE3ZjJrOW00eDF0YSJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6ImlycDIya3RlZWV0NSJ9LHsiYWN0aW9uQ2xhc3NlcyI6WyJtZW1iZXJzaGlwLmFkbWl0IiwibWVtYmVyc2hpcC5yZXZva2UiXSwiYW55T2YiOlt7ImRpc3RpbmN0UGVyc29ucyI6dHJ1ZSwicmVxdWlyZW1lbnRzIjpbeyJtaW5pbXVtIjoxLCJyb2xlIjoibThjM3Y2bjJwNXdiIn1dfSx7ImRpc3RpbmN0UGVyc29ucyI6dHJ1ZSwicmVxdWlyZW1lbnRzIjpbeyJtaW5pbXVtIjoxLCJyb2xlIjoicTdmMms5bTR4MXRhIn1dfV0sImV4Y2x1ZGVkQWN0aW9ucyI6W10sInJlcXVpcmVzRnJlc2hBdXRoIjpmYWxzZSwicnVsZUlEIjoiNGN0emVzOW40N244In1dLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiIsInZlcnNpb24iOjF9LCJ0aW1lWm9uZUlEIjoiRXVyb3BlXC9Pc2xvIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.summary-text.role-issue.nb",
+  "object" : {
+    "catalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        }
+      ]
+    },
+    "credentials" : {
+      "urn:uuid:0000-a1" : {
+        "holder" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "roleID" : "t6g1b8z5r2nd"
+      }
+    },
+    "locale" : "nb-NO",
+    "names" : {
+      "6F1C2B0A-0000-4000-8000-00000000A11C" : "Alice",
+      "6F1C2B0A-0000-4000-8000-000000000B0B" : "Bob",
+      "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb" : "Alice"
+    },
+    "payloadSummary" : "{\"args\":{\"cohort\":\"H2026\",\"group\":\"Interop Group (test)\",\"holder\":\"did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb\",\"role\":\"y3w7e1u9i4of\",\"validUntil\":\"2027-06-30T21:59:59Z\"},\"code\":\"summary.role-issue\"}",
+    "policy" : {
+      "amendmentRuleID" : "irp22kteeet5",
+      "evidence" : [
+        {
+          "kind" : "ownershipAgreement",
+          "reference" : "t5mldasy6an7"
+        }
+      ],
+      "memberRoleID" : "h4j9s2d7l3ec",
+      "members" : [
+        {
+          "identity" : {
+            "algorithm" : "EdDSA",
+            "curveType" : "Curve25519",
+            "displayName" : "alice",
+            "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+            "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+          },
+          "roles" : [
+            "q7f2k9m4x1ta"
+          ],
+          "validFrom" : "2026-10-01T00:00:00Z"
+        }
+      ],
+      "ownerRoleID" : "q7f2k9m4x1ta",
+      "policyID" : "entity:interop-group",
+      "rules" : [
+        {
+          "actionClasses" : [
+            "role.issue",
+            "role.revoke",
+            "role.status.publish"
+          ],
+          "anyOf" : [
+            {
+              "distinctPersons" : true,
+              "requirements" : [
+                {
+                  "minimum" : 1,
+                  "role" : "q7f2k9m4x1ta"
+                }
+              ]
+            }
+          ],
+          "excludedActions" : [
+
+          ],
+          "requiresFreshAuth" : false,
+          "ruleID" : "zjvs21ajbrx8"
+        },
+        {
+          "actionClasses" : [
+            "policy.amend"
+          ],
+          "anyOf" : [
+            {
+              "distinctPersons" : true,
+              "requirements" : [
+                {
+                  "minimum" : 1,
+                  "role" : "q7f2k9m4x1ta"
+                }
+              ]
+            }
+          ],
+          "excludedActions" : [
+
+          ],
+          "requiresFreshAuth" : false,
+          "ruleID" : "irp22kteeet5"
+        },
+        {
+          "actionClasses" : [
+            "membership.admit",
+            "membership.revoke"
+          ],
+          "anyOf" : [
+            {
+              "distinctPersons" : true,
+              "requirements" : [
+                {
+                  "minimum" : 1,
+                  "role" : "m8c3v6n2p5wb"
+                }
+              ]
+            },
+            {
+              "distinctPersons" : true,
+              "requirements" : [
+                {
+                  "minimum" : 1,
+                  "role" : "q7f2k9m4x1ta"
+                }
+              ]
+            }
+          ],
+          "excludedActions" : [
+
+          ],
+          "requiresFreshAuth" : false,
+          "ruleID" : "4ctzes9n47n8"
+        }
+      ],
+      "validFrom" : "2026-10-01T00:00:00Z",
+      "version" : 1
+    },
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "fingerprint" : "13f4·ee"
+  },
+  "type" : "GroupSummaryText"
+}

@@ -1,0 +1,54 @@
+{
+  "canonicalBase64" : "eyJjb2RlIjoic3VtbWFyeS5jYXRhbG9ndWUtb3BlbiIsImRpc3BsYXkiOiJSb2xlIGNhdGFsb2d1ZSB2MzogYW55IHJvbGUuIFJlZi4gNjY0OMK3YTkuIiwiZmluZ2VycHJpbnQiOiI2NjQ4wrdhOSIsImdhcHMiOltdLCJ0ZXh0IjoiUm9sZSBjYXRhbG9ndWUgdjM6IGFueSByb2xlLiJ9",
+  "canonicalSHA256Hex" : "7bb3da64cffbf43673b669aab61bc2ac9878f63e4d3077b85406614a19ac4337",
+  "description" : "An open catalogue proposal.",
+  "encodedBase64" : "eyJjYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwiY3JlZGVudGlhbHMiOnsidXJuOnV1aWQ6MDAwMC1hMSI6eyJob2xkZXIiOiJkaWQ6a2V5Ono2TWt0bVJRVnU1dllrWEViemVOQm9rTVlub3F4UXE5Yjl2djZGSm90aEE4elVIYiIsInJvbGVJRCI6InQ2ZzFiOHo1cjJuZCJ9fSwibG9jYWxlIjoiZW4tVVMiLCJuYW1lcyI6eyI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMiOiJBbGljZSIsIjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMEIwQiI6IkJvYiIsImRpZDprZXk6ejZNa3RtUlFWdTV2WWtYRWJ6ZU5Cb2tNWW5vcXhRcTliOXZ2NkZKb3RoQTh6VUhiIjoiQWxpY2UifSwicGF5bG9hZFN1bW1hcnkiOiJ7XCJhcmdzXCI6e1widmVyc2lvblwiOlwiM1wifSxcImNvZGVcIjpcInN1bW1hcnkuY2F0YWxvZ3VlLW9wZW5cIn0iLCJ0aW1lWm9uZUlEIjoiRXVyb3BlXC9Pc2xvIn0=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.summary-text.catalogue-open",
+  "object" : {
+    "catalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        }
+      ]
+    },
+    "credentials" : {
+      "urn:uuid:0000-a1" : {
+        "holder" : "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb",
+        "roleID" : "t6g1b8z5r2nd"
+      }
+    },
+    "locale" : "en-US",
+    "names" : {
+      "6F1C2B0A-0000-4000-8000-00000000A11C" : "Alice",
+      "6F1C2B0A-0000-4000-8000-000000000B0B" : "Bob",
+      "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb" : "Alice"
+    },
+    "payloadSummary" : "{\"args\":{\"version\":\"3\"},\"code\":\"summary.catalogue-open\"}",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "fingerprint" : "6648·a9"
+  },
+  "type" : "GroupSummaryText"
+}

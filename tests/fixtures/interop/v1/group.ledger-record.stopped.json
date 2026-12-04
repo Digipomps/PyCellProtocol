@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsImNyZWF0ZWRBdCI6IjIwMjYtMTAtMDJUMDk6MDQ6MDBaIiwia2luZCI6InN0b3BwZWQiLCJwcmV2aW91c1JlY29yZEhhc2giOiI4WnNEcitBREk3RVR5MHhweWh5RGI2bDhtQk1Gd3ZMeDlCTzNYQjY2WUFRPSIsInJlYXNvbiI6Ik7DuGtrZWxieXR0ZSBww6Vnw6VyIOKAkyBzdG9wcGV0IGF2IGRyaWZ0Iiwic2VxdWVuY2UiOjV9",
-  "canonicalSHA256Hex" : "150ea16d6f346bbcfb12c7d461cb6461a1457641ee13c235e53c49c9467f7034",
+  "canonicalBase64" : "aGF2ZW4uZ3JvdXAubGVkZ2VyLXJlY29yZC52MQp7ImFjdG9yIjp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtbm9kZS1vd25lciIsInB1YmxpY0tleSI6IkVneVF6TTJyTDArRUFCazVZSzVyWUk5eW9DZGpBNXF5WU5pYlZkK2tVcms9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTBERSJ9LCJhbmNob3IiOiJlbnRpdHk6aW50ZXJvcC1ncm91cCIsImNyZWF0ZWRBdCI6IjIwMjYtMTAtMDJUMDk6MDQ6MDBaIiwia2luZCI6InN0b3BwZWQiLCJwcmV2aW91c1JlY29yZEhhc2giOiJcL3Bwa2gxeHhjNG1qbHlaSWFlbmlzZEVxeGlQVjVjQ2tDY21UUEx5VVJrOD0iLCJyZWFzb24iOiJOw7hra2VsYnl0dGUgcMOlZ8OlciDigJMgc3RvcHBldCBhdiBkcmlmdCIsInNlcXVlbmNlIjo1fQ==",
+  "canonicalSHA256Hex" : "9eef4fe78819bd25f1a6a723bd4117abbd3fea139bce0e7748b4960e261d9766",
   "description" : "A stop with its reason, here with non-ASCII letters and a dash.",
-  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjA0OjAwWiIsImtpbmQiOiJzdG9wcGVkIiwicHJldmlvdXNSZWNvcmRIYXNoIjoiOFpzRHIrQURJN0VUeTB4cHloeURiNmw4bUJNRnd2THg5Qk8zWEI2NllBUT0iLCJyZWFzb24iOiJOw7hra2VsYnl0dGUgcMOlZ8OlciDigJMgc3RvcHBldCBhdiBkcmlmdCIsInNlcXVlbmNlIjo1fQ==",
+  "encodedBase64" : "eyJhY3RvciI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6Imdyb3VwLW5vZGUtb3duZXIiLCJwdWJsaWNLZXkiOiJFZ3lRek0yckwwK0VBQms1WUs1cllJOXlvQ2RqQTVxeVlOaWJWZCtrVXJrPSIsInV1aWQiOiIwRDlBMDAwMC0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEEwREUifSwiYW5jaG9yIjoiZW50aXR5OmludGVyb3AtZ3JvdXAiLCJjcmVhdGVkQXQiOiIyMDI2LTEwLTAyVDA5OjA0OjAwWiIsImtpbmQiOiJzdG9wcGVkIiwicHJldmlvdXNSZWNvcmRIYXNoIjoiXC9wcGtoMXh4YzRtamx5WklhZW5pc2RFcXhpUFY1Y0NrQ2NtVFBMeVVSazg9IiwicmVhc29uIjoiTsO4a2tlbGJ5dHRlIHDDpWfDpXIg4oCTIHN0b3BwZXQgYXYgZHJpZnQiLCJzZXF1ZW5jZSI6NX0=",
   "excludedTopLevelKeys" : [
 
   ],
@@ -23,12 +23,12 @@
     "anchor" : "entity:interop-group",
     "createdAt" : "2026-10-02T09:04:00Z",
     "kind" : "stopped",
-    "previousRecordHash" : "8ZsDr+ADI7ETy0xpyhyDb6l8mBMFwvLx9BO3XB66YAQ=",
+    "previousRecordHash" : "\/ppkh1xxc4mjlyZIaenisdEqxiPV5cCkCcmTPLyURk8=",
     "reason" : "Nøkkelbytte pågår – stoppet av drift",
     "sequence" : 5
   },
   "related" : {
-    "recordHashBase64" : "FQ6hbW80a7z7EsfUYctkYaFFdkHuE8I15TxJyUZ\/cDQ=",
+    "recordHashBase64" : "nu9P54gZvSXxpqcjvUEXq70\/6hObzg53SLSWDiYdl2Y=",
     "sequence" : "5"
   },
   "type" : "GroupLedgerRecord"

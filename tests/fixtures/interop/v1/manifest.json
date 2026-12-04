@@ -296,6 +296,102 @@
       "type" : "GovernancePolicy"
     },
     {
+      "file" : "org.policy.two-amend-rules.json",
+      "flow" : "org",
+      "id" : "org.policy.two-amend-rules",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.sole-proprietorship.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.sole-proprietorship",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.owners-without-members.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.owners-without-members",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.moderated.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.moderated",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.member-is-owner.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.member-is-owner",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.member-approves.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.member-approves",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.owner-not-held.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.owner-not-held",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.owner-not-required.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.owner-not-required",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.membership-without-member-role.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.membership-without-member-role",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.amendment-rule-missing.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.amendment-rule-missing",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.role-id-word.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.role-id-word",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.role-id-non-ascii.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.role-id-non-ascii",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.role-id-padded.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.role-id-padded",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.rule-id-duplicate.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.rule-id-duplicate",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.rule-id-word.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.rule-id-word",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.policy-validate.rule-id-non-ascii.json",
+      "flow" : "org",
+      "id" : "org.policy-validate.rule-id-non-ascii",
+      "type" : "GovernancePolicy"
+    },
+    {
       "file" : "org.genesis.valid.json",
       "flow" : "org",
       "id" : "org.genesis.valid",
@@ -392,6 +488,18 @@
       "type" : "ApprovalBundle"
     },
     {
+      "file" : "org.bundle.amend-two-rules.only-alice.json",
+      "flow" : "org",
+      "id" : "org.bundle.amend-two-rules.only-alice",
+      "type" : "ApprovalBundle"
+    },
+    {
+      "file" : "org.bundle.amend-two-rules.both.json",
+      "flow" : "org",
+      "id" : "org.bundle.amend-two-rules.both",
+      "type" : "ApprovalBundle"
+    },
+    {
       "file" : "org.status.v1.json",
       "flow" : "org",
       "id" : "org.status.v1",
@@ -413,48 +521,6 @@
       "file" : "org.status.wrong-key.json",
       "flow" : "org",
       "id" : "org.status.wrong-key",
-      "type" : "OrganizationRoleStatusList"
-    },
-    {
-      "file" : "org.policy.moderated.json",
-      "flow" : "org",
-      "id" : "org.policy.moderated",
-      "type" : "GovernancePolicy"
-    },
-    {
-      "file" : "org.membership.moderator.json",
-      "flow" : "org",
-      "id" : "org.membership.moderator",
-      "type" : "VCClaim"
-    },
-    {
-      "file" : "org.membership.national-id.json",
-      "flow" : "org",
-      "id" : "org.membership.national-id",
-      "type" : "VCClaim"
-    },
-    {
-      "file" : "org.membership.tampered.json",
-      "flow" : "org",
-      "id" : "org.membership.tampered",
-      "type" : "VCClaim"
-    },
-    {
-      "file" : "org.bundle.membership-admit.moderator.json",
-      "flow" : "org",
-      "id" : "org.bundle.membership-admit.moderator",
-      "type" : "ApprovalBundle"
-    },
-    {
-      "file" : "org.bundle.role-issue.moderator.json",
-      "flow" : "org",
-      "id" : "org.bundle.role-issue.moderator",
-      "type" : "ApprovalBundle"
-    },
-    {
-      "file" : "org.status.membership-revoked.json",
-      "flow" : "org",
-      "id" : "org.status.membership-revoked",
       "type" : "OrganizationRoleStatusList"
     },
     {
@@ -563,6 +629,36 @@
       "file" : "group.definition-validate.role-id-joiner.json",
       "flow" : "group",
       "id" : "group.definition-validate.role-id-joiner",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-single-label.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-single-label",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-duplicate-label.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-duplicate-label",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-label-locale.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-label-locale",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-no-labels.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-no-labels",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.locale-invalid.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.locale-invalid",
       "type" : "GroupDefinitionRefused"
     },
     {
@@ -998,6 +1094,24 @@
       "type" : "GroupRoleAgreementTemplateRefused"
     },
     {
+      "file" : "group.role-condition.role-word.json",
+      "flow" : "group",
+      "id" : "group.role-condition.role-word",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.role-padded.json",
+      "flow" : "group",
+      "id" : "group.role-condition.role-padded",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
+      "file" : "group.role-condition.role-non-ascii.json",
+      "flow" : "group",
+      "id" : "group.role-condition.role-non-ascii",
+      "type" : "GroupRoleAgreementTemplateRefused"
+    },
+    {
       "file" : "group.role-condition.keypath-not-requesters.json",
       "flow" : "group",
       "id" : "group.role-condition.keypath-not-requesters",
@@ -1032,6 +1146,120 @@
       "flow" : "group",
       "id" : "group.contract",
       "type" : "GroupContract"
+    },
+    {
+      "file" : "group.membership-contract.json",
+      "flow" : "group",
+      "id" : "group.membership-contract",
+      "type" : "GroupMembershipContract"
+    },
+    {
+      "file" : "group.summary-text.role-issue.nb.json",
+      "flow" : "group",
+      "id" : "group.summary-text.role-issue.nb",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.role-issue.en.json",
+      "flow" : "group",
+      "id" : "group.summary-text.role-issue.en",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.role-issue.fallback.json",
+      "flow" : "group",
+      "id" : "group.summary-text.role-issue.fallback",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.role-unknown.json",
+      "flow" : "group",
+      "id" : "group.summary-text.role-unknown",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.member-admit.json",
+      "flow" : "group",
+      "id" : "group.summary-text.member-admit",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.role-revoke.json",
+      "flow" : "group",
+      "id" : "group.summary-text.role-revoke",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.status-list-genesis.json",
+      "flow" : "group",
+      "id" : "group.summary-text.status-list-genesis",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.policy-amend.json",
+      "flow" : "group",
+      "id" : "group.summary-text.policy-amend",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.catalogue.json",
+      "flow" : "group",
+      "id" : "group.summary-text.catalogue",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.catalogue-open.json",
+      "flow" : "group",
+      "id" : "group.summary-text.catalogue-open",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.unknown.json",
+      "flow" : "group",
+      "id" : "group.summary-text.unknown",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "org.policy.moderated.json",
+      "flow" : "org",
+      "id" : "org.policy.moderated",
+      "type" : "GovernancePolicy"
+    },
+    {
+      "file" : "org.membership.moderator.json",
+      "flow" : "org",
+      "id" : "org.membership.moderator",
+      "type" : "VCClaim"
+    },
+    {
+      "file" : "org.membership.national-id.json",
+      "flow" : "org",
+      "id" : "org.membership.national-id",
+      "type" : "VCClaim"
+    },
+    {
+      "file" : "org.membership.tampered.json",
+      "flow" : "org",
+      "id" : "org.membership.tampered",
+      "type" : "VCClaim"
+    },
+    {
+      "file" : "org.bundle.membership-admit.moderator.json",
+      "flow" : "org",
+      "id" : "org.bundle.membership-admit.moderator",
+      "type" : "ApprovalBundle"
+    },
+    {
+      "file" : "org.bundle.role-issue.moderator.json",
+      "flow" : "org",
+      "id" : "org.bundle.role-issue.moderator",
+      "type" : "ApprovalBundle"
+    },
+    {
+      "file" : "org.status.membership-revoked.json",
+      "flow" : "org",
+      "id" : "org.status.membership-revoked",
+      "type" : "OrganizationRoleStatusList"
     }
   ],
   "generator" : "Tests\/CellBaseTests\/InteropFixturesV1Tests.swift",

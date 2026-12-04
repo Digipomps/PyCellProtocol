@@ -1,8 +1,8 @@
 {
-  "canonicalBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJnb3Zlcm5hbmNlIiwiZXZpZGVuY2UiOlt7ImtpbmQiOiJvd25lcnNoaXBBZ3JlZW1lbnQiLCJyZWZlcmVuY2UiOiJyb2xlcy1vbmUtZ292ZXJuYW5jZS1hbGwifV0sIm1lbWJlcnMiOlt7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSwicm9sZXMiOlsib3duZXIiXSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoifSx7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn0sInJvbGVzIjpbIm93bmVyIl0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIn1dLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInByZXZpb3VzUG9saWN5SGFzaCI6IjVvSTVwcjRGTzRHZk1HaXE2bWNmSmpsTDRvM0wyc05JUWtjZ3pyaVBRdW89IiwicnVsZXMiOlt7ImFjdGlvbkNsYXNzZXMiOlsicm9sZS5pc3N1ZSIsInJvbGUucmV2b2tlIiwicm9sZS5zdGF0dXMucHVibGlzaCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjEsInJvbGUiOiJvd25lciJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6InJvbGVzIn0seyJhY3Rpb25DbGFzc2VzIjpbInBvbGljeS5hbWVuZCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjIsInJvbGUiOiJvd25lciJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6ImdvdmVybmFuY2UifV0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidmVyc2lvbiI6Mn0=",
-  "canonicalSHA256Hex" : "4b728e4e97adbe16c4b978afc050c770cb9307aeb5d2dfb8636d0d423876eb74",
+  "canonicalBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJpcnAyMmt0ZWVldDUiLCJldmlkZW5jZSI6W3sia2luZCI6Im93bmVyc2hpcEFncmVlbWVudCIsInJlZmVyZW5jZSI6InQ1bWxkYXN5NmFuNyJ9XSwibWVtYmVycyI6W3siaWRlbnRpdHkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9LCJyb2xlcyI6WyJxN2YyazltNHgxdGEiXSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoifSx7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn0sInJvbGVzIjpbInE3ZjJrOW00eDF0YSJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInByZXZpb3VzUG9saWN5SGFzaCI6IjZ6YjlBbWJkMmU2WjRVQWYyaW5hY1ltRE9LT3gxYXd0Z2hCTjR4cTR1c1E9IiwicnVsZXMiOlt7ImFjdGlvbkNsYXNzZXMiOlsicm9sZS5pc3N1ZSIsInJvbGUucmV2b2tlIiwicm9sZS5zdGF0dXMucHVibGlzaCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjEsInJvbGUiOiJxN2YyazltNHgxdGEifV19XSwiZXhjbHVkZWRBY3Rpb25zIjpbXSwicmVxdWlyZXNGcmVzaEF1dGgiOmZhbHNlLCJydWxlSUQiOiJ6anZzMjFhamJyeDgifSx7ImFjdGlvbkNsYXNzZXMiOlsicG9saWN5LmFtZW5kIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6Miwicm9sZSI6InE3ZjJrOW00eDF0YSJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6ImlycDIya3RlZWV0NSJ9XSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoiLCJ2ZXJzaW9uIjoyfQ==",
+  "canonicalSHA256Hex" : "0d30bec2da5aaae485b5bf2fa4e974f2e64c748eeb4913aaab5cd43af378cdcb",
   "description" : "Bob er lagt til som eier. Peker på hashen til v1.",
-  "encodedBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJnb3Zlcm5hbmNlIiwiZXZpZGVuY2UiOlt7ImtpbmQiOiJvd25lcnNoaXBBZ3JlZW1lbnQiLCJyZWZlcmVuY2UiOiJyb2xlcy1vbmUtZ292ZXJuYW5jZS1hbGwifV0sIm1lbWJlcnMiOlt7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSwicm9sZXMiOlsib3duZXIiXSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoifSx7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn0sInJvbGVzIjpbIm93bmVyIl0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIn1dLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInByZXZpb3VzUG9saWN5SGFzaCI6IjVvSTVwcjRGTzRHZk1HaXE2bWNmSmpsTDRvM0wyc05JUWtjZ3pyaVBRdW89IiwicnVsZXMiOlt7ImFjdGlvbkNsYXNzZXMiOlsicm9sZS5pc3N1ZSIsInJvbGUucmV2b2tlIiwicm9sZS5zdGF0dXMucHVibGlzaCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjEsInJvbGUiOiJvd25lciJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6InJvbGVzIn0seyJhY3Rpb25DbGFzc2VzIjpbInBvbGljeS5hbWVuZCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjIsInJvbGUiOiJvd25lciJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6ImdvdmVybmFuY2UifV0sInZhbGlkRnJvbSI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidmVyc2lvbiI6Mn0=",
+  "encodedBase64" : "eyJhbWVuZG1lbnRSdWxlSUQiOiJpcnAyMmt0ZWVldDUiLCJldmlkZW5jZSI6W3sia2luZCI6Im93bmVyc2hpcEFncmVlbWVudCIsInJlZmVyZW5jZSI6InQ1bWxkYXN5NmFuNyJ9XSwibWVtYmVycyI6W3siaWRlbnRpdHkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9LCJyb2xlcyI6WyJxN2YyazltNHgxdGEiXSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoifSx7ImlkZW50aXR5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn0sInJvbGVzIjpbInE3ZjJrOW00eDF0YSJdLCJ2YWxpZEZyb20iOiIyMDI2LTEwLTAxVDAwOjAwOjAwWiJ9XSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJwb2xpY3lJRCI6ImVudGl0eTppbnRlcm9wLWdydXBwZSIsInByZXZpb3VzUG9saWN5SGFzaCI6IjZ6YjlBbWJkMmU2WjRVQWYyaW5hY1ltRE9LT3gxYXd0Z2hCTjR4cTR1c1E9IiwicnVsZXMiOlt7ImFjdGlvbkNsYXNzZXMiOlsicm9sZS5pc3N1ZSIsInJvbGUucmV2b2tlIiwicm9sZS5zdGF0dXMucHVibGlzaCJdLCJhbnlPZiI6W3siZGlzdGluY3RQZXJzb25zIjp0cnVlLCJyZXF1aXJlbWVudHMiOlt7Im1pbmltdW0iOjEsInJvbGUiOiJxN2YyazltNHgxdGEifV19XSwiZXhjbHVkZWRBY3Rpb25zIjpbXSwicmVxdWlyZXNGcmVzaEF1dGgiOmZhbHNlLCJydWxlSUQiOiJ6anZzMjFhamJyeDgifSx7ImFjdGlvbkNsYXNzZXMiOlsicG9saWN5LmFtZW5kIl0sImFueU9mIjpbeyJkaXN0aW5jdFBlcnNvbnMiOnRydWUsInJlcXVpcmVtZW50cyI6W3sibWluaW11bSI6Miwicm9sZSI6InE3ZjJrOW00eDF0YSJ9XX1dLCJleGNsdWRlZEFjdGlvbnMiOltdLCJyZXF1aXJlc0ZyZXNoQXV0aCI6ZmFsc2UsInJ1bGVJRCI6ImlycDIya3RlZWV0NSJ9XSwidmFsaWRGcm9tIjoiMjAyNi0xMC0wMVQwMDowMDowMFoiLCJ2ZXJzaW9uIjoyfQ==",
   "excludedTopLevelKeys" : [
 
   ],
@@ -13,11 +13,11 @@
   "flow" : "org",
   "id" : "org.policy.v2",
   "object" : {
-    "amendmentRuleID" : "governance",
+    "amendmentRuleID" : "irp22kteeet5",
     "evidence" : [
       {
         "kind" : "ownershipAgreement",
-        "reference" : "roles-one-governance-all"
+        "reference" : "t5mldasy6an7"
       }
     ],
     "members" : [
@@ -30,7 +30,7 @@
           "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
         },
         "roles" : [
-          "owner"
+          "q7f2k9m4x1ta"
         ],
         "validFrom" : "2026-10-01T00:00:00Z"
       },
@@ -43,13 +43,14 @@
           "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
         },
         "roles" : [
-          "owner"
+          "q7f2k9m4x1ta"
         ],
         "validFrom" : "2026-10-01T00:00:00Z"
       }
     ],
+    "ownerRoleID" : "q7f2k9m4x1ta",
     "policyID" : "entity:interop-gruppe",
-    "previousPolicyHash" : "5oI5pr4FO4GfMGiq6mcfJjlL4o3L2sNIQkcgzriPQuo=",
+    "previousPolicyHash" : "6zb9Ambd2e6Z4UAf2inacYmDOKOx1awtghBN4xq4usQ=",
     "rules" : [
       {
         "actionClasses" : [
@@ -63,7 +64,7 @@
             "requirements" : [
               {
                 "minimum" : 1,
-                "role" : "owner"
+                "role" : "q7f2k9m4x1ta"
               }
             ]
           }
@@ -72,7 +73,7 @@
 
         ],
         "requiresFreshAuth" : false,
-        "ruleID" : "roles"
+        "ruleID" : "zjvs21ajbrx8"
       },
       {
         "actionClasses" : [
@@ -84,7 +85,7 @@
             "requirements" : [
               {
                 "minimum" : 2,
-                "role" : "owner"
+                "role" : "q7f2k9m4x1ta"
               }
             ]
           }
@@ -93,14 +94,14 @@
 
         ],
         "requiresFreshAuth" : false,
-        "ruleID" : "governance"
+        "ruleID" : "irp22kteeet5"
       }
     ],
     "validFrom" : "2026-10-01T00:00:00Z",
     "version" : 2
   },
   "related" : {
-    "policyHashBase64" : "S3KOTpetvhbEuXivwFDHcMuTB6610t+4Y20NQjh263Q="
+    "policyHashBase64" : "DTC+wtpaquSFtb8vpOl08uZMdI7rSROqq1zUOvN4zcs="
   },
   "type" : "GovernancePolicy"
 }
