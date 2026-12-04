@@ -1,6 +1,6 @@
 {
   "schema" : "haven.interop.org-access-matrix.v1",
-  "description" : "Does a role credential from a group open a cell whose Agreement condition asks for the role? Every implementation runs each scenario through its own condition path (Swift: ProvedClaimCondition + TrustedIssuerCell) and must reach `decision`, with `reason` among the TrustedIssuer reasons. Swift issues fresh credentials at run time; Python and Go use org.role.valid / org.role.tampered with org.status.v1 / org.status.v2 and move the clock instead.",
+  "description" : "Does a role credential from a group open a cell whose Agreement condition asks for the role? Every implementation runs each scenario through its own condition path (Swift: ProvedClaimCondition + TrustedIssuerCell) and must reach `decision`, with `reason` among the TrustedIssuer reasons. Swift issues fresh credentials at run time; Python and Go use org.role.valid / org.role.tampered with org.status.v1 / org.status.v2 and move the clock instead. The requester is the credential's subject, except where `requester` is `stranger`: then another account presents it (Swift: a fresh identity; Python and Go: party carol).",
   "contextId" : "informasjonssystemer.researcher",
   "maximumMirrorAgeSeconds" : 600,
   "scenarios" : [
@@ -9,6 +9,12 @@
       "description" : "Riktig rolle fra en godkjent utsteder, frisk statusliste uten tilbaketrekking.",
       "credential" : "valid", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "y3w7e1u9i4of",
       "decision" : "met", "reason" : "revocation_status_valid"
+    },
+    {
+      "id" : "stranger",
+      "description" : "En fremmed konto uten rollen viser fram et gyldig credential utstedt til en annen.",
+      "credential" : "valid", "issuerTrusted" : true, "status" : "fresh", "expectedRole" : "y3w7e1u9i4of", "requester" : "stranger",
+      "decision" : "unresolved", "reason" : "subject_binding_mismatch"
     },
     {
       "id" : "wrong-role",

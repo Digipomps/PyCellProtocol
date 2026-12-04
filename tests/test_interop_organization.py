@@ -326,6 +326,13 @@ def test_ge_status_list_is_deduplicated_and_sorted_like_swift():
 # ---------------------------------------------------------------------------
 
 MATRIX = json.loads((FIXTURES / "org.access-matrix.json").read_text(encoding="utf-8"))
+# The credential's subject (bob) presents it, or a stranger (carol) does.
+REQUESTERS = {None: "bob", "stranger": "carol"}
+
+
+def test_access_matrix_has_the_five_condition_interop_scenarios():
+    assert len(MATRIX["scenarios"]) == 8
+    assert {"valid", "stranger", "wrong-role", "revoked", "expired"} <= {s["id"] for s in MATRIX["scenarios"]}
 
 
 @pytest.mark.parametrize("scenario", MATRIX["scenarios"], ids=lambda s: s["id"])
@@ -342,7 +349,7 @@ def test_access_matrix_matches_shared_table(scenario):
     result = org.role_access(
         credential,
         trusted_issuers={issuer: [MATRIX["contextId"]]} if scenario["issuerTrusted"] else {},
-        context_id=MATRIX["contextId"], requester_did=il.did_key(PARTY["bob"]),
+        context_id=MATRIX["contextId"], requester_did=il.did_key(PARTY[REQUESTERS[scenario.get("requester")]]),
         required_type="InteropGruppeRoleCredential", expected_role=scenario["expectedRole"],
         registry=registry, now=now)
     assert ("met" if result.decision == "trusted" else "unresolved") == scenario["decision"], result.reasons

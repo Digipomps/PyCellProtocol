@@ -118,10 +118,11 @@ The vault signs a credential under `membership.admit` only when its role is
 the policy's `memberRoleID`, and under `role.issue` only when it is not; a
 credential carries `admittedVia` exactly when its role is `memberRoleID`.
 
-`org.access-matrix.json` is not a signed case but a shared table: seven
-scenarios (valid, wrong role, revoked, expired, tampered, issuer not trusted,
-stale status mirror) with the decision (`met` or `unresolved`) and the
-TrustedIssuer reason every implementation must reach. Swift checks it in
+`org.access-matrix.json` is not a signed case but a shared table: eight
+scenarios (valid, stranger, wrong role, revoked, expired, tampered, issuer not
+trusted, stale status mirror) with the decision (`met` or `unresolved`) and the
+TrustedIssuer reason every implementation must reach. In `stranger` an account
+other than the credential's subject presents it (`requester: stranger`). Swift checks it in
 `OrganizationVaultTests.testAccessMatrixMatchesSharedTable` through
 `ProvedClaimCondition` and `TrustedIssuerCell`.
 
