@@ -644,6 +644,24 @@
       "type" : "GroupDefinitionRefused"
     },
     {
+      "file" : "group.definition-validate.catalogue-duplicate-shown-label.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-duplicate-shown-label",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-duplicate-label-key-case.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-duplicate-label-key-case",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
+      "file" : "group.definition-validate.catalogue-invalid-and-duplicate-label.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.catalogue-invalid-and-duplicate-label",
+      "type" : "GroupDefinitionRefused"
+    },
+    {
       "file" : "group.definition-validate.catalogue-label-locale.json",
       "flow" : "group",
       "id" : "group.definition-validate.catalogue-label-locale",
@@ -707,6 +725,12 @@
       "file" : "group.definition-validate.display-name-joiners.json",
       "flow" : "group",
       "id" : "group.definition-validate.display-name-joiners",
+      "type" : "GroupDefinition"
+    },
+    {
+      "file" : "group.definition-validate.host-template.json",
+      "flow" : "group",
+      "id" : "group.definition-validate.host-template",
       "type" : "GroupDefinition"
     },
     {
@@ -1217,6 +1241,12 @@
       "file" : "group.summary-text.unknown.json",
       "flow" : "group",
       "id" : "group.summary-text.unknown",
+      "type" : "GroupSummaryText"
+    },
+    {
+      "file" : "group.summary-text.catalogue-relabel.json",
+      "flow" : "group",
+      "id" : "group.summary-text.catalogue-relabel",
       "type" : "GroupSummaryText"
     },
     {

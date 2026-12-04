@@ -25,6 +25,8 @@ follows `VerifiableCredentials/TrustedIssuerCell.swift`.
 
 from __future__ import annotations
 
+import dataclasses
+
 import hashlib
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -935,9 +937,13 @@ def amendment_summary(current: GovernancePolicy, nxt: GovernancePolicy) -> str:
         current_members.setdefault(member.identity.uuid, member)
     changed = []
     for member in nxt.members:
+        # Whether or not the roles change too: a new key or new terms are
+        # named on their own, never hidden behind a grant or a withdrawal.
         old = current_members.get(member.identity.uuid)
-        if old is None or set(old.roles) != set(member.roles):
+        if old is None:
             continue
+        if set(old.roles) != set(member.roles):
+            old = dataclasses.replace(old, roles=list(member.roles))
         if old != member:
             changed.append(member.identity.uuid)
     put("membersChanged", changed)

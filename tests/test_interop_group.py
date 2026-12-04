@@ -207,6 +207,8 @@ def _summary_context(obj) -> gl.GroupSummaryContext:
         credentials={id: gl.GroupSummaryCredential(value.get("roleID", ""), value.get("holder", ""))
                      for id, value in obj.get("credentials", {}).items()},
         time_zone_id=obj["timeZoneID"],
+        previous_catalogue=(g.GroupRoleCatalogue.from_wire(obj["previousCatalogue"])
+                            if "previousCatalogue" in obj else None),
     )
 
 
@@ -688,3 +690,43 @@ def test_summary_text_is_language_neutral_until_shown():
     assert org.OrganizationSummary.decode(case["payloadSummary"]).code == org.SUMMARY_ROLE_ISSUE
     assert org.OrganizationSummary.decode("Gruppa gir rollen «student» til Alice.") is None
     assert RESEARCHER_ROLE not in nb.text and RESEARCHER_ROLE not in en.text
+
+
+def test_labels_are_unique_as_shown_not_per_raw_key():
+    """Uniqueness is on what `resolve_text` shows, through the fallback order;
+    every label is checked before any two are compared (Swift and Go alike)."""
+    shown_the_same = [
+        ({"nb-NO": "Student"}, {"nb": "Student", "en-US": "Pupil"}),
+        ({"nb-NO": "Student"}, {"NB-NO": "Student"}),
+        ({"nb-NO": "Student"}, {"en-US": "Student"}),
+    ]
+    for first, second in shown_the_same:
+        catalogue = g.GroupRoleCatalogue((g.GroupRole(STUDENT_ROLE, first), g.GroupRole(RESEARCHER_ROLE, second)))
+        with pytest.raises(g.GroupDefinitionError) as refused:
+            catalogue.validate()
+        assert refused.value.reason_code == "duplicate_role_label", (first, second)
+    # The bad label decides, whatever order the keys are in.
+    for second in ({"nb-NO": "Student", "en-US": " x"}, {"en-US": " x", "nb-NO": "Student"}):
+        catalogue = g.GroupRoleCatalogue((g.GroupRole(STUDENT_ROLE, {"nb-NO": "Student"}),
+                                          g.GroupRole(RESEARCHER_ROLE, second)))
+        with pytest.raises(g.GroupDefinitionError) as refused:
+            catalogue.validate()
+        assert refused.value.reason_code == "invalid_role_catalogue"
+
+
+def test_a_member_whose_roles_and_key_change_is_named_as_changed():
+    owner, mona = PARTY["alice"], PARTY["carol"]
+    rekeyed = IdentityPublicKeyDescriptor.from_wire({**mona.to_wire(), "publicKey": base64.b64encode(bytes([10]) * 32).decode()})
+    current = org.owner_group_policy(policy_id="entity:interop-rekey", owners=[owner, mona],
+                                     agreement=org.ROLES_ONE_GOVERNANCE_ALL, owner_role_id=OWNER_ROLE,
+                                     moderator_role_id=MODERATOR_ROLE, member_role_id=MEMBER_ROLE,
+                                     valid_from="2026-12-01T00:00:00Z", admits_members=True)
+    nxt = org.owner_group_policy(policy_id="entity:interop-rekey", owners=[owner],
+                                 agreement=org.ROLES_ONE_GOVERNANCE_ALL, owner_role_id=OWNER_ROLE,
+                                 moderator_role_id=MODERATOR_ROLE, member_role_id=MEMBER_ROLE,
+                                 version=2, previous_policy_hash=current.policy_hash(),
+                                 valid_from="2026-12-01T00:00:00Z", moderators=[rekeyed], admits_members=True)
+    summary = org.OrganizationSummary.decode(org.amendment_summary(current, nxt))
+    assert summary.list("granted") == [f"{MODERATOR_ROLE} {mona.uuid}"]
+    assert summary.list("withdrawn") == [f"{OWNER_ROLE} {mona.uuid}"]
+    assert summary.list("membersChanged") == [mona.uuid]

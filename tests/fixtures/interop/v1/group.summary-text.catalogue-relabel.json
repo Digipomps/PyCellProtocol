@@ -1,0 +1,70 @@
+{
+  "canonicalBase64" : "eyJjb2RlIjoic3VtbWFyeS5jYXRhbG9ndWUiLCJkaXNwbGF5IjoiUm9sbGVrYXRhbG9nIHYyOiBGb3Jza2VyLCBTdHVkZW50LiBSb2xsZW4gU3R1ZGVudCAoMjUzZcK3ZGIpIGbDpXIgbmF2bmV0IEZvcnNrZXIuIFJvbGxlbiBGb3Jza2VyIChmODllwrdhZikgZsOlciBuYXZuZXQgU3R1ZGVudC4gUmVmLiBmMmRlwrcyZi4iLCJmaW5nZXJwcmludCI6ImYyZGXCtzJmIiwiZ2FwcyI6W10sInRleHQiOiJSb2xsZWthdGFsb2cgdjI6IEZvcnNrZXIsIFN0dWRlbnQuIFJvbGxlbiBTdHVkZW50ICgyNTNlwrdkYikgZsOlciBuYXZuZXQgRm9yc2tlci4gUm9sbGVuIEZvcnNrZXIgKGY4OWXCt2FmKSBmw6VyIG5hdm5ldCBTdHVkZW50LiJ9",
+  "canonicalSHA256Hex" : "be9dd0ea042d14f0e8e372ab69bfd09e761ee19a2408c36c9962ae4f5acb5093",
+  "description" : "A catalogue proposal that swaps two roles' labels: each role whose label changes is said, old and new, so the swap never reads as no change.",
+  "encodedBase64" : "eyJjYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX1dfSwiY3JlZGVudGlhbHMiOnt9LCJsb2NhbGUiOiJuYi1OTyIsIm5hbWVzIjp7IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyI6IkFsaWNlIiwiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIjoiQm9iIiwiZGlkOmtleTp6Nk1rdG1SUVZ1NXZZa1hFYnplTkJva01Zbm9xeFFxOWI5dnY2RkpvdGhBOHpVSGIiOiJBbGljZSJ9LCJwYXlsb2FkU3VtbWFyeSI6IntcImFyZ3NcIjp7XCJyb2xlc1wiOltcInQ2ZzFiOHo1cjJuZFwiLFwieTN3N2UxdTlpNG9mXCJdLFwidmVyc2lvblwiOlwiMlwifSxcImNvZGVcIjpcInN1bW1hcnkuY2F0YWxvZ3VlXCJ9IiwicHJldmlvdXNDYXRhbG9ndWUiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJlbi1VUyI6IlN0dWRlbnQiLCJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJlbi1VUyI6IlJlc2VhcmNoZXIiLCJuYi1OTyI6IkZvcnNrZXIifX1dfSwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.summary-text.catalogue-relabel",
+  "object" : {
+    "catalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        }
+      ]
+    },
+    "credentials" : {
+
+    },
+    "locale" : "nb-NO",
+    "names" : {
+      "6F1C2B0A-0000-4000-8000-00000000A11C" : "Alice",
+      "6F1C2B0A-0000-4000-8000-000000000B0B" : "Bob",
+      "did:key:z6MktmRQVu5vYkXEbzeNBokMYnoqxQq9b9vv6FJothA8zUHb" : "Alice"
+    },
+    "payloadSummary" : "{\"args\":{\"roles\":[\"t6g1b8z5r2nd\",\"y3w7e1u9i4of\"],\"version\":\"2\"},\"code\":\"summary.catalogue\"}",
+    "previousCatalogue" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        }
+      ]
+    },
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "fingerprint" : "f2de·2f"
+  },
+  "type" : "GroupSummaryText"
+}

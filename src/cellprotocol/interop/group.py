@@ -61,7 +61,7 @@ from typing import Any, Callable, Iterable, Mapping, Optional
 from .canonical import canonical_json, canonical_payload
 from .identity_link import did_key, iso8601, parse_iso8601
 from .models import IdentityPublicKeyDescriptor, WireDecodeError, WireModel, _s
-from .localization import is_valid_label_locale
+from .localization import is_valid_label_locale, resolve_text
 from .organization import (
     GROUP_ID_LENGTH,
     TEMPLATES,
@@ -686,29 +686,45 @@ class GroupRoleCatalogue:
 
     def validate(self) -> None:
         """Every id well formed and used once; every role labelled at least
-        once, each under a language tag and showable; no two roles with the
-        same label in one language, compared as display names are."""
+        once, each under a language tag and showable; no two roles shown with
+        the same label in any language, compared as display names are.
+
+        Uniqueness is checked on what `resolve_text` shows for every language
+        that makes a difference (each key, its base language, and a language
+        no role has), after every label has been checked. Keys are read
+        sorted, as in Swift and Go."""
         if self.roles is None:
             return
         if len(self.roles) > MAXIMUM_ROLES:
             raise GroupDefinitionError("invalid_role_catalogue")
         seen: set[str] = set()
-        labels_seen: dict[str, set[str]] = {}
+        locales: set[str] = set()
         for role in self.roles:
             if (not is_valid_role_id(role.id) or role.id in seen or not role.labels
                     or len(role.labels) > MAXIMUM_LABELS_PER_ROLE):
                 raise GroupDefinitionError("invalid_role_catalogue")
             seen.add(role.id)
-            for locale, label in role.labels.items():
+            for locale in sorted(role.labels):
+                label = role.labels[locale]
                 folded = fold_display_name(label)
                 if (not is_valid_label_locale(locale) or label != trim(label) or not label
                         or text_length(label) > MAXIMUM_ROLE_LABEL_LENGTH
                         or has_unprintable_in_display_text(label) or not folded):
                     raise GroupDefinitionError("invalid_role_catalogue")
-                seen_here = labels_seen.setdefault(locale, set())
-                if folded in seen_here:
+                locales.add(locale)
+                base = next((piece for piece in locale.split("-") if piece), None)
+                if base is not None:
+                    locales.add(base)
+        for requested in [None] + sorted(locales):
+            shown: set[str] = set()
+            for role in self.roles:
+                resolved = resolve_text(role.labels, requested)
+                if resolved is None:
+                    raise GroupDefinitionError("invalid_role_catalogue")
+                folded = fold_display_name(resolved.value)
+                if folded in shown:
                     raise GroupDefinitionError("duplicate_role_label")
-                seen_here.add(folded)
+                shown.add(folded)
 
     def to_wire(self) -> dict[str, Any]:
         if self.roles is None:

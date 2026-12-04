@@ -1,0 +1,162 @@
+{
+  "canonicalBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppZmktaW5mb3JtYXNqb25zc3lzdGVtZXIiLCJjZWxsT3duZXJLZXkiOnsiYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJJbmZvcm1hc2pvbnNzeXN0ZW1lciBjZWxsIG93bmVyIiwicHVibGljS2V5IjoiTHBrYnkraWR6S3g1dXhQaVcyR3VpUUd4ZDN6VlBrYktrWU9iSzNUZWl6bz0iLCJ1dWlkIjoiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwRTExIn0sImNyZWRlbnRpYWxUeXBlIjoiSW5mb3JtYXNqb25zc3lzdGVtZXJSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6IkluZm9ybWFzam9uc3N5c3RlbWVyIGdyb3VwIGtleSIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkluZm9ybWFzam9uc3N5c3RlbWVyIChJZmksIFVpTykiLCJmb3VuZGVycyI6W3siYWxnb3JpdGhtIjoiRWREU0EiLCJjdXJ2ZVR5cGUiOiJDdXJ2ZTI1NTE5IiwiZGlzcGxheU5hbWUiOiJhbGljZSIsInB1YmxpY0tleSI6IjFLcW56RGxqa05oaWpZMEVYaCtGN3llbTN5UzlzSDNNTWZubzlLRGI0UVk9IiwidXVpZCI6IjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyJ9XSwiZ2VuZXNpc09wZW5VbnRpbCI6IjIwMjYtMTAtMDhUMDA6MDA6MDBaIiwiaW5pdGlhbFJvbGVzIjp7Im1vZGUiOiJjbG9zZWQiLCJyb2xlcyI6W3siaWQiOiJ0NmcxYjh6NXIybmQiLCJsYWJlbHMiOnsiZW4tVVMiOiJTdHVkZW50IiwibmItTk8iOiJTdHVkZW50In19LHsiaWQiOiJ5M3c3ZTF1OWk0b2YiLCJsYWJlbHMiOnsiZW4tVVMiOiJSZXNlYXJjaGVyIiwibmItTk8iOiJGb3Jza2VyIn19LHsiaWQiOiJwMmE2czlkNGY4Z2giLCJsYWJlbHMiOnsiZW4tVVMiOiJTdXBlcnZpc29yIiwibmItTk8iOiJWZWlsZWRlciJ9fV19LCJrZXlDdXN0b2R5Ijoic29mdHdhcmVUZXN0S2V5QWxsb3dlZCIsImxvY2FsZSI6Im5iLU5PIiwibWVzc2FnZXMiOnsiZm9ybWF0LmRhdGUiOiJkZC5NTS55eXl5IiwiZm9ybWF0LmRheS1tb250aCI6ImRkLk1NIiwiZm9ybWF0LmRheS1tb250aC10aW1lIjoiZGQuTU0gSEg6bW0iLCJob2xkZXIudW5rbm93biI6InVramVudCIsImlkZW50aXR5LnNob3J0IjoiaWRlbnRpdGV0IOKApntzdWZmaXh9Iiwiam91cm5hbC5hcHByb3ZlZCI6IkdvZGtqZW50IGF2IHthY3Rvcn06IHtzdW1tYXJ5fSIsImpvdXJuYWwuY3JlYXRlZCI6IkZvcnNsYWc6IHtzdW1tYXJ5fSIsImpvdXJuYWwuZXhwaXJlZCI6IlV0bMO4cHQ6IHtzdW1tYXJ5fSIsImpvdXJuYWwuZmFpbGVkIjoiSWtrZSBzaWduZXJ0OiB7c3VtbWFyeX0iLCJqb3VybmFsLnJlamVjdGVkIjoiQXZ2aXN0IGF2IHthY3Rvcn06IHtzdW1tYXJ5fSIsImtleS5ub3RlLnNvZnR3YXJlIjoiVGVzdG7DuGtrZWwgcMOlIHN0YWdpbmc6IGdydXBwZW7DuGtrZWxlbiBsaWdnZXIgaSBwcm9ncmFtdmFyZSBpIGh2ZWx2ZXQgdGlsIEtNUyBmaW5uZXMuIiwibmV3LXJvbGUuY2FuY2VsIjoiQXZicnl0IiwibmV3LXJvbGUuY29ob3J0IjoiS3VsbCIsIm5ldy1yb2xlLmNvaG9ydC5wbGFjZWhvbGRlciI6IlZlbGcga3VsbCIsIm5ldy1yb2xlLnByZXZpZXciOiJ7Z3JvdXB9IGJla3JlZnRlciBhdCB7d2hvfSBlciB7cm9sZX0sIGd5bGRpZyB0aWwge2RhdGV9LiBCZXZpc2V0IGthbiB0cmVra2VzIHRpbGJha2UuIiwibmV3LXJvbGUucHJldmlldy1jb2hvcnQiOiJ7Z3JvdXB9IGJla3JlZnRlciBhdCB7d2hvfSBlciB7cm9sZX0gaSBrdWxsZXQge2NvaG9ydH0sIGd5bGRpZyB0aWwge2RhdGV9LiBCZXZpc2V0IGthbiB0cmVra2VzIHRpbGJha2UuIiwibmV3LXJvbGUucHJldmlldy5oZWFkaW5nIjoiRGV0dGUgc2lnbmVyZXIgZ3J1cHBhLCB2aXN0IHDDpSBub3JzayIsIm5ldy1yb2xlLnJlY2lwaWVudCI6Ik1vdHRha2VyIChpbnZpdGFzam9uc2tvZGUgZWxsZXIgSEFWRU4taWRlbnRpdGV0KSIsIm5ldy1yb2xlLnJlY2lwaWVudC5wbGFjZWhvbGRlciI6ImYuZWtzLiBLN1FYLTJNIiwibmV3LXJvbGUucm9sZSI6IlJvbGxlIiwibmV3LXJvbGUucm9sZS5wbGFjZWhvbGRlciI6IlZlbGcgcm9sbGUiLCJuZXctcm9sZS5ydWxlIjoie3J1bGV9OiB7cmVxdWlyZXN9IGVyIG5vay4gRHUgZ29ka2plbm5lciBtZWQgcGFzc2tleSwgb2cgaHZlbHZldCBzaWduZXJlci4iLCJuZXctcm9sZS5zdWJtaXQiOiJHb2RramVubiBvZyBnaSByb2xsZSIsIm5ldy1yb2xlLnRpdGxlIjoiR2kgcm9sbGUgaSBJbmZvcm1hc2pvbnNzeXN0ZW1lciIsIm5ldy1yb2xlLnZhbGlkLXVudGlsIjoiR3lsZGlnIHRpbCIsIm5ldy1yb2xlLnZhbGlkLXVudGlsLnBsYWNlaG9sZGVyIjoiZGQubW0uw6XDpcOlw6UiLCJvd25lci5hYm91dCI6IkZvcnNrbmluZ3NncnVwcGUgdmVkIEluc3RpdHV0dCBmb3IgaW5mb3JtYXRpa2suIEdydXBwYSBlciBpa2tlIFVpTyBvZyBoYXIgaWtrZSBvcmdhbmlzYXNqb25zbnVtbWVyLiIsIm93bmVyLmFncmVlbWVudC5jaG9vc2UiOiJWZWxnIG1hbCIsIm93bmVyLmFncmVlbWVudC5oZWFkaW5nIjoiRWllcnNrYXBzYXZ0YWxlIiwib3duZXIuYWdyZWVtZW50Lm5vdGUiOiJFbiBlbmRyaW5nIGJsaXIgZW4gbnkgcG9saWN5dmVyc2pvbiBvZyBtw6UgZ29ka2plbm5lcyBzbGlrIGtyYXZldCBmb3IgwqtFbmRyZSBwb2xpY3kgZWxsZXIgZWllcmXCuyBzaWVyLiIsIm93bmVyLmFncmVlbWVudC5wcm9wb3NlIjoiRm9yZXNsw6UgZW5kcmluZyIsIm93bmVyLmFncmVlbWVudC5zd2l0Y2giOiJCeXR0IHRpbCBlbiBhbm5lbiBhdnRhbGUiLCJvd25lci5qb3VybmFsLmhlYWRpbmciOiJKb3VybmFsIiwib3duZXIub3duZXJzLmhlYWRpbmciOiJFaWVyZSIsIm93bmVyLm93bmVycy5wcm9wb3NlIjoiRm9yZXNsw6UgbnkgZWllciIsIm93bmVyLnBlbmRpbmcuYXBwcm92ZSI6IkdvZGtqZW5uIG1lZCBwYXNza2V5Iiwib3duZXIucGVuZGluZy5oZWFkaW5nIjoiVmVudGVyIHDDpSBnb2RramVubmluZyIsIm93bmVyLnBlbmRpbmcucmVqZWN0IjoiQXZ2aXMiLCJvd25lci5yb2xlcy5oZWFkaW5nIjoiVXRzdGVkdGUgcm9sbGVyIiwib3duZXIucm9sZXMubmV3IjoiR2kgcm9sbGUiLCJvd25lci5yb2xlcy5yZXZva2UiOiJUcmVrayB0aWxiYWtlIiwib3duZXIuc2luY2UiOiJlaWVyIHNpZGVuIHtkYXRlfSIsIm93bmVyLnRpdGxlIjoie2dyb3VwfSIsInBvbGljeS5sYWJlbCI6IlBvbGljeSB2e3ZlcnNpb259IMK3IHNpZGVuIHtkYXRlfSIsInByb3Bvc2FsLmV4cGlyZXMiOiJVdGzDuHBlciB7ZGF0ZX0uIiwicHJvcG9zYWwucnVsZSI6IntydWxlfToga3JldmVyIHtyZXF1aXJlc30uIHthcHByb3ZlZH0gaGFyIGdvZGtqZW50LiIsInByb3Bvc2FsLnRpdGxlLnBvbGljeS1hbWVuZCI6IkVuZHJlIHBvbGljeSIsInByb3Bvc2FsLnRpdGxlLnBvbGljeS1hbWVuZC12ZXJzaW9uIjoiRW5kcmUgcG9saWN5ICh2e3ZlcnNpb259KSIsInByb3Bvc2FsLnRpdGxlLnJvbGUtY2F0YWxvZ3VlIjoiRW5kcmUgcm9sbGVrYXRhbG9nIiwicHJvcG9zYWwudGl0bGUucm9sZS1pc3N1ZSI6IkdpIHJvbGxlIiwicHJvcG9zYWwudGl0bGUucm9sZS1yZXZva2UiOiJUcmVrayByb2xsZSIsInJlY2lwaWVudC5ub3QtZm91bmQiOiJGYW50IGluZ2VuIG1vdHRha2VyIGZvciBkZW5uZSByZWZlcmFuc2VuLiIsInJlY2lwaWVudC5yZXNvbHZlZCI6IntsYWJlbH0gKGlkZW50aXRldCDigKZ7c3VmZml4fSkiLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIiwicmVxdWlyZXMuYm90aCI6IntmaXJzdH0gb2cge3NlY29uZH0iLCJyZXF1aXJlcy5jb3VudCI6Intjb3VudH0gZWllcmUiLCJyZXF1aXJlcy5laXRoZXIiOiJ7Zmlyc3R9LCBlbGxlciB7c2Vjb25kfSIsInJlcXVpcmVzLm1vZGVyYXRvci1jb3VudCI6Intjb3VudH0gbW9kZXJhdG9yZXIiLCJyZXF1aXJlcy5tb2RlcmF0b3Itb25lIjoiw6luIG1vZGVyYXRvciIsInJlcXVpcmVzLm9uZSI6IsOpbiBlaWVyIiwicmVxdWlyZXMudGhyZWUiOiJ0cmUgZWllcmUiLCJyZXF1aXJlcy50d28iOiJ0byBlaWVyZSIsInJlcXVpcmVzLnVua25vd24iOiJ1a2plbnQiLCJyb2xlLmdpdmVuLWJ5IjoiZ2l0dCBhdiB7bmFtZXN9Iiwicm9sZS5zdGF0dXMuYWN0aXZlIjoiYWt0aXYiLCJyb2xlLnN0YXR1cy5yZXZva2VkIjoidHJ1a2tldCIsInJvbGUudmFsaWQtdW50aWwiOiJneWxkaWcgdGlsIHtkYXRlfSIsInJvbGVzLmNvdW50Lm1hbnkiOiJ7Y291bnR9IGFrdGl2ZSIsInJvbGVzLmNvdW50Lm9uZSI6IjEgYWt0aXYiLCJyb2xlcy5jb3VudC53aXRoLXJldm9rZWQiOiJ7YWN0aXZlfSwge2NvdW50fSB0cnVra2V0Iiwic2VwYXJhdG9yLmRldGFpbHMiOiIgwrcgIiwic2VwYXJhdG9yLm5hbWVzIjoiLCAifSwibmFtZXMiOnsiZ3JvdXAiOiJJbmZvcm1hc2pvbnNzeXN0ZW1lckdyb3VwIiwidmF1bHQiOiJJbmZvcm1hc2pvbnNzeXN0ZW1lclZhdWx0In0sIm93bmVyUm9sZUlEIjoicTdmMms5bTR4MXRhIiwib3duZXJzaGlwVGVtcGxhdGVJRCI6InQ1bWxkYXN5NmFuNyIsInB1cnBvc2VQcmVmaXgiOiJwdXJwb3NlOlwvXC9jYW5kaWRhdGUuaW5mb3JtYXNqb25zc3lzdGVtZXItZ3J1cHBlZW50aXRldC4iLCJzZWFsZWRBdCI6IjIwMjYtMTItMDFUMDA6MDA6MDBaIiwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
+  "canonicalSHA256Hex" : "acbcab282428f4869dac04d69405e009985b03daa36494a3f87799767c191518",
+  "description" : "The group host's definition template for Informasjonssystemer, as CellScaffold ships it, with this fixture's founder, custodian key, cell owner key and genesis window filled in. Ids that mean nothing, labels per language, the group's own sentences.",
+  "encodedBase64" : "ewogICJhbmNob3JJRCI6ICJlbnRpdHk6aWZpLWluZm9ybWFzam9uc3N5c3RlbWVyIiwKICAibmFtZXMiOiB7CiAgICAiZ3JvdXAiOiAiSW5mb3JtYXNqb25zc3lzdGVtZXJHcm91cCIsCiAgICAidmF1bHQiOiAiSW5mb3JtYXNqb25zc3lzdGVtZXJWYXVsdCIKICB9LAogICJkaXNwbGF5TmFtZSI6ICJJbmZvcm1hc2pvbnNzeXN0ZW1lciAoSWZpLCBVaU8pIiwKICAiY3JlZGVudGlhbFR5cGUiOiAiSW5mb3JtYXNqb25zc3lzdGVtZXJSb2xlQ3JlZGVudGlhbCIsCiAgImZvdW5kZXJzIjogWwogICAgewogICAgICAiYWxnb3JpdGhtIjogIkVkRFNBIiwKICAgICAgImN1cnZlVHlwZSI6ICJDdXJ2ZTI1NTE5IiwKICAgICAgImRpc3BsYXlOYW1lIjogImFsaWNlIiwKICAgICAgInB1YmxpY0tleSI6ICIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsCiAgICAgICJ1dWlkIjogIjZGMUMyQjBBLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQTExQyIKICAgIH0KICBdLAogICJjdXN0b2RpYW5LZXkiOiB7CiAgICAiYWxnb3JpdGhtIjogIkVkRFNBIiwKICAgICJjdXJ2ZVR5cGUiOiAiQ3VydmUyNTUxOSIsCiAgICAiZGlzcGxheU5hbWUiOiAiSW5mb3JtYXNqb25zc3lzdGVtZXIgZ3JvdXAga2V5IiwKICAgICJwdWJsaWNLZXkiOiAiZlYwTzNBWStkRkZzbGRLdHRpOGtBQnFBcjBya21vc0k2RmxHQjhGU1p2UT0iLAogICAgInV1aWQiOiAiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDBDMDU3IgogIH0sCiAgImNlbGxPd25lcktleSI6IHsKICAgICJhbGdvcml0aG0iOiAiRWREU0EiLAogICAgImN1cnZlVHlwZSI6ICJDdXJ2ZTI1NTE5IiwKICAgICJkaXNwbGF5TmFtZSI6ICJJbmZvcm1hc2pvbnNzeXN0ZW1lciBjZWxsIG93bmVyIiwKICAgICJwdWJsaWNLZXkiOiAiTHBrYnkraWR6S3g1dXhQaVcyR3VpUUd4ZDN6VlBrYktrWU9iSzNUZWl6bz0iLAogICAgInV1aWQiOiAiMEQ5QTAwMDAtMDAwMC00MDAwLTgwMDAtMDAwMDAwMEMwRTExIgogIH0sCiAgIm93bmVyc2hpcFRlbXBsYXRlSUQiOiAidDVtbGRhc3k2YW43IiwKICAib3duZXJSb2xlSUQiOiAicTdmMms5bTR4MXRhIiwKICAic2VhbGVkQXQiOiAiMjAyNi0xMi0wMVQwMDowMDowMFoiLAogICJ0aW1lWm9uZUlEIjogIkV1cm9wZS9Pc2xvIiwKICAiaW5pdGlhbFJvbGVzIjogewogICAgIm1vZGUiOiAiY2xvc2VkIiwKICAgICJyb2xlcyI6IFsKICAgICAgewogICAgICAgICJpZCI6ICJ0NmcxYjh6NXIybmQiLAogICAgICAgICJsYWJlbHMiOiB7CiAgICAgICAgICAibmItTk8iOiAiU3R1ZGVudCIsCiAgICAgICAgICAiZW4tVVMiOiAiU3R1ZGVudCIKICAgICAgICB9CiAgICAgIH0sCiAgICAgIHsKICAgICAgICAiaWQiOiAieTN3N2UxdTlpNG9mIiwKICAgICAgICAibGFiZWxzIjogewogICAgICAgICAgIm5iLU5PIjogIkZvcnNrZXIiLAogICAgICAgICAgImVuLVVTIjogIlJlc2VhcmNoZXIiCiAgICAgICAgfQogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogInAyYTZzOWQ0ZjhnaCIsCiAgICAgICAgImxhYmVscyI6IHsKICAgICAgICAgICJuYi1OTyI6ICJWZWlsZWRlciIsCiAgICAgICAgICAiZW4tVVMiOiAiU3VwZXJ2aXNvciIKICAgICAgICB9CiAgICAgIH0KICAgIF0KICB9LAogICJwdXJwb3NlUHJlZml4IjogInB1cnBvc2U6Ly9jYW5kaWRhdGUuaW5mb3JtYXNqb25zc3lzdGVtZXItZ3J1cHBlZW50aXRldC4iLAogICJrZXlDdXN0b2R5IjogInNvZnR3YXJlVGVzdEtleUFsbG93ZWQiLAogICJnZW5lc2lzT3BlblVudGlsIjogIjIwMjYtMTAtMDhUMDA6MDA6MDBaIiwKICAibG9jYWxlIjogIm5iLU5PIiwKICAibWVzc2FnZXMiOiB7CiAgICAia2V5Lm5vdGUuc29mdHdhcmUiOiAiVGVzdG7DuGtrZWwgcMOlIHN0YWdpbmc6IGdydXBwZW7DuGtrZWxlbiBsaWdnZXIgaSBwcm9ncmFtdmFyZSBpIGh2ZWx2ZXQgdGlsIEtNUyBmaW5uZXMuIiwKICAgICJyZXF1aXJlcy5vbmUiOiAiw6luIGVpZXIiLAogICAgInJlcXVpcmVzLnR3byI6ICJ0byBlaWVyZSIsCiAgICAicmVxdWlyZXMudGhyZWUiOiAidHJlIGVpZXJlIiwKICAgICJyZXF1aXJlcy5jb3VudCI6ICJ7Y291bnR9IGVpZXJlIiwKICAgICJyZXF1aXJlcy5hbGwiOiAiYWxsZSBlaWVyZSIsCiAgICAicmVxdWlyZXMudW5rbm93biI6ICJ1a2plbnQiLAogICAgInJlcXVpcmVzLm1vZGVyYXRvci1vbmUiOiAiw6luIG1vZGVyYXRvciIsCiAgICAicmVxdWlyZXMubW9kZXJhdG9yLWNvdW50IjogIntjb3VudH0gbW9kZXJhdG9yZXIiLAogICAgInJlcXVpcmVzLmJvdGgiOiAie2ZpcnN0fSBvZyB7c2Vjb25kfSIsCiAgICAicmVxdWlyZXMuZWl0aGVyIjogIntmaXJzdH0sIGVsbGVyIHtzZWNvbmR9IiwKICAgICJwb2xpY3kubGFiZWwiOiAiUG9saWN5IHZ7dmVyc2lvbn0gwrcgc2lkZW4ge2RhdGV9IiwKICAgICJvd25lci5zaW5jZSI6ICJlaWVyIHNpZGVuIHtkYXRlfSIsCiAgICAicm9sZS52YWxpZC11bnRpbCI6ICJneWxkaWcgdGlsIHtkYXRlfSIsCiAgICAicm9sZS5naXZlbi1ieSI6ICJnaXR0IGF2IHtuYW1lc30iLAogICAgImlkZW50aXR5LnNob3J0IjogImlkZW50aXRldCDigKZ7c3VmZml4fSIsCiAgICAiaG9sZGVyLnVua25vd24iOiAidWtqZW50IiwKICAgICJwcm9wb3NhbC50aXRsZS5yb2xlLWlzc3VlIjogIkdpIHJvbGxlIiwKICAgICJwcm9wb3NhbC50aXRsZS5yb2xlLXJldm9rZSI6ICJUcmVrayByb2xsZSIsCiAgICAicHJvcG9zYWwudGl0bGUucG9saWN5LWFtZW5kIjogIkVuZHJlIHBvbGljeSIsCiAgICAicHJvcG9zYWwudGl0bGUucG9saWN5LWFtZW5kLXZlcnNpb24iOiAiRW5kcmUgcG9saWN5ICh2e3ZlcnNpb259KSIsCiAgICAicHJvcG9zYWwudGl0bGUucm9sZS1jYXRhbG9ndWUiOiAiRW5kcmUgcm9sbGVrYXRhbG9nIiwKICAgICJwcm9wb3NhbC5leHBpcmVzIjogIlV0bMO4cGVyIHtkYXRlfS4iLAogICAgInByb3Bvc2FsLnJ1bGUiOiAie3J1bGV9OiBrcmV2ZXIge3JlcXVpcmVzfS4ge2FwcHJvdmVkfSBoYXIgZ29ka2plbnQuIiwKICAgICJqb3VybmFsLmNyZWF0ZWQiOiAiRm9yc2xhZzoge3N1bW1hcnl9IiwKICAgICJqb3VybmFsLmFwcHJvdmVkIjogIkdvZGtqZW50IGF2IHthY3Rvcn06IHtzdW1tYXJ5fSIsCiAgICAiam91cm5hbC5yZWplY3RlZCI6ICJBdnZpc3QgYXYge2FjdG9yfToge3N1bW1hcnl9IiwKICAgICJqb3VybmFsLmV4cGlyZWQiOiAiVXRsw7hwdDoge3N1bW1hcnl9IiwKICAgICJqb3VybmFsLmZhaWxlZCI6ICJJa2tlIHNpZ25lcnQ6IHtzdW1tYXJ5fSIsCiAgICAicmVjaXBpZW50Lm5vdC1mb3VuZCI6ICJGYW50IGluZ2VuIG1vdHRha2VyIGZvciBkZW5uZSByZWZlcmFuc2VuLiIsCiAgICAicmVjaXBpZW50LnJlc29sdmVkIjogIntsYWJlbH0gKGlkZW50aXRldCDigKZ7c3VmZml4fSkiLAogICAgIm5ldy1yb2xlLnByZXZpZXciOiAie2dyb3VwfSBiZWtyZWZ0ZXIgYXQge3dob30gZXIge3JvbGV9LCBneWxkaWcgdGlsIHtkYXRlfS4gQmV2aXNldCBrYW4gdHJla2tlcyB0aWxiYWtlLiIsCiAgICAibmV3LXJvbGUucHJldmlldy1jb2hvcnQiOiAie2dyb3VwfSBiZWtyZWZ0ZXIgYXQge3dob30gZXIge3JvbGV9IGkga3VsbGV0IHtjb2hvcnR9LCBneWxkaWcgdGlsIHtkYXRlfS4gQmV2aXNldCBrYW4gdHJla2tlcyB0aWxiYWtlLiIsCiAgICAibmV3LXJvbGUucnVsZSI6ICJ7cnVsZX06IHtyZXF1aXJlc30gZXIgbm9rLiBEdSBnb2RramVubmVyIG1lZCBwYXNza2V5LCBvZyBodmVsdmV0IHNpZ25lcmVyLiIsCiAgICAiZm9ybWF0LmRhdGUiOiAiZGQuTU0ueXl5eSIsCiAgICAiZm9ybWF0LmRheS1tb250aCI6ICJkZC5NTSIsCiAgICAiZm9ybWF0LmRheS1tb250aC10aW1lIjogImRkLk1NIEhIOm1tIiwKICAgICJyb2xlLnN0YXR1cy5hY3RpdmUiOiAiYWt0aXYiLAogICAgInJvbGUuc3RhdHVzLnJldm9rZWQiOiAidHJ1a2tldCIsCiAgICAicm9sZXMuY291bnQub25lIjogIjEgYWt0aXYiLAogICAgInJvbGVzLmNvdW50Lm1hbnkiOiAie2NvdW50fSBha3RpdmUiLAogICAgInJvbGVzLmNvdW50LndpdGgtcmV2b2tlZCI6ICJ7YWN0aXZlfSwge2NvdW50fSB0cnVra2V0IiwKICAgICJzZXBhcmF0b3IuZGV0YWlscyI6ICIgwrcgIiwKICAgICJzZXBhcmF0b3IubmFtZXMiOiAiLCAiLAogICAgIm93bmVyLnRpdGxlIjogIntncm91cH0iLAogICAgIm93bmVyLmFib3V0IjogIkZvcnNrbmluZ3NncnVwcGUgdmVkIEluc3RpdHV0dCBmb3IgaW5mb3JtYXRpa2suIEdydXBwYSBlciBpa2tlIFVpTyBvZyBoYXIgaWtrZSBvcmdhbmlzYXNqb25zbnVtbWVyLiIsCiAgICAib3duZXIucGVuZGluZy5oZWFkaW5nIjogIlZlbnRlciBww6UgZ29ka2plbm5pbmciLAogICAgIm93bmVyLnBlbmRpbmcuYXBwcm92ZSI6ICJHb2RramVubiBtZWQgcGFzc2tleSIsCiAgICAib3duZXIucGVuZGluZy5yZWplY3QiOiAiQXZ2aXMiLAogICAgIm93bmVyLm93bmVycy5oZWFkaW5nIjogIkVpZXJlIiwKICAgICJvd25lci5vd25lcnMucHJvcG9zZSI6ICJGb3Jlc2zDpSBueSBlaWVyIiwKICAgICJvd25lci5hZ3JlZW1lbnQuaGVhZGluZyI6ICJFaWVyc2thcHNhdnRhbGUiLAogICAgIm93bmVyLmFncmVlbWVudC5zd2l0Y2giOiAiQnl0dCB0aWwgZW4gYW5uZW4gYXZ0YWxlIiwKICAgICJvd25lci5hZ3JlZW1lbnQuY2hvb3NlIjogIlZlbGcgbWFsIiwKICAgICJvd25lci5hZ3JlZW1lbnQucHJvcG9zZSI6ICJGb3Jlc2zDpSBlbmRyaW5nIiwKICAgICJvd25lci5hZ3JlZW1lbnQubm90ZSI6ICJFbiBlbmRyaW5nIGJsaXIgZW4gbnkgcG9saWN5dmVyc2pvbiBvZyBtw6UgZ29ka2plbm5lcyBzbGlrIGtyYXZldCBmb3IgwqtFbmRyZSBwb2xpY3kgZWxsZXIgZWllcmXCuyBzaWVyLiIsCiAgICAib3duZXIucm9sZXMuaGVhZGluZyI6ICJVdHN0ZWR0ZSByb2xsZXIiLAogICAgIm93bmVyLnJvbGVzLnJldm9rZSI6ICJUcmVrayB0aWxiYWtlIiwKICAgICJvd25lci5yb2xlcy5uZXciOiAiR2kgcm9sbGUiLAogICAgIm93bmVyLmpvdXJuYWwuaGVhZGluZyI6ICJKb3VybmFsIiwKICAgICJuZXctcm9sZS50aXRsZSI6ICJHaSByb2xsZSBpIEluZm9ybWFzam9uc3N5c3RlbWVyIiwKICAgICJuZXctcm9sZS5yZWNpcGllbnQiOiAiTW90dGFrZXIgKGludml0YXNqb25za29kZSBlbGxlciBIQVZFTi1pZGVudGl0ZXQpIiwKICAgICJuZXctcm9sZS5yZWNpcGllbnQucGxhY2Vob2xkZXIiOiAiZi5la3MuIEs3UVgtMk0iLAogICAgIm5ldy1yb2xlLnJvbGUiOiAiUm9sbGUiLAogICAgIm5ldy1yb2xlLnJvbGUucGxhY2Vob2xkZXIiOiAiVmVsZyByb2xsZSIsCiAgICAibmV3LXJvbGUuY29ob3J0IjogIkt1bGwiLAogICAgIm5ldy1yb2xlLmNvaG9ydC5wbGFjZWhvbGRlciI6ICJWZWxnIGt1bGwiLAogICAgIm5ldy1yb2xlLnZhbGlkLXVudGlsIjogIkd5bGRpZyB0aWwiLAogICAgIm5ldy1yb2xlLnZhbGlkLXVudGlsLnBsYWNlaG9sZGVyIjogImRkLm1tLsOlw6XDpcOlIiwKICAgICJuZXctcm9sZS5wcmV2aWV3LmhlYWRpbmciOiAiRGV0dGUgc2lnbmVyZXIgZ3J1cHBhLCB2aXN0IHDDpSBub3JzayIsCiAgICAibmV3LXJvbGUuc3VibWl0IjogIkdvZGtqZW5uIG9nIGdpIHJvbGxlIiwKICAgICJuZXctcm9sZS5jYW5jZWwiOiAiQXZicnl0IgogIH0KfQo=",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "valid"
+  },
+  "flow" : "group",
+  "id" : "group.definition-validate.host-template",
+  "object" : {
+    "anchorID" : "entity:ifi-informasjonssystemer",
+    "cellOwnerKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "Informasjonssystemer cell owner",
+      "publicKey" : "Lpkby+idzKx5uxPiW2GuiQGxd3zVPkbKkYObK3Teizo=",
+      "uuid" : "0D9A0000-0000-4000-8000-0000000C0E11"
+    },
+    "credentialType" : "InformasjonssystemerRoleCredential",
+    "custodianKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "Informasjonssystemer group key",
+      "publicKey" : "fV0O3AY+dFFsldKtti8kABqAr0rkmosI6FlGB8FSZvQ=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000C057"
+    },
+    "displayName" : "Informasjonssystemer (Ifi, UiO)",
+    "founders" : [
+      {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      }
+    ],
+    "genesisOpenUntil" : "2026-10-08T00:00:00Z",
+    "initialRoles" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "en-US" : "Student",
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "en-US" : "Researcher",
+            "nb-NO" : "Forsker"
+          }
+        },
+        {
+          "id" : "p2a6s9d4f8gh",
+          "labels" : {
+            "en-US" : "Supervisor",
+            "nb-NO" : "Veileder"
+          }
+        }
+      ]
+    },
+    "keyCustody" : "softwareTestKeyAllowed",
+    "locale" : "nb-NO",
+    "messages" : {
+      "format.date" : "dd.MM.yyyy",
+      "format.day-month" : "dd.MM",
+      "format.day-month-time" : "dd.MM HH:mm",
+      "holder.unknown" : "ukjent",
+      "identity.short" : "identitet …{suffix}",
+      "journal.approved" : "Godkjent av {actor}: {summary}",
+      "journal.created" : "Forslag: {summary}",
+      "journal.expired" : "Utløpt: {summary}",
+      "journal.failed" : "Ikke signert: {summary}",
+      "journal.rejected" : "Avvist av {actor}: {summary}",
+      "key.note.software" : "Testnøkkel på staging: gruppenøkkelen ligger i programvare i hvelvet til KMS finnes.",
+      "new-role.cancel" : "Avbryt",
+      "new-role.cohort" : "Kull",
+      "new-role.cohort.placeholder" : "Velg kull",
+      "new-role.preview" : "{group} bekrefter at {who} er {role}, gyldig til {date}. Beviset kan trekkes tilbake.",
+      "new-role.preview-cohort" : "{group} bekrefter at {who} er {role} i kullet {cohort}, gyldig til {date}. Beviset kan trekkes tilbake.",
+      "new-role.preview.heading" : "Dette signerer gruppa, vist på norsk",
+      "new-role.recipient" : "Mottaker (invitasjonskode eller HAVEN-identitet)",
+      "new-role.recipient.placeholder" : "f.eks. K7QX-2M",
+      "new-role.role" : "Rolle",
+      "new-role.role.placeholder" : "Velg rolle",
+      "new-role.rule" : "{rule}: {requires} er nok. Du godkjenner med passkey, og hvelvet signerer.",
+      "new-role.submit" : "Godkjenn og gi rolle",
+      "new-role.title" : "Gi rolle i Informasjonssystemer",
+      "new-role.valid-until" : "Gyldig til",
+      "new-role.valid-until.placeholder" : "dd.mm.åååå",
+      "owner.about" : "Forskningsgruppe ved Institutt for informatikk. Gruppa er ikke UiO og har ikke organisasjonsnummer.",
+      "owner.agreement.choose" : "Velg mal",
+      "owner.agreement.heading" : "Eierskapsavtale",
+      "owner.agreement.note" : "En endring blir en ny policyversjon og må godkjennes slik kravet for «Endre policy eller eiere» sier.",
+      "owner.agreement.propose" : "Foreslå endring",
+      "owner.agreement.switch" : "Bytt til en annen avtale",
+      "owner.journal.heading" : "Journal",
+      "owner.owners.heading" : "Eiere",
+      "owner.owners.propose" : "Foreslå ny eier",
+      "owner.pending.approve" : "Godkjenn med passkey",
+      "owner.pending.heading" : "Venter på godkjenning",
+      "owner.pending.reject" : "Avvis",
+      "owner.roles.heading" : "Utstedte roller",
+      "owner.roles.new" : "Gi rolle",
+      "owner.roles.revoke" : "Trekk tilbake",
+      "owner.since" : "eier siden {date}",
+      "owner.title" : "{group}",
+      "policy.label" : "Policy v{version} · siden {date}",
+      "proposal.expires" : "Utløper {date}.",
+      "proposal.rule" : "{rule}: krever {requires}. {approved} har godkjent.",
+      "proposal.title.policy-amend" : "Endre policy",
+      "proposal.title.policy-amend-version" : "Endre policy (v{version})",
+      "proposal.title.role-catalogue" : "Endre rollekatalog",
+      "proposal.title.role-issue" : "Gi rolle",
+      "proposal.title.role-revoke" : "Trekk rolle",
+      "recipient.not-found" : "Fant ingen mottaker for denne referansen.",
+      "recipient.resolved" : "{label} (identitet …{suffix})",
+      "requires.all" : "alle eiere",
+      "requires.both" : "{first} og {second}",
+      "requires.count" : "{count} eiere",
+      "requires.either" : "{first}, eller {second}",
+      "requires.moderator-count" : "{count} moderatorer",
+      "requires.moderator-one" : "én moderator",
+      "requires.one" : "én eier",
+      "requires.three" : "tre eiere",
+      "requires.two" : "to eiere",
+      "requires.unknown" : "ukjent",
+      "role.given-by" : "gitt av {names}",
+      "role.status.active" : "aktiv",
+      "role.status.revoked" : "trukket",
+      "role.valid-until" : "gyldig til {date}",
+      "roles.count.many" : "{count} aktive",
+      "roles.count.one" : "1 aktiv",
+      "roles.count.with-revoked" : "{active}, {count} trukket",
+      "separator.details" : " · ",
+      "separator.names" : ", "
+    },
+    "names" : {
+      "group" : "InformasjonssystemerGroup",
+      "vault" : "InformasjonssystemerVault"
+    },
+    "ownerRoleID" : "q7f2k9m4x1ta",
+    "ownershipTemplateID" : "t5mldasy6an7",
+    "purposePrefix" : "purpose:\/\/candidate.informasjonssystemer-gruppeentitet.",
+    "sealedAt" : "2026-12-01T00:00:00Z",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "related" : {
+    "definitionHashBase64" : "Qjq8D0Z7STolq8AIai4kfs8ZGoMtiTxSZcnqoA\/pFH8=",
+    "expectedSealHashBase64" : "KMpYGQxl2C\/XSMgej5Tf+ojkObytfHsYknLUsKsu5Uk=",
+    "groupEndpoint" : "cell:\/\/\/InformasjonssystemerGroup",
+    "vaultEndpoint" : "cell:\/\/\/InformasjonssystemerVault"
+  },
+  "type" : "GroupDefinition"
+}

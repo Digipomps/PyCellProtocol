@@ -1,0 +1,84 @@
+{
+  "canonicalBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY2VsbE93bmVyS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtY2VsbC1vd25lciIsInB1YmxpY0tleSI6Ikxwa2J5K2lkekt4NXV4UGlXMkd1aVFHeGQzelZQa2JLa1lPYkszVGVpem89IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEUxMSJ9LCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImN1c3RvZGlhbiIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIiwiZm91bmRlcnMiOlt7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSx7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn1dLCJnZW5lc2lzT3BlblVudGlsIjoiMjAyNi0xMC0wOFQwMDowMDowMFoiLCJpbml0aWFsUm9sZXMiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJOQi1OTyI6IlN0dWRlbnQifX1dfSwia2V5Q3VzdG9keSI6InNvZnR3YXJlVGVzdEtleUFsbG93ZWQiLCJsb2NhbGUiOiJuYi1OTyIsIm1lc3NhZ2VzIjp7InByb3Bvc2FsLnJ1bGUiOiLCq3tydWxlfcK7IGtyZXZlciB7cmVxdWlyZXN9LiB7YXBwcm92ZWR9IGhhciBnb2RramVudC4iLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIn0sIm5hbWVzIjp7Imdyb3VwIjoiSW50ZXJvcEdyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJvd25lcnNoaXBUZW1wbGF0ZUlEIjoidDVtbGRhc3k2YW43IiwicHVycG9zZVByZWZpeCI6InB1cnBvc2U6XC9cL3Rlc3QuaW50ZXJvcC1ncm91cC4iLCJzZWFsZWRBdCI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
+  "canonicalSHA256Hex" : "bf357fc69d2150683ff8f18986017760c195a5a2df09a3f1339b473b674e29d3",
+  "description" : "A label under NB-NO: a key in another case is another key, and shown through the last fallback it reads as the other role's label.",
+  "encodedBase64" : "eyJhbmNob3JJRCI6ImVudGl0eTppbnRlcm9wLWdyb3VwIiwiY2VsbE93bmVyS2V5Ijp7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiZ3JvdXAtY2VsbC1vd25lciIsInB1YmxpY0tleSI6Ikxwa2J5K2lkekt4NXV4UGlXMkd1aVFHeGQzelZQa2JLa1lPYkszVGVpem89IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDBDMEUxMSJ9LCJjcmVkZW50aWFsVHlwZSI6IkludGVyb3BSb2xlQ3JlZGVudGlhbCIsImN1c3RvZGlhbktleSI6eyJhbGdvcml0aG0iOiJFZERTQSIsImN1cnZlVHlwZSI6IkN1cnZlMjU1MTkiLCJkaXNwbGF5TmFtZSI6ImN1c3RvZGlhbiIsInB1YmxpY0tleSI6ImZWME8zQVkrZEZGc2xkS3R0aThrQUJxQXIwcmttb3NJNkZsR0I4RlNadlE9IiwidXVpZCI6IjBEOUEwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwQzA1NyJ9LCJkaXNwbGF5TmFtZSI6IkludGVyb3AgR3JvdXAgKHRlc3QpIiwiZm91bmRlcnMiOlt7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYWxpY2UiLCJwdWJsaWNLZXkiOiIxS3FuekRsamtOaGlqWTBFWGgrRjd5ZW0zeVM5c0gzTU1mbm85S0RiNFFZPSIsInV1aWQiOiI2RjFDMkIwQS0wMDAwLTQwMDAtODAwMC0wMDAwMDAwMEExMUMifSx7ImFsZ29yaXRobSI6IkVkRFNBIiwiY3VydmVUeXBlIjoiQ3VydmUyNTUxOSIsImRpc3BsYXlOYW1lIjoiYm9iIiwicHVibGljS2V5IjoiUFNobjVKYmFhS1QwbHB6SEhGZ2M0ZnE4SUJERzRXeU9rZFpMMFVlZnV6RT0iLCJ1dWlkIjoiNkYxQzJCMEEtMDAwMC00MDAwLTgwMDAtMDAwMDAwMDAwQjBCIn1dLCJnZW5lc2lzT3BlblVudGlsIjoiMjAyNi0xMC0wOFQwMDowMDowMFoiLCJpbml0aWFsUm9sZXMiOnsibW9kZSI6ImNsb3NlZCIsInJvbGVzIjpbeyJpZCI6InQ2ZzFiOHo1cjJuZCIsImxhYmVscyI6eyJuYi1OTyI6IlN0dWRlbnQifX0seyJpZCI6InkzdzdlMXU5aTRvZiIsImxhYmVscyI6eyJOQi1OTyI6IlN0dWRlbnQifX1dfSwia2V5Q3VzdG9keSI6InNvZnR3YXJlVGVzdEtleUFsbG93ZWQiLCJsb2NhbGUiOiJuYi1OTyIsIm1lc3NhZ2VzIjp7InByb3Bvc2FsLnJ1bGUiOiLCq3tydWxlfcK7IGtyZXZlciB7cmVxdWlyZXN9LiB7YXBwcm92ZWR9IGhhciBnb2RramVudC4iLCJyZXF1aXJlcy5hbGwiOiJhbGxlIGVpZXJlIn0sIm5hbWVzIjp7Imdyb3VwIjoiSW50ZXJvcEdyb3VwIiwidmF1bHQiOiJJbnRlcm9wVmF1bHQifSwib3duZXJSb2xlSUQiOiJxN2YyazltNHgxdGEiLCJvd25lcnNoaXBUZW1wbGF0ZUlEIjoidDVtbGRhc3k2YW43IiwicHVycG9zZVByZWZpeCI6InB1cnBvc2U6XC9cL3Rlc3QuaW50ZXJvcC1ncm91cC4iLCJzZWFsZWRBdCI6IjIwMjYtMTAtMDFUMDA6MDA6MDBaIiwidGltZVpvbmVJRCI6IkV1cm9wZVwvT3NsbyJ9",
+  "excludedTopLevelKeys" : [
+
+  ],
+  "expect" : {
+    "signatureValid" : false,
+    "verdict" : "duplicate_role_label"
+  },
+  "flow" : "group",
+  "id" : "group.definition-validate.catalogue-duplicate-label-key-case",
+  "object" : {
+    "anchorID" : "entity:interop-group",
+    "cellOwnerKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "group-cell-owner",
+      "publicKey" : "Lpkby+idzKx5uxPiW2GuiQGxd3zVPkbKkYObK3Teizo=",
+      "uuid" : "0D9A0000-0000-4000-8000-0000000C0E11"
+    },
+    "credentialType" : "InteropRoleCredential",
+    "custodianKey" : {
+      "algorithm" : "EdDSA",
+      "curveType" : "Curve25519",
+      "displayName" : "custodian",
+      "publicKey" : "fV0O3AY+dFFsldKtti8kABqAr0rkmosI6FlGB8FSZvQ=",
+      "uuid" : "0D9A0000-0000-4000-8000-00000000C057"
+    },
+    "displayName" : "Interop Group (test)",
+    "founders" : [
+      {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "alice",
+        "publicKey" : "1KqnzDljkNhijY0EXh+F7yem3yS9sH3MMfno9KDb4QY=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-00000000A11C"
+      },
+      {
+        "algorithm" : "EdDSA",
+        "curveType" : "Curve25519",
+        "displayName" : "bob",
+        "publicKey" : "PShn5JbaaKT0lpzHHFgc4fq8IBDG4WyOkdZL0UefuzE=",
+        "uuid" : "6F1C2B0A-0000-4000-8000-000000000B0B"
+      }
+    ],
+    "genesisOpenUntil" : "2026-10-08T00:00:00Z",
+    "initialRoles" : {
+      "mode" : "closed",
+      "roles" : [
+        {
+          "id" : "t6g1b8z5r2nd",
+          "labels" : {
+            "nb-NO" : "Student"
+          }
+        },
+        {
+          "id" : "y3w7e1u9i4of",
+          "labels" : {
+            "NB-NO" : "Student"
+          }
+        }
+      ]
+    },
+    "keyCustody" : "softwareTestKeyAllowed",
+    "locale" : "nb-NO",
+    "messages" : {
+      "proposal.rule" : "«{rule}» krever {requires}. {approved} har godkjent.",
+      "requires.all" : "alle eiere"
+    },
+    "names" : {
+      "group" : "InteropGroup",
+      "vault" : "InteropVault"
+    },
+    "ownerRoleID" : "q7f2k9m4x1ta",
+    "ownershipTemplateID" : "t5mldasy6an7",
+    "purposePrefix" : "purpose:\/\/test.interop-group.",
+    "sealedAt" : "2026-10-01T00:00:00Z",
+    "timeZoneID" : "Europe\/Oslo"
+  },
+  "type" : "GroupDefinitionRefused"
+}

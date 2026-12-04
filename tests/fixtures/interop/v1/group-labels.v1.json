@@ -342,6 +342,25 @@
         }
       }
     },
+    "summary.catalogue-relabel": {
+      "arguments": {
+        "fingerprint": "string",
+        "from": "string",
+        "to": "string"
+      },
+      "context": "In a catalogue proposal, one role that keeps its id and changes its label in the reader's language: the label in force, the proposed label, and a short fingerprint of the id. Said for every such role, so a relabelling is never shown as no change.",
+      "format": "icu-mf1",
+      "translations": {
+        "en-US": {
+          "state": "approved",
+          "value": "Role {from} ({fingerprint}) is renamed {to}."
+        },
+        "nb-NO": {
+          "state": "approved",
+          "value": "Rollen {from} ({fingerprint}) får navnet {to}."
+        }
+      }
+    },
     "summary.credential": {
       "arguments": {
         "holder": "string",

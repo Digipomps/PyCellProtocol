@@ -77,6 +77,9 @@ class GroupSummaryContext:
     names: Mapping[str, str] = field(default_factory=dict)
     credentials: Mapping[str, GroupSummaryCredential] = field(default_factory=dict)
     time_zone_id: str = "UTC"
+    # For a catalogue proposal: the catalogue in force, so that a role that
+    # keeps its id and changes its label is said to change.
+    previous_catalogue: Optional[GroupRoleCatalogue] = None
 
 
 @dataclass(frozen=True)
@@ -336,6 +339,22 @@ class GroupLabels:
             version = summary.text("version") or "?"
             roles = separator.join(role(id, context.policy) for id in summary.list("roles"))
             say("summary.catalogue", {"version": version, "roles": roles})
+            previous = context.previous_catalogue
+            if previous is not None and previous.roles is not None:
+                for id in summary.list("roles"):
+                    old = next((r for r in previous.roles if r.id == id), None)
+                    if old is None or context.catalogue.role(id) is None:
+                        continue
+                    before = self.role_name(id, GroupRoleCatalogue(roles=(old,)), None, locale)
+                    after = self.role_name(id, context.catalogue, None, locale)
+                    if before.text == after.text:
+                        continue
+                    if before.gap is not None:
+                        gaps.append(before.gap)
+                    if after.gap is not None:
+                        gaps.append(after.gap)
+                    say("summary.catalogue-relabel", {"from": before.text, "to": after.text,
+                                                       "fingerprint": fingerprint(id)})
         elif code == "summary.catalogue-open":
             say("summary.catalogue-open", {"version": summary.text("version") or "?"})
         else:
