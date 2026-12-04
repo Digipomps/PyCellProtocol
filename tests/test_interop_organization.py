@@ -326,8 +326,8 @@ def test_ge_status_list_is_deduplicated_and_sorted_like_swift():
 # ---------------------------------------------------------------------------
 
 MATRIX = json.loads((FIXTURES / "org.access-matrix.json").read_text(encoding="utf-8"))
-# The credential's subject (bob) presents it, or a stranger (carol) does.
-REQUESTERS = {None: "bob", "stranger": "carol"}
+# The credential's subject (bob) presents it, or a stranger (mallory, as in the other group tests) does.
+REQUESTERS = {None: "bob", "stranger": "mallory"}
 
 
 def test_access_matrix_has_the_five_condition_interop_scenarios():
