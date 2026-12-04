@@ -389,7 +389,8 @@ class MessageCode:
 
     @property
     def required_placeholders(self) -> frozenset[str]:
-        if self.code in ("new-role.preview", "new-role.preview-cohort", "owner.title", "new-role.title"):
+        if self.code in ("new-role.preview", "new-role.preview-cohort", "owner.title", "new-role.title",
+                         "my-role.issuer", "my-role.issuer-revoked", "my-role.revoked-note"):
             return self.placeholders - {"group"}
         # The action class's name may be left off a proposal's rule line: the
         # proposal's title stands over it.
@@ -446,6 +447,10 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("holder.unknown", "unknown"),
     _m("role.status.active", "active"),
     _m("role.status.revoked", "revoked"),
+    # A revoked role's status with the day it was revoked, and who approved
+    # the revocation.
+    _m("role.status.revoked-on", "revoked {date}", "date"),
+    _m("role.revoked-by", "revoked by {names}", "names"),
     _m("roles.count.one", "1 active"),
     _m("roles.count.many", "{count} active", "count"),
     _m("roles.count.with-revoked", "{active}, {count} revoked", "active", "count"),
@@ -454,6 +459,12 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("proposal.title.policy-amend", "Change policy"),
     _m("proposal.title.policy-amend-version", "Change policy (v{version})", "version"),
     _m("proposal.title.role-catalogue", "Change role catalogue"),
+    # A policy change that only adds owners, only removes owners, or only
+    # switches the ownership agreement.
+    _m("proposal.title.owner-add", "Add {names} as owner (policy v{version})", "names", "version"),
+    _m("proposal.title.owner-remove", "Remove {names} as owner (policy v{version})", "names", "version"),
+    _m("proposal.title.agreement", "Switch the ownership agreement to “{template}” (policy v{version})",
+       "template", "version"),
     _m("proposal.expires", "Expires {date}.", "date"),
     # {rule} is the name of the proposal's action class, from the labels
     # CellBase ships; a rule id is never shown.
@@ -464,8 +475,17 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("journal.rejected", "Rejected by {actor}: {summary}", "actor", "summary"),
     _m("journal.expired", "Expired: {summary}", "summary"),
     _m("journal.failed", "Not signed: {summary}", "summary"),
+    # One line per decision: the group's creation, and each decision the vault
+    # signed with who approved it.
+    _m("journal.genesis", "Group created with policy v{version} (owners {names})", "version", "names"),
+    _m("journal.genesis-one-owner", "Group created with policy v{version} ({name} the only owner)", "version", "name"),
+    _m("journal.role-issued", "Role “{role}” given to {holder}, approved by {names}", "role", "holder", "names"),
+    _m("journal.role-revoked", "Role “{role}” revoked for {holder}, approved by {names}", "role", "holder", "names"),
+    _m("journal.policy-amended", "Policy v{version}: {changes} Approved by {names}.", "version", "changes", "names"),
+    _m("journal.signed", "{summary} Approved by {names}.", "summary", "names"),
     _m("recipient.not-found", "No recipient found for this reference."),
     _m("recipient.resolved", "{label} (identity …{suffix})", "label", "suffix"),
+    _m("recipient.resolved-accepted", "{label} (identity …{suffix}), has accepted the invitation", "label", "suffix"),
     _m("new-role.preview", "{group} confirms that {who} is {role}, valid until {date}. The credential can be revoked.",
        "group", "who", "role", "date"),
     _m("new-role.preview-cohort",
@@ -507,12 +527,30 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("new-role.preview.heading", "What the group signs", surface=_N),
     _m("new-role.submit", "Approve and give role", surface=_N),
     _m("new-role.cancel", "Cancel", surface=_N),
+    # What a holder is told about the roles the group gave them
+    # (credentials.mine, its state).
+    _m("my-role.status.valid", "valid"),
+    _m("my-role.issuer", "Issued by {group}, approved by {names}", "group", "names"),
+    _m("my-role.issuer-revoked", "Issued by {group}, revoked by {names}", "group", "names"),
+    _m("my-role.validity", "Valid until {date}", "date"),
+    _m("my-role.validity-cohort", "Cohort {cohort} · valid until {date}", "cohort", "date"),
+    _m("my-role.validity-revoked", "Was valid until {date}", "date"),
+    _m("my-role.validity-revoked-cohort", "Cohort {cohort} · was valid until {date}", "cohort", "date"),
+    _m("my-role.revoked-note",
+       "{group} revoked the role “{role}” on {date}. Cells that required it no longer let you in. "
+       "Ask one of the owners if this is wrong.", "group", "role", "date"),
 )
 MESSAGE_CODE_BY_NAME = {code.code: code for code in MESSAGE_CODES}
 NEW_ROLE_VALID_UNTIL_PLACEHOLDER = "new-role.valid-until.placeholder"
 UNWORDED_FALLS_BACK_TO: dict[str, str] = {
     "requires.all-only-you": "requires.all",
     "proposal.rule.none-approved": "proposal.rule",
+    "role.status.revoked-on": "role.status.revoked",
+    "proposal.title.owner-add": "proposal.title.policy-amend-version",
+    "proposal.title.owner-remove": "proposal.title.policy-amend-version",
+    "proposal.title.agreement": "proposal.title.policy-amend-version",
+    "journal.genesis-one-owner": "journal.genesis",
+    "recipient.resolved-accepted": "recipient.resolved",
 }
 DATE_FORMAT = "format.date"
 
