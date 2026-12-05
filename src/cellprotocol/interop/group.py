@@ -523,8 +523,8 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("owner.roles.new", "Give role", surface=_O),
     _m("owner.journal.heading", "Journal", surface=_O),
     _m("new-role.title", "Give a role in {group}", "group", surface=_N),
-    _m("new-role.recipient", "Recipient (invitation code or identity)", surface=_N),
-    _m("new-role.recipient.placeholder", "e.g. K7QX-2M", surface=_N),
+    _m("new-role.recipient", "Recipient (identity)", surface=_N),
+    _m("new-role.recipient.placeholder", "Identity id", surface=_N),
     _m("new-role.role", "Role", surface=_N),
     _m("new-role.role.placeholder", "Choose a role", surface=_N),
     _m("new-role.cohort", "Cohort", surface=_N),
@@ -2487,21 +2487,32 @@ def group_contract(table_sha256_hex: Optional[str] = None) -> dict[str, Any]:
 # ---------------------------------------------------------------------------
 #
 # Moderators admit and remove members through a cell of their own, with its
-# own Agreement template. Its one condition: a member of the policy in force
-# holding a role a rule naming membership.admit or membership.revoke requires,
-# matched on uuid, key, algorithm and curve, in a policy that names its member
-# role (`GovernancePolicy.membership_cell_member`). The group cell is still for
+# own Agreement template, and a holder reads its own roles there (label
+# myRole, key state: «Mine roller»). The template's one condition
+# (admission.agreement): a moderator, or a holder of a credential the group
+# issued to the requester's key. Every moderator key asks admission.admitted
+# again: a member of the policy in force holding a role a rule naming
+# membership.admit or membership.revoke requires, matched on uuid, key,
+# algorithm and curve, in a policy that names its member role
+# (`GovernancePolicy.membership_cell_member`). The group cell is still for
 # owners only (`GovernancePolicy.owner_member`); its contract is unchanged.
 
 MEMBERSHIP_CELL_LABEL = "membership"
+# The label «Mine roller» reads the membership cell by: myRole.state.roles.
+MEMBERSHIP_HOLDER_LABEL = "myRole"
+# Asked again by every moderator key at every call.
 MEMBERSHIP_ADMISSION_KEY = "admission.admitted"
-MEMBERSHIP_OPEN_KEYS = (MEMBERSHIP_ADMISSION_KEY,)
-MEMBERSHIP_READ_KEYS = ("proposals.mine",)
+# The template's condition: a moderator, or a holder of a credential the
+# group issued to the requester's key.
+MEMBERSHIP_AGREEMENT_KEY = "admission.agreement"
+MEMBERSHIP_OPEN_KEYS = (MEMBERSHIP_ADMISSION_KEY, MEMBERSHIP_AGREEMENT_KEY)
+MEMBERSHIP_READ_KEYS = ("proposals.mine", "state")
 MEMBERSHIP_WRITE_KEYS = ("admit.propose", "revoke.propose", "proposal.challenge", "proposal.approve",
                          "proposal.reject")
 MEMBERSHIP_PURPOSE_NAMES = ("access-in-agreement",)
 MEMBERSHIP_CELL_NAME_SUFFIX = "-membership"
 ADMISSION_CONDITION_KEYPATH = "target.admission.admitted"
+MEMBERSHIP_CONDITION_KEYPATH = "target." + MEMBERSHIP_AGREEMENT_KEY
 
 
 def membership_contract() -> dict[str, Any]:
@@ -2509,9 +2520,12 @@ def membership_contract() -> dict[str, Any]:
     from .organization import MEMBERSHIP_CELL_ACTION_CLASSES
 
     condition = [{"keypath": ADMISSION_CONDITION_KEYPATH, "expectedValue": True}]
+    membership_condition = [{"keypath": MEMBERSHIP_CONDITION_KEYPATH, "expectedValue": True}]
     return {
         "membership": {
             "label": MEMBERSHIP_CELL_LABEL,
+            "holderLabel": MEMBERSHIP_HOLDER_LABEL,
+            "moderatorCheck": MEMBERSHIP_ADMISSION_KEY,
             "open": list(MEMBERSHIP_OPEN_KEYS),
             "read": list(MEMBERSHIP_READ_KEYS),
             "write": list(MEMBERSHIP_WRITE_KEYS),
@@ -2520,7 +2534,7 @@ def membership_contract() -> dict[str, Any]:
             "purposeNames": list(MEMBERSHIP_PURPOSE_NAMES),
             "actionClasses": list(MEMBERSHIP_CELL_ACTION_CLASSES),
             "cellNameSuffix": MEMBERSHIP_CELL_NAME_SUFFIX,
-            "template": {"admission": "automaticWhenConditionsMet", "conditions": condition},
+            "template": {"admission": "automaticWhenConditionsMet", "conditions": membership_condition},
         },
         "group": {"label": GROUP_CELL_LABEL, "conditions": condition},
     }
