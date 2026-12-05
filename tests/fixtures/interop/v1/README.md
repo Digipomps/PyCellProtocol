@@ -390,23 +390,33 @@ mirrored status list and the node's TrustedIssuers trusts the issuer for
 
 Iteration 6, `access-in-agreement`. A group's moderators admit and remove
 members through a cell of their own (label `membership`, cell name the group
-cell's name followed by `-membership`). Its template grants `proposals.mine`
+cell's name followed by `-membership`), and a holder of a role the group
+issued reads its own roles there (label `myRole`, key `state`, the holder's
+surface «Mine roller»). Its template grants `proposals.mine` and `state`
 (`r---`) and `admit.propose`, `revoke.propose`, `proposal.challenge`,
 `proposal.approve` and `proposal.reject` (`-w--`), and nothing else; its one
-condition is a `lookup` on `target.admission.admitted`, as the group cell's.
+condition is a `lookup` on `target.admission.agreement`. Every moderator key
+asks `admission.admitted` again, and `state` asks the holder check again.
 The group cell's keys and template are unchanged (`group.contract`).
 
-What the membership cell's `admission.admitted` answers is a function of the
-policy in force and the presented descriptor only. Under `verdicts`, for
-each `policy` (under `policies`, the policy object and its hash) and each
-`presented` descriptor (under `presented`):
+What the checks answer is a function of the policy in force, what the group
+issued and the presented descriptor only. Under `issued`, each credential
+the group issued, by its `credentialSubject.id` (a `did:key`) and whether it
+is revoked. Under `verdicts`, for each `policy` (under `policies`, the policy
+object and its hash) and each `presented` descriptor (under `presented`):
 
-- `membershipAdmitted` is true exactly when the policy names a
-  `memberRoleID`, and a member whose descriptor has the same `uuid`,
-  `publicKey`, `algorithm` and `curveType` as the presented one (the display
-  name plays no part) holds a role that a requirement of a clause of a rule
-  requires, where the rule's `actionClasses` names `membership.admit` or
-  `membership.revoke` itself. A wildcard (`*`) rule names neither.
+- `membershipAdmitted` (`admission.admitted`) is true exactly when the
+  policy names a `memberRoleID`, and a member whose descriptor has the same
+  `uuid`, `publicKey`, `algorithm` and `curveType` as the presented one (the
+  display name plays no part) holds a role that a requirement of a clause of
+  a rule requires, where the rule's `actionClasses` names `membership.admit`
+  or `membership.revoke` itself. A wildcard (`*`) rule names neither.
+- `holder` is true exactly when the `did:key` of the presented key (its
+  `publicKey` and `curveType`) is the `credentialSubject.id` of a credential
+  under `issued`, revoked or not. The key decides; the `uuid` and the display
+  name play no part. A key that has no `did:key` holds nothing.
+- `agreementAdmitted` (`admission.agreement`, the template's condition in a
+  ready group) is `membershipAdmitted` or `holder`.
 - `groupAdmitted` is the group cell's condition in a ready group: a member
   with the same key holding `ownerRoleID`.
 

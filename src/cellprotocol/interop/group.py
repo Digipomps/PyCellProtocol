@@ -59,7 +59,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterable, Mapping, Optional
 
 from .canonical import canonical_json, canonical_payload
-from .identity_link import did_key, iso8601, parse_iso8601
+from .identity_link import LinkFailure, did_key, iso8601, parse_iso8601
 from .models import IdentityPublicKeyDescriptor, WireDecodeError, WireModel, _s
 from .localization import is_valid_label_locale, resolve_text
 from .organization import (
@@ -378,6 +378,8 @@ def names_verdict(data: bytes) -> str:
 
 SURFACE_OWNER = "owner"
 SURFACE_NEW_ROLE = "new-role"
+# The holder's surface «Mine roller» (GroupSurface.myRoles).
+SURFACE_MY_ROLES = "my-roles"
 
 
 @dataclass(frozen=True)
@@ -546,6 +548,11 @@ MESSAGE_CODES: tuple[MessageCode, ...] = (
     _m("my-role.revoked-note",
        "{group} revoked the role “{role}” on {date}. Cells that required it no longer let you in. "
        "Ask one of the owners if this is wrong.", "group", "role", "date"),
+    # The words of the holder's surface «Mine roller», each shown once.
+    _m("my-roles.title", "My roles", surface=SURFACE_MY_ROLES),
+    _m("my-roles.about", "Roles are proofs other cells can check. They give no access to your data.",
+       surface=SURFACE_MY_ROLES),
+    _m("my-roles.revoked.heading", "The role has been revoked", surface=SURFACE_MY_ROLES),
 )
 MESSAGE_CODE_BY_NAME = {code.code: code for code in MESSAGE_CODES}
 NEW_ROLE_VALID_UNTIL_PLACEHOLDER = "new-role.valid-until.placeholder"
@@ -2541,7 +2548,41 @@ def membership_contract() -> dict[str, Any]:
 
 
 def membership_cell_admits(policy: GovernancePolicy, presented: IdentityPublicKeyDescriptor) -> bool:
+    """admission.admitted: the moderator check every moderator key asks."""
     return policy.membership_cell_member(presented) is not None
+
+
+def issued_subject_ids(credentials: Iterable[Mapping[str, Any]]) -> list[str]:
+    """The `credentialSubject.id` of each credential, where it is a string
+    (Swift `GroupMembershipContract.issuedSubjectIDs`)."""
+    out: list[str] = []
+    for credential in credentials:
+        subject = credential.get("credentialSubject") if isinstance(credential, Mapping) else None
+        value = subject.get("id") if isinstance(subject, Mapping) else None
+        if isinstance(value, str):
+            out.append(value)
+    return out
+
+
+def membership_holder(presented: IdentityPublicKeyDescriptor, issued_subjects: Iterable[str]) -> bool:
+    """The holder check `state` and the template's condition ask (Swift
+    `GroupMembershipContract.isHolder`): the did:key of the presented key is
+    the subject of a credential the group issued, revoked or not. The key
+    decides; the uuid and the label take no part. False for a key that has
+    no did:key."""
+    try:
+        did = did_key(presented)
+    except (LinkFailure, ValueError, TypeError):
+        return False
+    return did in set(issued_subjects)
+
+
+def membership_agreement_admits(policy: GovernancePolicy, issued_subjects: Iterable[str],
+                                presented: IdentityPublicKeyDescriptor) -> bool:
+    """admission.agreement, the membership cell template's one condition, in
+    a ready group: a moderator or a holder (Swift
+    `GroupMembershipContract.agreementAdmits`)."""
+    return membership_cell_admits(policy, presented) or membership_holder(presented, issued_subjects)
 
 
 def group_cell_admits(policy: GovernancePolicy, presented: IdentityPublicKeyDescriptor) -> bool:

@@ -23,7 +23,7 @@ from cellprotocol.interop import localization as loc
 from cellprotocol.interop import organization as org
 from cellprotocol.interop import verify as v
 from cellprotocol.interop.canonical import canonical_json
-from cellprotocol.interop.identity_link import parse_iso8601
+from cellprotocol.interop.identity_link import did_key, parse_iso8601
 from cellprotocol.interop.models import IdentityPublicKeyDescriptor
 
 FIXTURES = Path(__file__).parent / "fixtures" / "interop" / "v1"
@@ -247,16 +247,31 @@ def _membership_contract(case, encoded):
 
     presented = {"owner": alice, "moderator": carol, "stranger": mallory,
                  "moderator-other-uuid": variant(uuid=bob.uuid), "moderator-other-key": variant(key=mallory),
-                 "moderator-relabelled": variant(label="Carol the Moderator")}
-    verdicts = [{"policy": row["policy"], "presented": row["presented"],
-                 "membershipAdmitted": g.membership_cell_admits(policies[row["policy"]], presented[row["presented"]]),
-                 "groupAdmitted": g.group_cell_admits(policies[row["policy"]], presented[row["presented"]])}
-                for row in obj["verdicts"]]
+                 "moderator-relabelled": variant(label="Carol the Moderator"),
+                 "holder": bob,
+                 "holder-other-key": IdentityPublicKeyDescriptor(
+                     uuid=bob.uuid, display_name=bob.display_name, public_key=mallory.public_key,
+                     algorithm=mallory.algorithm, curve_type=mallory.curve_type)}
+    # What the group issued, built here: Bob's credential, and Carol's, revoked.
+    issued = [{"credentialSubject": {"id": did_key(bob)}, "revoked": False},
+              {"credentialSubject": {"id": did_key(carol)}, "revoked": True}]
+    subjects = g.issued_subject_ids(issued)
+
+    def verdict(row):
+        policy, descriptor = policies[row["policy"]], presented[row["presented"]]
+        return {"policy": row["policy"], "presented": row["presented"],
+                "membershipAdmitted": g.membership_cell_admits(policy, descriptor),
+                "groupAdmitted": g.group_cell_admits(policy, descriptor),
+                "holder": g.membership_holder(descriptor, subjects),
+                "agreementAdmitted": g.membership_agreement_admits(policy, subjects, descriptor)}
+
+    verdicts = [verdict(row) for row in obj["verdicts"]]
     built = {
         **g.membership_contract(),
         "policies": {name: {"policy": json.loads(policy.canonical_payload()),
                             "policyHashBase64": _b64(policy.policy_hash())} for name, policy in policies.items()},
         "presented": {name: descriptor.to_wire() for name, descriptor in presented.items()},
+        "issued": issued,
         "verdicts": verdicts,
     }
     return canonical_json(built), "valid", {}
