@@ -63,3 +63,8 @@ def test_zip_is_byte_identical():
     assert vt.zip_base64(zf["files"]) == zf["base64"]
     assert vt.crc32(zf["files"][0]["content"].encode("utf-8")) == zf["crc32OfFirst"]
     assert vt.unzip_stored(base64.b64decode(zf["base64"])) == zf["files"]
+
+
+def test_unzip_of_a_deflate_zip_matches_swift():
+    case = FIXTURE["unzip"]
+    assert vt.unzip(base64.b64decode(case["base64"])) == case["files"]

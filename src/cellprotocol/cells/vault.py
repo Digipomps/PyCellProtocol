@@ -466,9 +466,18 @@ class VaultCell(GeneralCell):
 
     def _import(self, payload: dict[str, Any], requester: Any | None) -> dict[str, Any]:
         operation = "vault.import"
-        raw_files = payload.get("files")
-        if not isinstance(raw_files, list):
-            return self._error(operation, "validation_failed", "Expected files", {"files": "missing"})
+        raw_files = payload.get("files") if isinstance(payload.get("files"), list) else []
+        archive = payload.get("archiveBase64")
+        if isinstance(archive, str):
+            try:
+                unpacked = vt.unzip(base64.b64decode(archive, validate=True))
+            except (ValueError, TypeError):
+                unpacked = None
+            if unpacked is None:
+                return self._error(operation, "validation_failed", "The zip file could not be read", {"archiveBase64": "unreadable_archive"})
+            raw_files = list(raw_files) + unpacked
+        if not raw_files and not isinstance(payload.get("files"), list):
+            return self._error(operation, "validation_failed", "Expected files or archiveBase64", {"files": "missing"})
         now = _now_ms()
         created: list[str] = []
         updated: list[str] = []

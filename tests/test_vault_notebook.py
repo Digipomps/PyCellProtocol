@@ -9,6 +9,11 @@ from cellprotocol.cells import VaultCell
 from cellprotocol.cells import vault_text as vt
 from cellprotocol.identity import InMemoryIdentityVault
 
+import json
+from pathlib import Path
+
+FIXTURE_ZIP = json.loads((Path(__file__).parent / "fixtures" / "vault" / "vault_notebook_text.v1.json").read_text("utf-8"))["unzip"]["base64"]
+
 
 @pytest.fixture
 def env():
@@ -192,3 +197,13 @@ def test_import_of_an_obsidian_folder(env):
     assert len(edges(env)) == 1
     again = ok(env, "vault.import", {"files": files})
     assert (again["created"], again["updated"]) == (0, 2)
+
+
+def test_import_of_a_zipped_obsidian_vault(env):
+    archive = FIXTURE_ZIP
+    result = ok(env, "vault.import", {"archiveBase64": archive})
+    assert result["created"] == 4
+    habermas = next(n for n in state(env)["notes"] if n["title"] == "Habermas")
+    assert habermas["path"] == "Lesing"
+    assert len(edges(env)) == 1
+    assert call(env, "vault.import", {"archiveBase64": "aGVp"})["status"] == "error"

@@ -9,8 +9,10 @@ which is copied unchanged from CellProtocol
 from __future__ import annotations
 
 import base64
+import io
 import struct
 import time
+import zipfile
 import zlib
 from dataclasses import dataclass
 from typing import Any
@@ -375,3 +377,33 @@ def unzip_stored(data: bytes) -> list[dict[str, str]] | None:
 
 def zip_base64(files: list[dict[str, str]], modified_epoch_seconds: float = 0) -> str:
     return base64.b64encode(zip_stored(files, modified_epoch_seconds)).decode("ascii")
+
+
+def unzip(data: bytes) -> list[dict[str, str]] | None:
+    """Any ordinary zip (stored or DEFLATE), like Swift ``VaultArchive.unzip``: folders,
+    ``__MACOSX/`` and dot-file components are left out, a single shared top folder is
+    dropped, and entries that are not UTF-8 come back with empty content."""
+    try:
+        archive = zipfile.ZipFile(io.BytesIO(data))
+        entries = []
+        for info in archive.infolist():
+            name = info.filename
+            components = [c for c in name.split("/") if c]
+            if name.endswith("/") or any(c.startswith(".") or c == "__MACOSX" for c in components):
+                continue
+            if info.compress_type not in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED):
+                return None
+            entries.append((name, archive.read(info)))
+    except (zipfile.BadZipFile, OSError, ValueError, zlib.error):
+        return None
+    tops = {name.split("/")[0] for name, _ in entries}
+    drop_top = len(tops) == 1 and all("/" in name for name, _ in entries)
+    files = []
+    for name, body in entries:
+        path = name.split("/", 1)[1] if drop_top else name
+        try:
+            text = body.decode("utf-8")
+        except UnicodeDecodeError:
+            text = ""
+        files.append({"path": path, "content": text})
+    return files
