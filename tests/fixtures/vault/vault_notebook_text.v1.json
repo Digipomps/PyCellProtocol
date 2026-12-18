@@ -1,0 +1,518 @@
+{
+  "export" : {
+    "files" : [
+      {
+        "content" : "---\nid: n2\n---\n# ANT\nTeori.",
+        "path" : "ANT.md"
+      },
+      {
+        "content" : "---\nid: n3\ntitle: ant\ntags: [idea]\n---\nDuplikat i samme mappe.",
+        "path" : "ant (2).md"
+      },
+      {
+        "content" : "---\nid: n1\ntags: [kilde, bok]\n---\nOm [[ANT]].",
+        "path" : "Kilder/Latour 2005.md"
+      },
+      {
+        "content" : "---\nid: \"id: med kolon\"\ntitle: Hva er ANT?\ntags: [a b, \"c,d\"]\n---\n",
+        "path" : "Kilder/Spørsmål/Hva er ANT-.md"
+      }
+    ],
+    "notes" : [
+      {
+        "content" : "Om [[ANT]].",
+        "id" : "n1",
+        "path" : "Kilder",
+        "tags" : [
+          "kilde",
+          "bok"
+        ],
+        "title" : "Latour 2005"
+      },
+      {
+        "content" : "# ANT\nTeori.",
+        "id" : "n2",
+        "path" : null,
+        "tags" : [
+
+        ],
+        "title" : "ANT"
+      },
+      {
+        "content" : "Duplikat i samme mappe.",
+        "id" : "n3",
+        "path" : "",
+        "tags" : [
+          "idea"
+        ],
+        "title" : "ant"
+      },
+      {
+        "content" : "",
+        "id" : "id: med kolon",
+        "path" : "Kilder/Spørsmål",
+        "tags" : [
+          "a b",
+          "c,d"
+        ],
+        "title" : "Hva er ANT?"
+      }
+    ]
+  },
+  "import" : [
+    {
+      "content" : "---\nid: n1\ntags: [kilde, bok]\n---\nOm [[ANT]].",
+      "note" : {
+        "content" : "Om [[ANT]].",
+        "id" : "n1",
+        "path" : "Kilder",
+        "tags" : [
+          "bok",
+          "kilde"
+        ],
+        "title" : "Latour 2005"
+      },
+      "path" : "Kilder/Latour 2005.md"
+    },
+    {
+      "content" : "Bare tekst #idea",
+      "note" : {
+        "content" : "Bare tekst #idea",
+        "id" : null,
+        "path" : "",
+        "tags" : [
+
+        ],
+        "title" : "Notat uten front matter"
+      },
+      "path" : "Notat uten front matter.md"
+    },
+    {
+      "content" : "---\ntags:\n  - \"a\"\n  - '#b'\naliases: [x]\ncssclass: wide\n---\nKropp",
+      "note" : {
+        "content" : "---\naliases: [x]\ncssclass: wide\n---\nKropp",
+        "id" : null,
+        "path" : "",
+        "tags" : [
+          "a",
+          "b"
+        ],
+        "title" : "Tagliste"
+      },
+      "path" : "Tagliste.md"
+    },
+    {
+      "content" : "---\nid: \"q\\\"uote\"\ntitle: \"Hva er ANT?\"\ntags: a, b\n---\n",
+      "note" : {
+        "content" : "",
+        "id" : "q\"uote",
+        "path" : "",
+        "tags" : [
+          "a",
+          "b"
+        ],
+        "title" : "Hva er ANT?"
+      },
+      "path" : "Tittel i front.md"
+    },
+    {
+      "content" : "ikke markdown",
+      "note" : null,
+      "path" : "bilde.png"
+    },
+    {
+      "content" : "---\r\nid: crlf\r\n---\r\nlinje\r\n",
+      "note" : {
+        "content" : "linje\n",
+        "id" : "crlf",
+        "path" : "Mappe/Under",
+        "tags" : [
+
+        ],
+        "title" : "Fil"
+      },
+      "path" : "/Mappe//Under/Fil.MD"
+    },
+    {
+      "content" : "---\nid: x\nTekst uten slutt",
+      "note" : {
+        "content" : "---\nid: x\nTekst uten slutt",
+        "id" : null,
+        "path" : "",
+        "tags" : [
+
+        ],
+        "title" : "Uavsluttet"
+      },
+      "path" : "Uavsluttet.md"
+    },
+    {
+      "content" : "---\nid: slutt\n---",
+      "note" : {
+        "content" : "",
+        "id" : "slutt",
+        "path" : "",
+        "tags" : [
+
+        ],
+        "title" : "Slutt"
+      },
+      "path" : "Slutt.md"
+    }
+  ],
+  "inlineTags" : [
+    {
+      "tags" : [
+        "idea",
+        "metode/kvalitativ"
+      ],
+      "text" : "# Overskrift\nTekst #idea og #metode/kvalitativ, ikke e#post eller #123 eller ##dobbel."
+    },
+    {
+      "tags" : [
+        "ok-tag",
+        "æøå",
+        "_under"
+      ],
+      "text" : "[[#lenke]] #ok-tag #æøå #_under"
+    },
+    {
+      "tags" : [
+        "først"
+      ],
+      "text" : "#først i teksten"
+    }
+  ],
+  "keys" : [
+    {
+      "keys" : [
+        "latour 2005"
+      ],
+      "path" : "",
+      "title" : "Latour 2005"
+    },
+    {
+      "keys" : [
+        "latour 2005",
+        "kilder/latour 2005"
+      ],
+      "path" : "/Kilder/",
+      "title" : "Latour 2005"
+    },
+    {
+      "keys" : [
+        "æøå",
+        "a/b/æøå"
+      ],
+      "path" : "A/B",
+      "title" : " Æøå "
+    }
+  ],
+  "mentions" : [
+    {
+      "linked" : "Jeg leste [[Latour 2005|latour 2005]] i går, og [[Latour 2005]] står også her.",
+      "snippet" : "Jeg leste latour 2005 i går, og står også her…",
+      "text" : "Jeg leste latour 2005 i går, og [[Latour 2005]] står også her.",
+      "title" : "Latour 2005"
+    },
+    {
+      "linked" : "Vi bruker [[ANT]] som rammeverk.",
+      "snippet" : "Vi bruker ANT som rammeverk.",
+      "text" : "Vi bruker ANT som rammeverk.",
+      "title" : "ANT"
+    },
+    {
+      "linked" : "Ordet MANTRA inneholder [[ANT|ant]], men ikke som ord.",
+      "snippet" : "Ordet MANTRA inneholder ant, men ikke som ord.",
+      "text" : "Ordet MANTRA inneholder ant, men ikke som ord.",
+      "title" : "ANT"
+    },
+    {
+      "linked" : null,
+      "snippet" : null,
+      "text" : "Ab er for kort.",
+      "title" : "Ab"
+    },
+    {
+      "linked" : null,
+      "snippet" : null,
+      "text" : "[[Metode]] er bare lenket.",
+      "title" : "Metode"
+    },
+    {
+      "linked" : "En aktor uten aksent og en [[Aktør|aktør]] med.",
+      "snippet" : "En aktor uten aksent og en aktør med.",
+      "text" : "En aktor uten aksent og en aktør med.",
+      "title" : "Aktør"
+    },
+    {
+      "linked" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [[Intervju]] yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "snippet" : "…xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Intervju yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…",
+      "text" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Intervju yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "title" : "Intervju"
+    },
+    {
+      "linked" : "Linje en\n[[Intervju]] på linje to\nlinje tre",
+      "snippet" : "Linje en Intervju på linje to linje tre",
+      "text" : "Linje en\nIntervju på linje to\nlinje tre",
+      "title" : "Intervju"
+    }
+  ],
+  "normalizedPath" : [
+    {
+      "input" : null,
+      "normalized" : ""
+    },
+    {
+      "input" : "",
+      "normalized" : ""
+    },
+    {
+      "input" : "/",
+      "normalized" : ""
+    },
+    {
+      "input" : "Kilder",
+      "normalized" : "Kilder"
+    },
+    {
+      "input" : "/Kilder//Bøker/",
+      "normalized" : "Kilder/Bøker"
+    },
+    {
+      "input" : " Kilder / Bøker ",
+      "normalized" : "Kilder/Bøker"
+    },
+    {
+      "input" : "a/./b/../c",
+      "normalized" : "a/b/c"
+    },
+    {
+      "input" : "..",
+      "normalized" : ""
+    },
+    {
+      "input" : "Mappe/",
+      "normalized" : "Mappe"
+    }
+  ],
+  "rewritingReferences" : [
+    {
+      "newTarget" : "Latour (2005)",
+      "oldKeys" : [
+        "latour 2005"
+      ],
+      "output" : "Se [[Latour (2005)]] og [[Latour (2005)#Kap 2|kapittel 2]].",
+      "text" : "Se [[Latour 2005]] og [[latour 2005#Kap 2|kapittel 2]]."
+    },
+    {
+      "newTarget" : "Latour, Bruno",
+      "oldKeys" : [
+        "latour",
+        "kilder/latour"
+      ],
+      "output" : "[[Latour, Bruno]] og [[Latour, Bruno]] og [[Annet]]",
+      "text" : "[[Kilder/Latour]] og [[Latour]] og [[Annet]]"
+    },
+    {
+      "newTarget" : "Ny",
+      "oldKeys" : [
+        "latour"
+      ],
+      "output" : "Ingen treff [[Annet]]",
+      "text" : "Ingen treff [[Annet]]"
+    }
+  ],
+  "safeFileName" : [
+    {
+      "fileName" : "Latour 2005",
+      "title" : "Latour 2005"
+    },
+    {
+      "fileName" : "Hva er ANT-",
+      "title" : "Hva er ANT?"
+    },
+    {
+      "fileName" : "a-b-c-d-e-f-g-h-i-j-k-l-m-n",
+      "title" : "a/b\\c:d*e?f\"g<h>i|j#k^l[m]n"
+    },
+    {
+      "fileName" : "Uten tittel",
+      "title" : "   "
+    },
+    {
+      "fileName" : "Navn",
+      "title" : "  Navn  "
+    }
+  ],
+  "schema" : "haven.vault.notebook.fixtures.v1",
+  "trashRetentionDays" : 30,
+  "unzip" : {
+    "base64" : "UEsDBBQACAAIAJFikl0AAAAAAAAAAAAAAAAiAAAATWFzdGVyLU9ic2lkaWFuL0xlc2luZy9IYWJlcm1hcy5tZNPV1eUqSUwvtlKIzs7MSUmN5dIFigSnKkRH+6aW5AMFYvUU3LNS80oSS0oUSlKzi0tG+aN8+vIBUEsHCJTPnhU4AAAApQIAAFBLAwQUAAgACACRYpJdAAAAAAAAAAAAAAAAGQAAAE1hc3Rlci1PYnNpZGlhbi9NZXRvZGUubWRTVvBNLclPSeU63HZ4xuFWhcPLDu84vBQAUEsHCNf7+XAZAAAAFgAAAFBLAwQUAAgACACRYpJdAAAAAAAAAAAAAAAAFwAAAE1hc3Rlci1PYnNpZGlhbi9MYW5nLm1klVlZjtswDL1KrmagwjRLnYGjCdCb9b8XazBczPdIOuhP4lgSSXF5XDIvYx2POU6/xrz/GKfr8nmec9xO630u83Qb6/X18nx7LW3j4/zauenScp1//2ywb477dtZPebOOOZ9ju8IGOSJEfYO+RPa0qjJ+ju1xX5WYyf1NTVfO60vM5+VL36qkLr+8VQHjXb7mc7l92DVMM8u63H4/9m+no9xcSGdLt9Z9Rp3p6nJUtUjg9CYZCeQEA9hGf3Bh9Ywxlf3yuY3PbTzGOpfHZZcz6kdFJIndWM7k53PcnllRZA9lAKpXknpBV6Cz8AeQzgkbyyAS3EnpisZozV6ad7gLmhB6mFiyqP4gSlA5fTsx1fvKXpJOBWGrq774pkcPUd0UWqp3uZT+MNpkLxckBi5ITgAha0DauesJUocfZX8VynARk1J/6hdEEYgVYqHyc7+sOi+BhZKSRWDSXSGY3ADTXGPXpL0xFE0OzztUWtKxfNYXo7d8sRSl/kDQTUBtVhByO5qBmBADRFhNahfFgzvmIQjrUT/EUUDByVEK3mqHEU3Z4nBSPkVyiFaLHPkqzYEIl32hhCOI+WQz2AOCphCGm7NaIMiEl4tVrLFPkuQRHkwOgAKTnnyG9YXx7UxrtZIxRTPsYsyYPDxWLGgtsDh7SJ1jjBnFDyewXCyQ6/uBPalHj8tpwlAJAKKtYtSjE5OiGqGbNOhXuEKX/I6yMScKrppK7sQu2pN2Rn+kpbJiZekK5yb71HelABI6nX7oOuiSVovByxT2XXIqEUr4RaRDUN7j3mA3VKlcXqB8Ge50gfsN6i4A1EpTUI0M/QrJ4kLYb6ikctJoAKnUXY7DnOSxiKb4JaT205TaDpM61Z4H7l23ef4TyhzWXk2BEwY2aeD+kLaEFRHXl9EFqG1LoB6dl4uUMvirFuhIxzXidAUcZa/aiuiHsRI3aGyKA9QqVFlCrL4C9MEoAwEIf8NJyA1Q6REVzPcdwmPtFA3xpkmol3lKQb7ABhHBKfqoxWAgqRu1HArUeHCeSCEOWgaNdiogoCM320GpSklWVBbaA6TiDrcE4FzMAWsqM8DWERSojMORCeCBW6ye1qBbH1cpudlCvmSfnCigZOySZSrBAAYZP6iRobon55bQvlWZQV2PKspYSHYjE+r6a2DhkAT7dpCZvRY1U81Goq9gQMeUlwg2xTiPdmBegCAW00sa+RTRUgZJnGLATPCNDSivl1jbmo3wrxtUgc7jbauh6LFhCReTBNhgdihawWAVaFQBN3m4Qy9o8NqerJi01hUUCA1pQit/LOn71jQ6SUYBZZPmnuCJuaZOEEQTvrdlI6E65KvMDgb0MYzQcmmswTMlHgZGhy0mZtU/CFUw10hJANvhKsFit3o07oVSF4Gpqz9KVMGCux5nNqk81yJpHFiPb3OItFZ20jzY6KcIyDM3mcl9GcixmCDl/k9p0Jn/eAh18FcQS4qw1c05O6SlmyEMfL/7B1BLBwgtwzlWXQQAANkbAABQSwMEFAAIAAgAkWKSXQAAAAAAAAAAAAAAACIAAABNYXN0ZXItT2JzaWRpYW4vLm9ic2lkaWFuL2FwcC5qc29uq64FAFBLBwhDv6ajBAAAAAIAAABQSwMEFAAIAAgAkWKSXQAAAAAAAAAAAAAAACAAAABNYXN0ZXItT2JzaWRpYW4vYmlsZGVyL2ZpZ3VyLnBuZ+sM8HPn5ZLiYvgPAFBLBwg8RmzfDAAAAAoAAABQSwMEFAAIAAgAkWKSXQAAAAAAAAAAAAAAACQAAABfX01BQ09TWC9NYXN0ZXItT2JzaWRpYW4vLl9NZXRvZGUubWSrAABQSwcIgxbcjAMAAAABAAAAUEsDBBQACAAIAJFikl0AAAAAAAAAAAAAAAAUAAAATWFzdGVyLU9ic2lkaWFuL1RvbS8DAFBLBwgAAAAAAgAAAAAAAABQSwMEFAAIAAAAAAAhAAAAAAAAAAAAAAAAABkAAABNYXN0ZXItT2JzaWRpYW4vTGFncmV0Lm1kbGFncmV0IHV0ZW4ga29tcHJpbWVyaW5nUEsHCNhTEpQYAAAAGAAAAFBLAQIUAxQACAAIAJFikl2Uz54VOAAAAKUCAAAiAAAAAAAAAAAAAACAAQAAAABNYXN0ZXItT2JzaWRpYW4vTGVzaW5nL0hhYmVybWFzLm1kUEsBAhQDFAAIAAgAkWKSXdf7+XAZAAAAFgAAABkAAAAAAAAAAAAAAIABiAAAAE1hc3Rlci1PYnNpZGlhbi9NZXRvZGUubWRQSwECFAMUAAgACACRYpJdLcM5Vl0EAADZGwAAFwAAAAAAAAAAAAAAgAHoAAAATWFzdGVyLU9ic2lkaWFuL0xhbmcubWRQSwECFAMUAAgACACRYpJdQ7+mowQAAAACAAAAIgAAAAAAAAAAAAAAgAGKBQAATWFzdGVyLU9ic2lkaWFuLy5vYnNpZGlhbi9hcHAuanNvblBLAQIUAxQACAAIAJFikl08RmzfDAAAAAoAAAAgAAAAAAAAAAAAAACAAd4FAABNYXN0ZXItT2JzaWRpYW4vYmlsZGVyL2ZpZ3VyLnBuZ1BLAQIUAxQACAAIAJFikl2DFtyMAwAAAAEAAAAkAAAAAAAAAAAAAACAATgGAABfX01BQ09TWC9NYXN0ZXItT2JzaWRpYW4vLl9NZXRvZGUubWRQSwECFAMUAAgACACRYpJdAAAAAAIAAAAAAAAAFAAAAAAAAAAAABAA/UGNBgAATWFzdGVyLU9ic2lkaWFuL1RvbS9QSwECFAMUAAgAAAAAACEA2FMSlBgAAAAYAAAAGQAAAAAAAAAAAAAAgAHRBgAATWFzdGVyLU9ic2lkaWFuL0xhZ3JldC5tZFBLBQYAAAAACAAIAFUCAAAwBwAAAAA=",
+    "files" : [
+      {
+        "content" : "---\ntags: [kilde]\n---\nSe [[Metode]]. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. Gjentatt tekst. ",
+        "path" : "Lesing/Habermas.md"
+      },
+      {
+        "content" : "# Metode\nÆØÅ æøå",
+        "path" : "Metode.md"
+      },
+      {
+        "content" : "tjeneste metode kapittel notat lenke kilde register notat aktør notat lenke teori teori lenke nettverk lenke teori notat kilde nettverk notat kapittel notat nettverk notat metode person teori metode kilde person intervju kilde aktør register kilde lenke notat aktør utvalg teori tjeneste analyse analyse register person nettverk intervju nettverk lenke person utvalg tjeneste analyse person lenke kilde teori intervju tjeneste metode utvalg teori notat lenke tjeneste tjeneste register utvalg analyse lenke lenke representasjon utvalg lenke notat person analyse person kapittel register hvelv analyse register intervju kilde utvalg notat aktør person metode nettverk kapittel kapittel utvalg lenke intervju analyse kapittel representasjon metode teori representasjon teori register kapittel nettverk metode lenke intervju metode nettverk nettverk hvelv utvalg intervju representasjon person hvelv metode teori register tjeneste metode notat analyse kapittel kapittel kapittel kapittel kilde utvalg kapittel notat aktør lenke aktør analyse intervju kilde tjeneste notat kilde hvelv metode kilde register hvelv lenke aktør kapittel metode representasjon register register utvalg kilde kilde utvalg analyse utvalg utvalg person lenke metode kilde tjeneste representasjon utvalg intervju hvelv aktør register metode hvelv person lenke representasjon register intervju register nettverk tjeneste nettverk aktør nettverk kapittel nettverk aktør utvalg register hvelv hvelv representasjon utvalg representasjon aktør register analyse register register lenke nettverk kilde nettverk utvalg aktør tjeneste aktør utvalg hvelv utvalg register lenke kilde kapittel aktør utvalg intervju teori tjeneste lenke kapittel analyse kapittel lenke intervju intervju metode hvelv metode analyse metode utvalg register metode metode hvelv hvelv kilde metode teori aktør aktør hvelv representasjon aktør person nettverk tjeneste representasjon teori metode notat register analyse teori metode metode hvelv analyse intervju hvelv metode intervju metode utvalg kilde notat tjeneste utvalg kilde notat nettverk aktør representasjon notat kilde analyse hvelv lenke analyse tjeneste aktør representasjon analyse utvalg nettverk representasjon aktør analyse metode teori kilde kapittel analyse tjeneste lenke nettverk teori lenke aktør person kilde metode register metode representasjon metode analyse nettverk kilde kapittel utvalg intervju nettverk intervju teori kapittel tjeneste teori aktør register tjeneste lenke register hvelv tjeneste analyse analyse hvelv kapittel tjeneste person lenke kilde nettverk kilde lenke representasjon representasjon notat intervju representasjon metode teori representasjon kapittel metode utvalg tjeneste lenke representasjon notat intervju teori lenke representasjon hvelv lenke representasjon lenke nettverk lenke representasjon kilde analyse hvelv tjeneste teori representasjon metode notat nettverk kilde intervju representasjon notat intervju aktør person person aktør person analyse intervju representasjon register hvelv representasjon notat hvelv hvelv aktør utvalg nettverk analyse kilde teori utvalg kapittel person aktør nettverk tjeneste aktør metode kapittel register notat metode hvelv lenke representasjon teori intervju notat lenke kapittel person nettverk person notat analyse intervju intervju representasjon analyse hvelv representasjon register tjeneste tjeneste nettverk notat person aktør register intervju hvelv tjeneste kapittel lenke utvalg representasjon aktør nettverk hvelv lenke representasjon lenke metode kapittel notat kapittel hvelv person person nettverk lenke metode kapittel tjeneste utvalg metode person metode notat teori metode hvelv nettverk lenke hvelv notat metode register kilde kapittel analyse notat hvelv nettverk utvalg representasjon hvelv analyse lenke lenke lenke utvalg representasjon lenke representasjon nettverk aktør nettverk analyse utvalg kapittel lenke utvalg person notat aktør lenke metode tjeneste representasjon person metode hvelv utvalg notat utvalg representasjon kilde aktør utvalg person person analyse analyse analyse kilde aktør person lenke utvalg hvelv person analyse lenke analyse representasjon kapittel aktør aktør lenke lenke metode representasjon register metode representasjon kilde register nettverk utvalg utvalg kapittel hvelv intervju hvelv utvalg analyse kapittel person metode teori register kapittel tjeneste kilde tjeneste hvelv tjeneste tjeneste kapittel kilde aktør hvelv person representasjon register lenke kapittel kapittel lenke register teori representasjon notat representasjon kilde notat person metode nettverk representasjon teori tjeneste aktør register teori hvelv kapittel aktør lenke notat teori analyse metode person utvalg notat metode intervju utvalg teori tjeneste person person representasjon representasjon kapittel nettverk person utvalg kapittel kilde intervju intervju lenke aktør utvalg nettverk analyse tjeneste analyse teori metode aktør nettverk lenke intervju tjeneste lenke tjeneste nettverk register representasjon aktør hvelv teori kapittel teori aktør kapittel representasjon tjeneste notat utvalg representasjon register metode aktør lenke representasjon nettverk kapittel kapittel analyse teori person hvelv metode notat teori utvalg utvalg hvelv lenke kapittel analyse analyse nettverk kilde nettverk metode metode kilde analyse lenke notat hvelv metode nettverk notat person metode representasjon teori kilde kilde lenke person aktør kapittel representasjon nettverk hvelv hvelv person analyse representasjon tjeneste nettverk utvalg nettverk nettverk hvelv teori person notat hvelv aktør utvalg teori lenke representasjon nettverk teori register nettverk utvalg notat tjeneste teori register kapittel aktør hvelv person lenke aktør utvalg aktør person aktør nettverk analyse nettverk representasjon person kilde utvalg intervju nettverk utvalg teori notat metode kapittel notat aktør hvelv metode teori notat notat intervju kapittel analyse tjeneste kilde lenke intervju tjeneste aktør intervju analyse notat person kapittel register tjeneste analyse intervju kilde hvelv lenke representasjon lenke register teori kilde aktør kapittel register person teori lenke notat utvalg aktør register analyse aktør tjeneste register utvalg hvelv teori nettverk kapittel notat kapittel notat analyse lenke notat representasjon aktør lenke tjeneste register representasjon tjeneste notat representasjon tjeneste representasjon person hvelv lenke hvelv nettverk kilde utvalg analyse kapittel representasjon teori utvalg metode utvalg intervju hvelv person metode nettverk tjeneste tjeneste analyse register lenke aktør kapittel intervju nettverk teori lenke notat utvalg tjeneste intervju teori kilde lenke representasjon lenke aktør kilde teori utvalg analyse intervju nettverk metode teori analyse nettverk kilde person person representasjon representasjon register representasjon representasjon aktør analyse nettverk intervju nettverk nettverk metode person aktør tjeneste lenke kapittel representasjon nettverk nettverk kilde analyse notat kilde",
+        "path" : "Lang.md"
+      },
+      {
+        "content" : "",
+        "path" : "bilder/figur.png"
+      },
+      {
+        "content" : "lagret uten komprimering",
+        "path" : "Lagret.md"
+      }
+    ]
+  },
+  "wikiReferences" : [
+    {
+      "external" : [
+        null,
+        null,
+        null
+      ],
+      "outsideLinks" : "Se                 og                              og                .",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "Latour 2005"
+        },
+        {
+          "alias" : "ANT",
+          "heading" : null,
+          "target" : "aktør-nettverksteori"
+        },
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "Finnes ikke"
+        }
+      ],
+      "text" : "Se [[Latour 2005]] og [[aktør-nettverksteori|ANT]] og [[Finnes ikke]]."
+    },
+    {
+      "external" : [
+        null,
+        null
+      ],
+      "outsideLinks" : "                           og                       ",
+      "references" : [
+        {
+          "alias" : "utvalget",
+          "heading" : "Utvalg",
+          "target" : "Metode"
+        },
+        {
+          "alias" : null,
+          "heading" : "Analyse",
+          "target" : "Metode"
+        }
+      ],
+      "text" : "[[Metode#Utvalg|utvalget]] og [[ Metode # Analyse ]]"
+    },
+    {
+      "external" : [
+        "HD-0741",
+        "HD-0742",
+        null
+      ],
+      "outsideLinks" : "                                               ",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "wb:HD-0741"
+        },
+        {
+          "alias" : "oppgaven",
+          "heading" : null,
+          "target" : "WB: HD-0742"
+        },
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "wb:"
+        }
+      ],
+      "text" : "[[wb:HD-0741]] [[WB: HD-0742|oppgaven]] [[wb:]]"
+    },
+    {
+      "external" : [
+        null
+      ],
+      "outsideLinks" : "                           [[a\nb]] [[ytre          ",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "indre"
+        }
+      ],
+      "text" : "[[#bare overskrift]] [[ ]] [[a\nb]] [[ytre [[indre]]"
+    },
+    {
+      "external" : [
+        null,
+        null
+      ],
+      "outsideLinks" : "                og                  ",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "Mappe/Notat"
+        },
+        {
+          "alias" : null,
+          "heading" : "x",
+          "target" : "mappe/notat"
+        }
+      ],
+      "text" : "[[Mappe/Notat]] og [[mappe/notat#x]]"
+    },
+    {
+      "external" : [
+
+      ],
+      "outsideLinks" : "uten lenker",
+      "references" : [
+
+      ],
+      "text" : "uten lenker"
+    },
+    {
+      "external" : [
+
+      ],
+      "outsideLinks" : "[[åpent",
+      "references" : [
+
+      ],
+      "text" : "[[åpent"
+    }
+  ],
+  "workbenchPrefix" : "wb:",
+  "zip" : {
+    "base64" : "UEsDBBQAAAgAAAAAIQCsIYPvEAAAABAAAAAEAAAAQS5tZC0tLQppZDogYQotLS0Kw4ZQSwMEFAAACAAAAAAhAPnvvnEBAAAAAQAAAAoAAABNYXBwZS9CLm1kYlBLAQIUABQAAAgAAAAAIQCsIYPvEAAAABAAAAAEAAAAAAAAAAAAAAAAAAAAAABBLm1kUEsBAhQAFAAACAAAAAAhAPnvvnEBAAAAAQAAAAoAAAAAAAAAAAAAAAAAMgAAAE1hcHBlL0IubWRQSwUGAAAAAAIAAgBqAAAAWwAAAAAA",
+    "crc32OfFirst" : 4018348460,
+    "files" : [
+      {
+        "content" : "---\nid: a\n---\nÆ",
+        "path" : "A.md"
+      },
+      {
+        "content" : "b",
+        "path" : "Mappe/B.md"
+      }
+    ]
+  }
+}
