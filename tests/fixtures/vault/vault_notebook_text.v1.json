@@ -1,0 +1,493 @@
+{
+  "export" : {
+    "files" : [
+      {
+        "content" : "---\nid: n2\n---\n# ANT\nTeori.",
+        "path" : "ANT.md"
+      },
+      {
+        "content" : "---\nid: n3\ntitle: ant\ntags: [idea]\n---\nDuplikat i samme mappe.",
+        "path" : "ant (2).md"
+      },
+      {
+        "content" : "---\nid: n1\ntags: [kilde, bok]\n---\nOm [[ANT]].",
+        "path" : "Kilder/Latour 2005.md"
+      },
+      {
+        "content" : "---\nid: \"id: med kolon\"\ntitle: Hva er ANT?\ntags: [a b, \"c,d\"]\n---\n",
+        "path" : "Kilder/Spørsmål/Hva er ANT-.md"
+      }
+    ],
+    "notes" : [
+      {
+        "content" : "Om [[ANT]].",
+        "id" : "n1",
+        "path" : "Kilder",
+        "tags" : [
+          "kilde",
+          "bok"
+        ],
+        "title" : "Latour 2005"
+      },
+      {
+        "content" : "# ANT\nTeori.",
+        "id" : "n2",
+        "path" : null,
+        "tags" : [
+
+        ],
+        "title" : "ANT"
+      },
+      {
+        "content" : "Duplikat i samme mappe.",
+        "id" : "n3",
+        "path" : "",
+        "tags" : [
+          "idea"
+        ],
+        "title" : "ant"
+      },
+      {
+        "content" : "",
+        "id" : "id: med kolon",
+        "path" : "Kilder/Spørsmål",
+        "tags" : [
+          "a b",
+          "c,d"
+        ],
+        "title" : "Hva er ANT?"
+      }
+    ]
+  },
+  "import" : [
+    {
+      "content" : "---\nid: n1\ntags: [kilde, bok]\n---\nOm [[ANT]].",
+      "note" : {
+        "content" : "Om [[ANT]].",
+        "id" : "n1",
+        "path" : "Kilder",
+        "tags" : [
+          "bok",
+          "kilde"
+        ],
+        "title" : "Latour 2005"
+      },
+      "path" : "Kilder/Latour 2005.md"
+    },
+    {
+      "content" : "Bare tekst #idea",
+      "note" : {
+        "content" : "Bare tekst #idea",
+        "id" : null,
+        "path" : "",
+        "tags" : [
+
+        ],
+        "title" : "Notat uten front matter"
+      },
+      "path" : "Notat uten front matter.md"
+    },
+    {
+      "content" : "---\ntags:\n  - \"a\"\n  - '#b'\naliases: [x]\ncssclass: wide\n---\nKropp",
+      "note" : {
+        "content" : "---\naliases: [x]\ncssclass: wide\n---\nKropp",
+        "id" : null,
+        "path" : "",
+        "tags" : [
+          "a",
+          "b"
+        ],
+        "title" : "Tagliste"
+      },
+      "path" : "Tagliste.md"
+    },
+    {
+      "content" : "---\nid: \"q\\\"uote\"\ntitle: \"Hva er ANT?\"\ntags: a, b\n---\n",
+      "note" : {
+        "content" : "",
+        "id" : "q\"uote",
+        "path" : "",
+        "tags" : [
+          "a",
+          "b"
+        ],
+        "title" : "Hva er ANT?"
+      },
+      "path" : "Tittel i front.md"
+    },
+    {
+      "content" : "ikke markdown",
+      "note" : null,
+      "path" : "bilde.png"
+    },
+    {
+      "content" : "---\r\nid: crlf\r\n---\r\nlinje\r\n",
+      "note" : {
+        "content" : "linje\n",
+        "id" : "crlf",
+        "path" : "Mappe/Under",
+        "tags" : [
+
+        ],
+        "title" : "Fil"
+      },
+      "path" : "/Mappe//Under/Fil.MD"
+    },
+    {
+      "content" : "---\nid: x\nTekst uten slutt",
+      "note" : {
+        "content" : "---\nid: x\nTekst uten slutt",
+        "id" : null,
+        "path" : "",
+        "tags" : [
+
+        ],
+        "title" : "Uavsluttet"
+      },
+      "path" : "Uavsluttet.md"
+    },
+    {
+      "content" : "---\nid: slutt\n---",
+      "note" : {
+        "content" : "",
+        "id" : "slutt",
+        "path" : "",
+        "tags" : [
+
+        ],
+        "title" : "Slutt"
+      },
+      "path" : "Slutt.md"
+    }
+  ],
+  "inlineTags" : [
+    {
+      "tags" : [
+        "idea",
+        "metode/kvalitativ"
+      ],
+      "text" : "# Overskrift\nTekst #idea og #metode/kvalitativ, ikke e#post eller #123 eller ##dobbel."
+    },
+    {
+      "tags" : [
+        "ok-tag",
+        "æøå",
+        "_under"
+      ],
+      "text" : "[[#lenke]] #ok-tag #æøå #_under"
+    },
+    {
+      "tags" : [
+        "først"
+      ],
+      "text" : "#først i teksten"
+    }
+  ],
+  "keys" : [
+    {
+      "keys" : [
+        "latour 2005"
+      ],
+      "path" : "",
+      "title" : "Latour 2005"
+    },
+    {
+      "keys" : [
+        "latour 2005",
+        "kilder/latour 2005"
+      ],
+      "path" : "/Kilder/",
+      "title" : "Latour 2005"
+    },
+    {
+      "keys" : [
+        "æøå",
+        "a/b/æøå"
+      ],
+      "path" : "A/B",
+      "title" : " Æøå "
+    }
+  ],
+  "mentions" : [
+    {
+      "linked" : "Jeg leste [[Latour 2005|latour 2005]] i går, og [[Latour 2005]] står også her.",
+      "snippet" : "Jeg leste latour 2005 i går, og står også her…",
+      "text" : "Jeg leste latour 2005 i går, og [[Latour 2005]] står også her.",
+      "title" : "Latour 2005"
+    },
+    {
+      "linked" : "Vi bruker [[ANT]] som rammeverk.",
+      "snippet" : "Vi bruker ANT som rammeverk.",
+      "text" : "Vi bruker ANT som rammeverk.",
+      "title" : "ANT"
+    },
+    {
+      "linked" : "Ordet MANTRA inneholder [[ANT|ant]], men ikke som ord.",
+      "snippet" : "Ordet MANTRA inneholder ant, men ikke som ord.",
+      "text" : "Ordet MANTRA inneholder ant, men ikke som ord.",
+      "title" : "ANT"
+    },
+    {
+      "linked" : null,
+      "snippet" : null,
+      "text" : "Ab er for kort.",
+      "title" : "Ab"
+    },
+    {
+      "linked" : null,
+      "snippet" : null,
+      "text" : "[[Metode]] er bare lenket.",
+      "title" : "Metode"
+    },
+    {
+      "linked" : "En aktor uten aksent og en [[Aktør|aktør]] med.",
+      "snippet" : "En aktor uten aksent og en aktør med.",
+      "text" : "En aktor uten aksent og en aktør med.",
+      "title" : "Aktør"
+    },
+    {
+      "linked" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [[Intervju]] yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "snippet" : "…xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Intervju yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…",
+      "text" : "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Intervju yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      "title" : "Intervju"
+    },
+    {
+      "linked" : "Linje en\n[[Intervju]] på linje to\nlinje tre",
+      "snippet" : "Linje en Intervju på linje to linje tre",
+      "text" : "Linje en\nIntervju på linje to\nlinje tre",
+      "title" : "Intervju"
+    }
+  ],
+  "normalizedPath" : [
+    {
+      "input" : null,
+      "normalized" : ""
+    },
+    {
+      "input" : "",
+      "normalized" : ""
+    },
+    {
+      "input" : "/",
+      "normalized" : ""
+    },
+    {
+      "input" : "Kilder",
+      "normalized" : "Kilder"
+    },
+    {
+      "input" : "/Kilder//Bøker/",
+      "normalized" : "Kilder/Bøker"
+    },
+    {
+      "input" : " Kilder / Bøker ",
+      "normalized" : "Kilder/Bøker"
+    },
+    {
+      "input" : "a/./b/../c",
+      "normalized" : "a/b/c"
+    },
+    {
+      "input" : "..",
+      "normalized" : ""
+    },
+    {
+      "input" : "Mappe/",
+      "normalized" : "Mappe"
+    }
+  ],
+  "rewritingReferences" : [
+    {
+      "newTarget" : "Latour (2005)",
+      "oldKeys" : [
+        "latour 2005"
+      ],
+      "output" : "Se [[Latour (2005)]] og [[Latour (2005)#Kap 2|kapittel 2]].",
+      "text" : "Se [[Latour 2005]] og [[latour 2005#Kap 2|kapittel 2]]."
+    },
+    {
+      "newTarget" : "Latour, Bruno",
+      "oldKeys" : [
+        "latour",
+        "kilder/latour"
+      ],
+      "output" : "[[Latour, Bruno]] og [[Latour, Bruno]] og [[Annet]]",
+      "text" : "[[Kilder/Latour]] og [[Latour]] og [[Annet]]"
+    },
+    {
+      "newTarget" : "Ny",
+      "oldKeys" : [
+        "latour"
+      ],
+      "output" : "Ingen treff [[Annet]]",
+      "text" : "Ingen treff [[Annet]]"
+    }
+  ],
+  "safeFileName" : [
+    {
+      "fileName" : "Latour 2005",
+      "title" : "Latour 2005"
+    },
+    {
+      "fileName" : "Hva er ANT-",
+      "title" : "Hva er ANT?"
+    },
+    {
+      "fileName" : "a-b-c-d-e-f-g-h-i-j-k-l-m-n",
+      "title" : "a/b\\c:d*e?f\"g<h>i|j#k^l[m]n"
+    },
+    {
+      "fileName" : "Uten tittel",
+      "title" : "   "
+    },
+    {
+      "fileName" : "Navn",
+      "title" : "  Navn  "
+    }
+  ],
+  "schema" : "haven.vault.notebook.fixtures.v1",
+  "trashRetentionDays" : 30,
+  "wikiReferences" : [
+    {
+      "external" : [
+        null,
+        null,
+        null
+      ],
+      "outsideLinks" : "Se                 og                              og                .",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "Latour 2005"
+        },
+        {
+          "alias" : "ANT",
+          "heading" : null,
+          "target" : "aktør-nettverksteori"
+        },
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "Finnes ikke"
+        }
+      ],
+      "text" : "Se [[Latour 2005]] og [[aktør-nettverksteori|ANT]] og [[Finnes ikke]]."
+    },
+    {
+      "external" : [
+        null,
+        null
+      ],
+      "outsideLinks" : "                           og                       ",
+      "references" : [
+        {
+          "alias" : "utvalget",
+          "heading" : "Utvalg",
+          "target" : "Metode"
+        },
+        {
+          "alias" : null,
+          "heading" : "Analyse",
+          "target" : "Metode"
+        }
+      ],
+      "text" : "[[Metode#Utvalg|utvalget]] og [[ Metode # Analyse ]]"
+    },
+    {
+      "external" : [
+        "HD-0741",
+        "HD-0742",
+        null
+      ],
+      "outsideLinks" : "                                               ",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "wb:HD-0741"
+        },
+        {
+          "alias" : "oppgaven",
+          "heading" : null,
+          "target" : "WB: HD-0742"
+        },
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "wb:"
+        }
+      ],
+      "text" : "[[wb:HD-0741]] [[WB: HD-0742|oppgaven]] [[wb:]]"
+    },
+    {
+      "external" : [
+        null
+      ],
+      "outsideLinks" : "                           [[a\nb]] [[ytre          ",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "indre"
+        }
+      ],
+      "text" : "[[#bare overskrift]] [[ ]] [[a\nb]] [[ytre [[indre]]"
+    },
+    {
+      "external" : [
+        null,
+        null
+      ],
+      "outsideLinks" : "                og                  ",
+      "references" : [
+        {
+          "alias" : null,
+          "heading" : null,
+          "target" : "Mappe/Notat"
+        },
+        {
+          "alias" : null,
+          "heading" : "x",
+          "target" : "mappe/notat"
+        }
+      ],
+      "text" : "[[Mappe/Notat]] og [[mappe/notat#x]]"
+    },
+    {
+      "external" : [
+
+      ],
+      "outsideLinks" : "uten lenker",
+      "references" : [
+
+      ],
+      "text" : "uten lenker"
+    },
+    {
+      "external" : [
+
+      ],
+      "outsideLinks" : "[[åpent",
+      "references" : [
+
+      ],
+      "text" : "[[åpent"
+    }
+  ],
+  "workbenchPrefix" : "wb:",
+  "zip" : {
+    "base64" : "UEsDBBQAAAgAAAAAIQCsIYPvEAAAABAAAAAEAAAAQS5tZC0tLQppZDogYQotLS0Kw4ZQSwMEFAAACAAAAAAhAPnvvnEBAAAAAQAAAAoAAABNYXBwZS9CLm1kYlBLAQIUABQAAAgAAAAAIQCsIYPvEAAAABAAAAAEAAAAAAAAAAAAAAAAAAAAAABBLm1kUEsBAhQAFAAACAAAAAAhAPnvvnEBAAAAAQAAAAoAAAAAAAAAAAAAAAAAMgAAAE1hcHBlL0IubWRQSwUGAAAAAAIAAgBqAAAAWwAAAAAA",
+    "crc32OfFirst" : 4018348460,
+    "files" : [
+      {
+        "content" : "---\nid: a\n---\nÆ",
+        "path" : "A.md"
+      },
+      {
+        "content" : "b",
+        "path" : "Mappe/B.md"
+      }
+    ]
+  }
+}
