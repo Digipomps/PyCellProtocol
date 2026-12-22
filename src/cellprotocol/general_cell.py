@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import asyncio
+import os
+import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator
@@ -8,7 +10,14 @@ from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from . import agreement as agreements
 from .agreement import AgreementRequest, AgreementTemplate, Contract, Grant, evaluating_conditions
-from .identity import Identity, proves_identity_control, same_identity_reference
+from .identity import (
+    Identity,
+    identity_signing_fingerprint,
+    proves_identity_control,
+    same_identity_reference,
+    verify_identity_signature,
+)
+from .interop.models import IdentitySigningChallenge
 from .keypath import KeyPathError, get_keypath, set_keypath
 from .value import JSONValue, from_json_value, to_json_value
 
@@ -279,10 +288,15 @@ class GeneralCell:
         request = AgreementRequest.from_json(contract)
         if request is None or identity is None or self.owner is None:
             return "rejected"
-        if getattr(identity, "identityVault", None) is not None and not await proves_identity_control(identity, identity):
-            return "rejected"
-        owner_authorized = authorized_by is not None and await proves_identity_control(authorized_by, self.owner)
         template = self.agreement_template
+        if getattr(identity, "identityVault", None) is not None:
+            # Delegated signers require a scoped challenge even at admission.
+            if any(isinstance(c, agreements.LoginCondition) for c in template.conditions):
+                if not isinstance(identity, Identity) or not await self.verify_requester_identity_control(identity):
+                    return "rejected"
+            elif not await proves_identity_control(identity, identity):
+                return "rejected"
+        owner_authorized = authorized_by is not None and await proves_identity_control(authorized_by, self.owner)
         try:
             request_owner = Identity.from_json(request.owner)
         except (ValueError, TypeError, KeyError):
@@ -320,6 +334,29 @@ class GeneralCell:
             )
         )
         return "signed"
+
+    async def verify_requester_identity_control(self, requester: Identity) -> bool:
+        """Bind the fresh proof to this cell and the key presented before signing."""
+        if not requester.uuid or not requester.publicSecureKey or requester.identityVault is None:
+            return False
+        expected = Identity(displayName="", uuid=requester.uuid, publicSecureKey=requester.publicSecureKey)
+        now = time.time()
+        try:
+            challenge = IdentitySigningChallenge(
+                identity_uuid=expected.uuid,
+                public_key_fingerprint=identity_signing_fingerprint(expected),
+                domain=self.identity_domain or "local",
+                resource=self.uuid,
+                action="checkIdentityOrigin",
+                audience="GeneralCell",
+                nonce=os.urandom(64),
+                issued_at=now,
+                expires_at=now + IdentitySigningChallenge.DEFAULT_VALIDITY,
+            ).signing_data()
+            signature = await requester.sign(challenge)
+        except Exception:
+            return False
+        return verify_identity_signature(signature, challenge, expected)
 
     async def _conditions_hold(self, conditions: list[Any], identity: Any) -> bool:
         token = evaluating_conditions.set(True)
