@@ -1,0 +1,9 @@
+{
+  "type": "login",
+  "condition": {
+    "uuid": "5A6109E2-50B6-42EF-80A3-0F3CB5E22A61",
+    "name": "Signed-in identity",
+    "loginEndpoint": "",
+    "type": 0
+  }
+}

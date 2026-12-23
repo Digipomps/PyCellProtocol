@@ -14,8 +14,19 @@ The first priority is Swift wire compatibility. Python names may be pleasant to 
 Identity signing uses Ed25519 private keys held by the identity vault; an
 identity UUID is never signing material. Owned Cells require a fresh
 private-key control proof for local `get`, `set`, key inspection, flow, and
-attachment operations. Caller-supplied Agreements still fail closed because
-Python does not yet implement Swift's owner-approved Agreement admission.
+attachment operations. A local `GeneralCell` can sign an owner-approved
+request within its Agreement template. The `login` condition checks signing
+key control at admission and again on contract use. A public descriptor or
+an external login endpoint fails this check. Automatic admission on a
+general cell still requires an enforcing condition.
+
+For a template containing `login`, the initial requester check and the
+condition both use a fresh `IdentitySigningChallenge` scoped to the target
+cell. A delegated `BridgeIdentityVault` rejects the unscoped random bytes
+used by the local proof helper. See `tests/test_login_condition.py` for the
+scope and withdrawal checks. The shared example in
+`tests/fixtures/interop/login.json` follows Swift CellBase at `99d8f6a4`
+and is separate from the generated v1 fixtures.
 
 The ASGI bridge speaks `org.haven.bridge-channel.v1`, the admission handshake
 current Swift bridgeheads require: the client signs a purpose-, audience-,

@@ -9,8 +9,8 @@ conditions, so a condition that stops holding ends access at once.
 
 Wire format is Swift's `Agreement` Codable: grants carry `permission` as
 `{"group": bits, "other": bits}`, conditions are `{"type", "condition"}`.
-Only `lookup` conditions on `target.` (the cell itself) or `identity.` are
-evaluated here; any other condition type fails closed.
+Local `login` and `lookup` on `target.` or `identity.` are supported.
+Unknown condition types fail closed.
 """
 
 from __future__ import annotations
@@ -175,14 +175,56 @@ class LookupCondition:
         return to_json_value(value) == to_json_value(self.expected_value)
 
 
-Condition = LookupCondition
+@dataclass
+class LoginCondition:
+    """A fresh signing proof, never an external login or a public descriptor."""
+
+    login_endpoint: str = ""
+    type: int = 0
+    name: str = "Signed-in identity"
+    uuid: str = field(default_factory=_new_uuid)
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "type": "login",
+            "condition": {"uuid": self.uuid, "name": self.name, "loginEndpoint": self.login_endpoint, "type": self.type},
+        }
+
+    def policy(self) -> str:
+        payload = self.to_json()
+        del payload["condition"]["uuid"]
+        return json.dumps(payload, sort_keys=True)
+
+    @property
+    def enforcing(self) -> bool:
+        # Swift opts in only on FeedbackInboxCell, not on GeneralCell.
+        return False
+
+    async def is_met(self, target: Any, requester: Any) -> bool:
+        from .general_cell import GeneralCell
+        from .identity import Identity
+
+        if self.login_endpoint != "" or type(self.type) is not int or self.type != 0:
+            return False
+        if not isinstance(target, GeneralCell) or not isinstance(requester, Identity) or not requester.uuid:
+            return False
+        return await target.verify_requester_identity_control(requester)
+
+
+Condition = LookupCondition | LoginCondition
 
 
 def condition_from_json(payload: Any) -> Condition | None:
-    if not isinstance(payload, dict) or payload.get("type") != "lookup" or not isinstance(payload.get("condition"), dict):
+    if not isinstance(payload, dict) or not isinstance(payload.get("condition"), dict):
         return None
     inner = payload["condition"]
-    if not isinstance(inner.get("keypath"), str) or "expectedValue" not in inner:
+    if payload.get("type") == "login":
+        if not all(isinstance(inner.get(key), str) for key in ("uuid", "name", "loginEndpoint")):
+            return None
+        if type(inner.get("type")) is not int:
+            return None
+        return LoginCondition(inner["loginEndpoint"], inner["type"], inner["name"], inner["uuid"])
+    if payload.get("type") != "lookup" or not isinstance(inner.get("keypath"), str) or "expectedValue" not in inner:
         return None
     return LookupCondition(
         keypath=inner["keypath"],

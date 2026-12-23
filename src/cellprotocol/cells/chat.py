@@ -248,6 +248,8 @@ class ChatCell(GeneralCell):
     def admission_conditions(self) -> list[str]:
         names = []
         for condition in self.agreement_template.conditions:
+            if not isinstance(condition, LookupCondition):
+                continue
             name = ADMISSION_KEYS.get(condition.keypath.removeprefix("target."))
             if name is not None:
                 names.append(name)
